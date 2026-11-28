@@ -45,10 +45,18 @@ export default function ProjectCard({
         </p>
         {href ? (
           <a
-            className="flex items-center gap-[calc(18*var(--u))] [border:0] bg-transparent text-brand-navy! uppercase font-bold text-[length:calc(20*var(--u))] leading-[calc(30*var(--u))] [padding:0] self-end [@media(max-width:1100px)]:text-[14px] [@media(max-width:1100px)]:leading-[24px] [@media(max-width:700px)]:text-[16px]"
+            className="flex items-center gap-[calc(18*var(--u))] [border:0] bg-transparent text-brand-navy! hover:text-brand-blue! focus-visible:text-brand-blue! transition-colors uppercase font-bold text-[length:calc(20*var(--u))] leading-[calc(30*var(--u))] [padding:0] self-end [@media(max-width:1100px)]:text-[14px] [@media(max-width:1100px)]:leading-[24px] [@media(max-width:700px)]:text-[16px]"
             href={href}
           >
             Project Details
+            <img
+              src="/assets/projects-page/arrow.svg"
+              alt=""
+              aria-hidden="true"
+              width={21}
+              height={16}
+              className="w-[calc(21*var(--u))] h-[calc(16*var(--u))] shrink-0 [@media(max-width:1100px)]:w-[18px] [@media(max-width:1100px)]:h-[14px]"
+            />
           </a>
         ) : (
           <p className="[overflow-wrap:anywhere] text-[length:calc(20*var(--u))] leading-[calc(32*var(--u))] [@media(max-width:1100px)]:text-[15px] [@media(max-width:1100px)]:leading-[1.5] [@media(max-width:700px)]:text-[17px]">
