@@ -1,5 +1,31 @@
 # Projects CMS: static staging integration
 
+## Accepted staging checkpoint — 28 November 2026
+
+Projects and Project Details are **functionally complete**. PR #17 and PR #18 are
+merged into staging. The frontend-only activation passed acceptance for all 18
+projects, including the manually created `TESTING PROJET`.
+
+Active frontend: `dfe812505f616db2a2abaefdc355c7faf020d882-46149877476-1`.
+Active backend, unchanged: `8c2715c12306762d1fc7b3951a1a324ebc390d4c-44823056740-1`.
+
+The active backend already supports public Project Details rendering. The optional
+date/grant clearing and cover/logo/PDF detachment fixes are implemented in the
+repository but **not activated on the server**. Their backend activation remains
+separate deferred work; those new clearing/removal controls are not operational
+until that activation. No migration is needed for those controller changes.
+
+The existing staging static fallback and PR #18 readiness checker are active.
+No further deployment is required to finalize this checkpoint. Any later approved
+frontend deployment must use the existing staging workflow with
+`deploy_backend=false`. Never restart the backend or restore database/uploads
+as part of a frontend-only release or rollback.
+
+See [the final acceptance report](PROJECT_DETAILS_STAGING_ACCEPTANCE.md) for the
+verified behavior, integrity checks, rollback boundary and remaining limitations.
+The earlier audit and combined-activation procedure below are historical context,
+not instructions to activate the deferred backend now.
+
 ## Scope and audit (28 November 2026)
 
 Compared f118e52a9b064f949960a7e03cf2726363464657 with staging
@@ -108,7 +134,7 @@ is absent; exact historical raster parity is therefore unverified. Subsequent
 isolated native-Nginx validation is recorded in the focused 404 diagnosis below;
 it does not activate a live release.
 
-## Staging activation (requires approval)
+## Historical combined-activation procedure
 
 The first activation was rolled back after a smoke check hit an old Nginx worker
 immediately after reload. See [the focused diagnosis and native-Nginx regression
