@@ -71,15 +71,22 @@ for (const width of [390, 768, 1440, 1920]) {
     );
     await page.goto("/projects/");
     const cards = page.locator("#project-results article");
+    const more = page.getByRole("button", { name: "View more projects" });
+    await expect(cards).toHaveCount(5);
+    await more.click();
     await expect(cards).toHaveCount(9);
+    await expect(more).toHaveCount(0);
     await expect(page.getByRole("button", { name: "Ongoing", exact: true })).toHaveAttribute("aria-pressed", "true");
     await page.getByRole("button", { name: "Past", exact: true }).click();
+    await expect(cards).toHaveCount(5);
+    await more.click();
     await expect(cards).toHaveCount(8);
-    await expect(page.locator("#project-results img")).toHaveCount(8);
+    await expect(more).toHaveCount(0);
+    const projectImages = cards.locator(":scope > div:first-child img");
+    await expect(projectImages).toHaveCount(8);
     await expect
       .poll(() =>
-        page
-          .locator("#project-results img")
+        projectImages
           .evaluateAll((images) =>
             images.every((img) => (img as HTMLImageElement).naturalWidth > 0),
           ),
