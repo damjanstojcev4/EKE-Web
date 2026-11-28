@@ -8,7 +8,10 @@ const filters = [
   { id: "ongoing", label: "Ongoing" },
   { id: "completed", label: "Past" },
 ] as const;
+const PAGE_SIZE = 5;
+
 export default function ProjectsList() {
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const [filter, setFilter] =
     useState<(typeof filters)[number]["id"]>("ongoing");
   const { data: projects, error } = useApi<ProjectRecord[]>("/projects/public");
@@ -16,6 +19,7 @@ export default function ProjectsList() {
     (project) =>
       (project.status === "ON_GOING" ? "ongoing" : "completed") === filter,
   );
+  const displayed = visible.slice(0, visibleCount);
   return (
     <section
       className={[
@@ -46,7 +50,10 @@ export default function ProjectsList() {
             type="button"
             aria-pressed={filter === item.id}
             aria-controls="project-results"
-            onClick={() => setFilter(item.id)}
+            onClick={() => {
+              setFilter(item.id);
+              setVisibleCount(PAGE_SIZE);
+            }}
           >
             {item.label}
           </button>
@@ -57,11 +64,23 @@ export default function ProjectsList() {
           className="absolute w-[1px] h-[1px] overflow-hidden [clip-path:inset(50%)]"
           role="status"
         >
-          {visible.length} projects shown.
+          {displayed.length} of {visible.length} projects shown.
         </p>
-        {visible.map((project) => (
+        {displayed.map((project) => (
           <ProjectCard key={project.uuid} project={project} />
         ))}
+        {displayed.length < visible.length && (
+          <div className="flex justify-center">
+            <button
+              type="button"
+              className="bg-brand-navy text-surface rounded-[calc(8*var(--u))] border-0 px-[calc(20*var(--u))] py-[calc(14*var(--u))] text-[length:calc(20*var(--u))] leading-[calc(26*var(--u))] font-bold uppercase hover:bg-brand-blue focus-visible:bg-brand-blue hover:text-brand-navy! focus-visible:text-brand-navy! transition-colors [@media(max-width:1100px)]:text-[14px] [@media(max-width:1100px)]:leading-[20px] [@media(max-width:1100px)]:px-[18px] [@media(max-width:1100px)]:py-[12px]"
+              aria-controls="project-results"
+              onClick={() => setVisibleCount((count) => count + PAGE_SIZE)}
+            >
+              View more projects
+            </button>
+          </div>
+        )}
         {error && <p role="alert">{error}</p>}
         {!projects && !error && <p role="status">Loading projects…</p>}
         {projects && !visible.length && (
