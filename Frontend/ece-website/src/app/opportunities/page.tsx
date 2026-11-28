@@ -26,7 +26,7 @@ export default function OpportunitiesPage() {
             Opportunities Worth <br />
             Saying Yes to
           </h1>
-          <p className={styles.heroCopy}>
+          <p className={`hero-copy ${styles.heroCopy}`}>
             Every meaningful experience starts with a decision to show up. At
             EKE, we make sure that the door to learning and solidarity is always
             open. Our initiatives let you step out of your comfort zone and

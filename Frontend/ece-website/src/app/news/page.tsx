@@ -25,7 +25,7 @@ export default function NewsPage() {
             Community Updates &amp; Shared
             <br className="[@media(max-width:768px)]:hidden" /> Insights
           </h1>
-          <p className="absolute top-[calc(452*var(--u))] left-[calc(508*var(--u))] right-[calc(160*var(--u))] text-[length:calc(40*var(--u))] leading-[1.25] [@media(max-width:768px)]:static [@media(max-width:768px)]:mt-[26px]! [@media(max-width:768px)]:text-[22px] [@media(max-width:768px)]:leading-[1.35]">
+          <p className="hero-copy absolute top-[calc(452*var(--u))] left-[calc(508*var(--u))] right-[calc(160*var(--u))] text-[length:calc(40*var(--u))] leading-[1.25] [@media(max-width:768px)]:static [@media(max-width:768px)]:mt-[26px]! [@media(max-width:768px)]:text-[22px] [@media(max-width:768px)]:leading-[1.35]">
             Discover how EKE nurtures sustainable change from the ground up. Dig
             into our{" "}
             <strong>

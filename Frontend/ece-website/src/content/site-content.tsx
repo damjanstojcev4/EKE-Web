@@ -121,7 +121,7 @@ export const siteContent = {
   },
   heroIntro: {
     className:
-      "[word-break:break-word] font-normal leading-[calc(32*var(--u))] not-italic text-[calc(24*var(--u))] text-white",
+      "hero-copy [word-break:break-word] leading-[calc(32*var(--u))] not-italic text-[calc(24*var(--u))] text-white",
     content: (
       <>
         Since 2014 EKE Bitola has spent lifelong learning into

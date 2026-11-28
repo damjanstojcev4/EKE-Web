@@ -59,6 +59,10 @@ main {
 .font-flex {
   font-family: var(--font-google-flex), sans-serif;
 }
+.hero-copy {
+  font-family: var(--font-google-flex), sans-serif;
+  font-weight: 200;
+}
 .content-block {
   position: relative;
 }

@@ -9,9 +9,11 @@ import styles from "@/components/contact/contact.module.css";
 
 export const metadata = pageMetadata("contact");
 
-// Both service and contact-detail lists use the same exact square markers.
+// Both lists share marker geometry and match their text color.
 const markedItemClasses =
-  "flex items-baseline gap-[calc(19*var(--u))] before:content-[''] before:w-[calc(18*var(--u))] before:h-[calc(18*var(--u))] before:shrink-0 before:bg-brand-turquoise [@media(max-width:768px)]:before:w-[13px] [@media(max-width:768px)]:before:h-[13px] [@media(max-width:768px)]:gap-[14px]";
+  "flex items-baseline gap-[calc(19*var(--u))] before:content-[''] before:w-[calc(18*var(--u))] before:h-[calc(18*var(--u))] before:shrink-0 [@media(max-width:768px)]:before:w-[13px] [@media(max-width:768px)]:before:h-[13px] [@media(max-width:768px)]:gap-[14px]";
+const partnerItemClasses = `${markedItemClasses} before:bg-current`;
+const contactItemClasses = `${markedItemClasses} before:bg-current`;
 
 export default function ContactPage() {
   return (
@@ -32,7 +34,7 @@ export default function ContactPage() {
           >
             Set Change In Motion
           </h1>
-          <p className="text-brand-blue text-[length:calc(40*var(--u))] leading-[1.25] [margin:calc(9*var(--u))_0_0_calc(4*var(--u))]! [@media(max-width:768px)]:text-[length:24px] [@media(max-width:768px)]:[margin:18px_0_0]!">
+          <p className="hero-copy text-brand-blue text-[length:calc(40*var(--u))] leading-[1.25] [margin:calc(9*var(--u))_0_0_calc(4*var(--u))]! [@media(max-width:768px)]:text-[length:24px] [@media(max-width:768px)]:[margin:18px_0_0]!">
             Ready to build a project, partner on a proposal, or join
             <br className="[@media(max-width:768px)]:[display:none]" /> our
             network? Let’s move forward together.
@@ -53,18 +55,18 @@ export default function ContactPage() {
               Partner with EKE
             </h2>
             <ul className="grid grid-rows-[repeat(3,_auto)] grid-flow-col grid-cols-[1fr_1.3fr] gap-[calc(13*var(--u))_calc(25*var(--u))] p-0 [margin:calc(102*var(--u))_0_calc(26*var(--u))] [list-style:none] text-brand-blue text-[length:calc(22*var(--u))] leading-[1.35] [@media(max-width:1100px)]:grid-cols-[1fr] [@media(max-width:1100px)]:grid-flow-row [@media(max-width:1100px)]:grid-rows-[none] [@media(max-width:1100px)]:mt-[30px] [@media(max-width:1100px)]:text-[length:16px] [@media(max-width:768px)]:gap-[14px] [@media(max-width:768px)]:mb-[0]">
-              <li className={markedItemClasses}>
+              <li className={partnerItemClasses}>
                 Joint Projects and Funding Applications
               </li>
-              <li className={markedItemClasses}>
+              <li className={partnerItemClasses}>
                 Hosting or Sending Organizations
               </li>
-              <li className={markedItemClasses}>
+              <li className={partnerItemClasses}>
                 Training and Tailor-Made Programs
               </li>
-              <li className={markedItemClasses}>Erasmus+ Co-Development</li>
-              <li className={markedItemClasses}>ESC Accredited Volunteering</li>
-              <li className={markedItemClasses}>
+              <li className={partnerItemClasses}>Erasmus+ Co-Development</li>
+              <li className={partnerItemClasses}>ESC Accredited Volunteering</li>
+              <li className={partnerItemClasses}>
                 Specialized Curricula Design
               </li>
             </ul>
@@ -112,7 +114,7 @@ export default function ContactPage() {
                   Contact Details
                 </h2>
                 <ul className="[list-style:none] [margin:calc(52*var(--u))_0_0] p-0 grid gap-[calc(13*var(--u))] text-brand-blue text-[length:calc(22*var(--u))] leading-[1.3] [@media(max-width:1100px)]:text-[length:16px] [@media(max-width:1100px)]:[overflow-wrap:anywhere] [@media(max-width:768px)]:mt-[24px] [@media(max-width:768px)]:gap-[14px]">
-                  <li className={markedItemClasses}>
+                  <li className={contactItemClasses}>
                     <span>
                       <strong>Email:</strong>{" "}
                       <a
@@ -123,7 +125,7 @@ export default function ContactPage() {
                       </a>
                     </span>
                   </li>
-                  <li className={markedItemClasses}>
+                  <li className={contactItemClasses}>
                     <span>
                       <strong>Phone:</strong>{" "}
                       <a
@@ -134,7 +136,7 @@ export default function ContactPage() {
                       </a>
                     </span>
                   </li>
-                  <li className={markedItemClasses}>
+                  <li className={contactItemClasses}>
                     <span>
                       <strong>Address:</strong> Belgradska 27,
                       <br />

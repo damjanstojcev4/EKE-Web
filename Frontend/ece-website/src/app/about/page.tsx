@@ -30,7 +30,7 @@ export default function About() {
             Inspiring Locally, Impacting
             <br /> Globally
           </h1>
-          <p className={styles.intro}>
+          <p className={`hero-copy ${styles.intro}`}>
             European Cultural Epicenter (EKE) Bitola is a vision-led non-profit
             organization from N. Macedonia. Established in 2012 by Youth in
             Action alumni, EKE has grown from a passionate grassroots initiative

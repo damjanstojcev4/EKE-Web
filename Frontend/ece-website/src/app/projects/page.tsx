@@ -37,6 +37,7 @@ export default function ProjectsPage() {
           <p
             className={[
               styles.heroCopy,
+              "hero-copy",
               "absolute left-[calc(594*var(--u))] top-[calc(477*var(--u))] w-[calc(1143*var(--u))] text-[length:calc(24*var(--u))] leading-[calc(32*var(--u))] text-white",
               "[@media(max-width:1100px)]:static [@media(max-width:1100px)]:w-auto [@media(max-width:1100px)]:text-[18px] [@media(max-width:1100px)]:leading-[1.5] [@media(max-width:1100px)]:mt-[25px]! [@media(max-width:1100px)]:max-w-[850px]",
               "[@media(max-width:700px)]:static [@media(max-width:700px)]:w-auto [@media(max-width:700px)]:text-[18px] [@media(max-width:700px)]:leading-[1.5] [@media(max-width:700px)]:mt-[28px]!",

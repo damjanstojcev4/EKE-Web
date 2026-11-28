@@ -98,7 +98,7 @@ export default function TrainingPage() {
           </h1>
           <p
             className={[
-              "absolute top-[calc(500*var(--u))] left-[calc(870*var(--u))] w-[calc(900*var(--u))] text-[length:calc(24*var(--u))] leading-[calc(32*var(--u))]",
+              "hero-copy absolute top-[calc(500*var(--u))] left-[calc(870*var(--u))] w-[calc(900*var(--u))] text-[length:calc(24*var(--u))] leading-[calc(32*var(--u))]",
               "[@media(max-width:1100px)]:static [@media(max-width:1100px)]:w-[auto] [@media(max-width:1100px)]:text-[length:18px] [@media(max-width:1100px)]:leading-[1.5] [@media(max-width:1100px)]:mt-[30px]!",
             ].join(" ")}
           >
