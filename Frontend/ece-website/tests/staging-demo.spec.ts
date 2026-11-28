@@ -117,7 +117,8 @@ for (const width of [390, 768, 1440, 1920]) {
       fullPage: true,
     });
     await page.getByRole("button", { name: "Ongoing", exact: true }).click();
-    await expect(cards).toHaveCount(9);
+    await expect(cards).toHaveCount(5);
+    await expect(more).toBeVisible();
     await page.route("**/api/news/homepage", (r) =>
       r.fulfill({
         json: [1, 2, 3].map((id) => ({
