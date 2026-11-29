@@ -81,6 +81,23 @@ class ProjectApiTests {
         fields=required(); for(String key:List.of("programme","currency","countries","keyAction","actionType","website","topics","endDate")) fields.put(key,""); fields.put("clearGrantValue","true");
         p=save(uuid,fields); assertThat(p.path("grantValue").isNull()).isTrue(); assertThat(p.path("endDate").isNull()).isTrue();
     }
+    @ParameterizedTest @ValueSource(strings={"EUR", "USD", "MKD"})
+    void supportedCurrenciesPersistOnCreateAndUpdate(String currency) throws Exception {
+        var fields=required(); fields.put("currency",currency); fields.put("grantValue","123.45");
+        var p=save(null,fields); String uuid=p.path("uuid").asText();
+        assertThat(p.path("currency").asText()).isEqualTo(currency);
+        fields.put("currency","EUR".equals(currency)?"USD":"EUR"); save(uuid,fields);
+        fields.put("currency",currency); save(uuid,fields);
+        mvc.perform(get("/projects/get/"+uuid)).andExpect(jsonPath("$.currency").value(currency)).andExpect(jsonPath("$.grantValue").value(123.45));
+    }
+    @ParameterizedTest @ValueSource(strings={"GBP", "ABC", "eur", "EU", " EUR", "   "})
+    void unsupportedCurrenciesRejectCreateAndUpdateWithoutChangingSavedValues(String currency) throws Exception {
+        var fields=required(); fields.put("currency","EUR");
+        String uuid=save(null,fields).path("uuid").asText(); fields.put("currency",currency);
+        mvc.perform(form(null,fields)).andExpect(status().isBadRequest());
+        mvc.perform(form(uuid,fields)).andExpect(status().isBadRequest());
+        mvc.perform(get("/projects/get/"+uuid)).andExpect(jsonPath("$.currency").value("EUR"));
+    }
     @Test void summaryAndPdfUploadReplaceRemoveAndPublicRetrieval() throws Exception {
         var result=mvc.perform(form(null,required()).file(image("image")).file(pdf())).andExpect(status().isOk()).andReturn();
         var p=json.readTree(result.getResponse().getContentAsString()); String uuid=p.path("uuid").asText();

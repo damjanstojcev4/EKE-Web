@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { apiRequest } from "@/lib/admin-api";
 import s from "./admin.module.css";
 
@@ -17,6 +17,7 @@ export default function ProjectLogos({
   onError: (error: unknown) => void;
 }) {
   const [busy, setBusy] = useState(false);
+  const uploading = useRef(false);
   const [error, setError] = useState("");
   let logos: Logo[] = [];
   try {
@@ -29,11 +30,16 @@ export default function ProjectLogos({
     onChange(JSON.stringify(items));
   }
   async function upload(files: File[], replace?: number) {
-    if (!files.length) return;
+    if (!files.length || uploading.current) return;
     if (replace === undefined && logos.length + files.length > 8) {
       setError("A project can have at most 8 partner logos.");
       return;
     }
+    if (files.some(file => !/^image\/(png|jpeg|webp|gif)$/.test(file.type) || file.size > 5 * 1024 * 1024)) {
+      setError("Choose a PNG, JPG, WebP or GIF image up to 5 MB.");
+      return;
+    }
+    uploading.current = true;
     setBusy(true);
     onBusy(true);
     setError("");
@@ -62,19 +68,20 @@ export default function ProjectLogos({
       setError((cause as Error).message);
       onError(cause);
     } finally {
+      uploading.current = false;
       setBusy(false);
       onBusy(false);
     }
   }
   return (
     <div className={s.full}>
-      <p>Partner logos ({logos.length}/8)</p>
+      <p aria-live="polite">Partner logos ({logos.length}/8)</p>
       <p>
         PNG, JPG, WebP or GIF · up to 5 MB each. Displayed in the order below.
       </p>
       {error && <p role="alert">{error}</p>}
       {busy && <p role="status">Uploading partner logos…</p>}
-      <ol style={{ display: "grid", gap: 16, marginBlock: 12 }}>
+      <ol className={s.logoGrid}>
         {logos.map((logo, index) => (
           <li key={index} className={s.upload}>
             <img
@@ -82,7 +89,7 @@ export default function ProjectLogos({
               alt={logo.alt || `Partner logo ${index + 1}`}
               width={100}
               height={100}
-              style={{ objectFit: "contain", width: 100, height: 100 }}
+              className={s.logoPreview}
             />
             <label>
               Replace partner logo {index + 1}
@@ -96,14 +103,7 @@ export default function ProjectLogos({
                 }}
               />
             </label>
-            <div
-              style={{
-                display: "flex",
-                flexWrap: "wrap",
-                gap: 8,
-                marginTop: 8,
-              }}
-            >
+            <div className={s.logoActions}>
               <button
                 className={s.secondary}
                 type="button"
@@ -146,6 +146,8 @@ export default function ProjectLogos({
           </li>
         ))}
       </ol>
+      {logos.length >= 8 && <p role="status">Maximum of 8 logos reached. Remove a logo to add another.</p>}
+      {!logos.length && <p>No partner logos yet. Add up to 8 logos.</p>}
       <label>
         Add partner logos
         <input

@@ -11,6 +11,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ApiError, apiRequest, getCurrentAdmin, logout } from "@/lib/admin-api";
 import ProjectLogos from "./ProjectLogos";
+import ProjectMultiSelect, { countries, selectedValues } from "./ProjectMultiSelect";
 import SessionAdmin from "./SessionAdmin";
 import s from "./admin.module.css";
 import {
@@ -970,19 +971,17 @@ export default function AdminDashboard() {
                         </label>
                         <label>
                           Currency
-                          <input
-                            maxLength={3} pattern="[A-Z]{3}"
+                          <select
+                            aria-label="Currency"
                             value={editor.currency}
                             onChange={(e) => field("currency", e.target.value)}
-                          />
+                          >
+                            <option value="">Select currency</option>
+                            {["EUR", "USD", "MKD"].map(currency => <option key={currency} value={currency}>{currency}</option>)}
+                            {editor.currency && !["EUR", "USD", "MKD"].includes(editor.currency) && <option value={editor.currency} disabled>{editor.currency} (choose a supported currency)</option>}
+                          </select>
                         </label>
-                        <label>
-                          Countries covered (comma-separated)
-                          <input
-                            value={editor.countries}
-                            onChange={(e) => field("countries", e.target.value)}
-                          />
-                        </label>
+                        <ProjectMultiSelect label="Countries covered" value={editor.countries} suggestions={countries} onChange={value => field("countries", value)} />
                         <label>
                           Key Action
                           <input
@@ -1007,13 +1006,7 @@ export default function AdminDashboard() {
                             onChange={(e) => field("website", e.target.value)}
                           />
                         </label>
-                        <label>
-                          Topics (comma-separated)
-                          <input
-                            value={editor.topics}
-                            onChange={(e) => field("topics", e.target.value)}
-                          />
-                        </label>
+                        <ProjectMultiSelect label="Topics" value={editor.topics} suggestions={entries.filter(entry => entry.kind === "projects").flatMap(entry => selectedValues(entry.topics))} custom onChange={value => field("topics", value)} />
                         <ProjectLogos value={editor.partnerMediaJson} onChange={value => field("partnerMediaJson", value)} onBusy={setBusy} onError={handleError} />
                         {(["background", "objectives", "implementation"] as const).map(key => (
                           <label key={key} className={s.full}>

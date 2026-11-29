@@ -24,7 +24,7 @@ test("missing, invalid, and deleted projects never render stale content", async 
   }
 });
 
-for (const width of [1920, 1024, 390]) {
+for (const width of [1920, 1440, 768, 390]) {
   test(`complete project fields and media retain their layout at ${width}px`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.setViewportSize({ width, height: 900 });
@@ -50,6 +50,28 @@ for (const width of [1920, 1024, 390]) {
     await expect(page.getByRole("link", { name: "Download PDF", exact: true })).toHaveAttribute("href", pdf);
     // Actual file bytes/download headers are exercised against Spring Boot in projects-live.spec.ts.
     await expect(page.getByRole("link", { name: "Download PDF", exact: true })).toHaveAttribute("download", "");
+    await expect(page.getByRole("link", { name: "Download PDF", exact: true }).locator("img")).toHaveAttribute("src", "/assets/project-details/arrow-down.svg");
+    const downloadButton = page.getByRole("link", { name: "Download PDF", exact: true });
+    const buttonBox = await downloadButton.boundingBox();
+    const iconBox = await downloadButton.locator("img").boundingBox();
+    expect(buttonBox!.width).toBeLessThan(300);
+    expect(Math.abs((iconBox!.y + iconBox!.height / 2) - (buttonBox!.y + buttonBox!.height / 2))).toBeLessThan(1);
+    await downloadButton.focus();
+    expect(await downloadButton.evaluate(element => parseFloat(getComputedStyle(element).outlineWidth))).toBeGreaterThan(0);
+    const downloaded = page.waitForEvent("download");
+    await downloadButton.click();
+    expect((await downloaded).suggestedFilename()).toBe("project.pdf");
+    for (const name of ["Background", "Objectives", "Implementation"]) {
+      const square = await page.getByRole("heading", { name, exact: true }).evaluate(element => {
+        const style = getComputedStyle(element, "::before");
+        return { width: parseFloat(style.width), height: parseFloat(style.height), color: style.backgroundColor, left: style.left, top: style.top };
+      });
+      expect(square.width).toBeGreaterThanOrEqual(10);
+      expect(square.width).toBeLessThanOrEqual(17);
+      expect(square.height).toBe(square.width);
+      expect(square.color).toBe("rgb(77, 166, 255)");
+      expect(square.left).toBe("0px"); expect(square.top).toBe("0px");
+    }
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
     await page.evaluate(() => window.scrollTo(0, 0));
     await page.screenshot({ path: `test-results/project-complete-${width}.png`, fullPage: true });

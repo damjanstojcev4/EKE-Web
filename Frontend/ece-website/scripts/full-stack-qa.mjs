@@ -168,8 +168,15 @@ try {
   await page.getByRole("button", { name: "Add project", exact: true }).click();
   await page.getByLabel("Title *", { exact: true }).fill("Local QA project");
   await page.getByRole("textbox", { name: "Summary *", exact: true }).fill("Local QA project details");
-  for (const [label, value] of Object.entries({ Programme: "Erasmus+", "EU Grant": "12000", Currency: "EUR", "Countries covered (comma-separated)": "North Macedonia", "Key Action": "KA2", "Action Type": "Cooperation", Website: "https://example.org/project", "Topics (comma-separated)": "Education, Inclusion" })) {
+  for (const [label, value] of Object.entries({ Programme: "Erasmus+", "EU Grant": "12000", "Key Action": "KA2", "Action Type": "Cooperation", Website: "https://example.org/project" })) {
     await page.getByLabel(label, { exact: true }).fill(value);
+  }
+  await page.getByLabel("Currency", { exact: true }).selectOption("EUR");
+  for (const [label, items] of [["Countries covered", ["North Macedonia"]], ["Topics", ["Education", "Inclusion"]]]) {
+    for (const item of items) {
+      await page.getByRole("combobox", { name: label, exact: true }).fill(item);
+      await page.getByRole("combobox", { name: label, exact: true }).press("Enter");
+    }
   }
   await page.getByLabel("Start date *", { exact: true }).fill("2026-01-01");
   await page.getByLabel("End date", { exact: true }).fill("2027-01-01");

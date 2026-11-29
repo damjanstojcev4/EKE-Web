@@ -61,7 +61,7 @@ public class ProjectController {
         }
         if (r.programme()!=null) project.setProgramme(validation.text(r.programme(),255));
         if (r.grantValue()!=null) { if(r.grantValue().signum()<0) validation.fail("Grant cannot be negative"); project.setGrantValue(r.grantValue()); }
-        if (r.currency()!=null) { if(!r.currency().isBlank() && !r.currency().matches("[A-Z]{3}")) validation.fail("Currency must be a three-letter code"); project.setCurrency(r.currency()); }
+        if (r.currency()!=null) { if(!r.currency().isEmpty() && !java.util.Set.of("EUR", "USD", "MKD").contains(r.currency())) validation.fail("Choose EUR, USD or MKD"); project.setCurrency(r.currency()); }
         if (r.countries()!=null) project.setCountries(validation.text(r.countries(),2000));
         if (r.keyAction()!=null) project.setKeyAction(validation.text(r.keyAction(),255));
         if (r.actionType()!=null) project.setActionType(validation.text(r.actionType(),255));

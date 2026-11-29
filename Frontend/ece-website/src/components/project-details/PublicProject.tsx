@@ -231,6 +231,7 @@ export default function PublicProject({ slug }: { slug: string | null }) {
             <div
               className={[
                 styles.content,
+                "[&_h2]:relative [&_h2]:before:content-[''] [&_h2]:before:absolute [&_h2]:before:left-0 [&_h2]:before:top-0 [&_h2]:before:-translate-y-1/2 [&_h2]:before:size-[clamp(10px,calc(17*var(--u)),17px)] [&_h2]:before:bg-brand-blue",
                 "min-h-[calc(1592*var(--u))] [padding:calc(151*var(--u))_calc(80*var(--u))_calc(145*var(--u))]",
                 "[@media(max-width:1100px)]:min-h-0 [@media(max-width:1100px)]:[padding:72px_32px]",
                 "[@media(max-width:700px)]:[padding:56px_24px]",
@@ -303,6 +304,7 @@ export default function PublicProject({ slug }: { slug: string | null }) {
                 {mediaUrl(p.pdfUrl) ? (
                   <a
                     className={[
+                      "justify-self-start self-start focus-visible:outline-2 focus-visible:outline-offset-4",
                       "inline-flex items-center gap-[calc(18*var(--u))] mt-[calc(40*var(--u))] min-h-[calc(73*var(--u))] [border:1px_solid_#fff] rounded-[calc(6*var(--u))] [padding:calc(12*var(--u))_calc(17*var(--u))] bg-transparent text-white! text-[length:calc(18*var(--u))] font-bold uppercase",
                       "[&:not([aria-disabled=true]):is(:hover,:active,:focus-visible)]:bg-brand-blue [&:not([aria-disabled=true]):is(:hover,:active,:focus-visible)]:text-brand-navy! [&:not([aria-disabled=true]):is(:hover,:active,:focus-visible)]:border-brand-blue",
                       "[@media(max-width:1100px)]:text-[16px] [@media(max-width:1100px)]:min-h-[52px] [@media(max-width:1100px)]:[padding:12px_16px] [@media(max-width:1100px)]:gap-[16px] [@media(max-width:1100px)]:mt-[24px]",
@@ -311,6 +313,8 @@ export default function PublicProject({ slug }: { slug: string | null }) {
                     download
                   >
                     Download PDF
+                    <img src="/assets/project-details/arrow-down.svg" alt="" aria-hidden="true" width={27} height={35}
+                      className="shrink-0 w-[calc(27*var(--u))] h-[calc(35*var(--u))] [@media(max-width:1100px)]:w-[22px] [@media(max-width:1100px)]:h-[29px]" />
                   </a>
                 ) : null}
                 <div>

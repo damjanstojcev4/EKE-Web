@@ -109,6 +109,66 @@ async function required(page: Page) {
   for (const name of ["Background", "Objectives", "Implementation"])
     await page.getByLabel(`${name} *`, { exact: true }).fill(`${name} content`);
 }
+
+for (const [width, currency] of [[1440, "EUR"], [768, "USD"], [390, "MKD"]] as const) {
+  test(`searchable selections, currency and logo layout at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    const api = await mockProjects(page);
+    await openProjects(page); await required(page);
+    await page.getByLabel("Currency", { exact: true }).selectOption(currency);
+    await page.getByLabel("EU Grant", { exact: true }).fill("123.45");
+    const country = page.getByRole("combobox", { name: "Countries covered", exact: true });
+    const topic = page.getByRole("combobox", { name: "Topics", exact: true });
+    await expect(page.getByText("No countries covered selected.", { exact: true })).toBeVisible();
+    await country.fill("Maced");
+    await page.getByRole("option", { name: "North Macedonia", exact: true }).click();
+    await country.fill("north macedonia");
+    await expect(page.getByRole("option", { name: "North Macedonia", exact: true })).toHaveCount(0);
+    await country.press("Enter");
+    await country.fill("Albania"); await country.press("Enter");
+    await country.fill("United"); await country.press("ArrowDown");
+    await expect(page.getByRole("option", { name: "United Kingdom", exact: true })).toHaveAttribute("aria-selected", "true");
+    await country.press("Enter");
+    await page.getByRole("button", { name: "Remove Albania", exact: true }).click();
+    await expect(country).toBeFocused();
+    await country.press("Backspace");
+    await country.fill("Italy"); await country.press("Enter"); await country.press("Escape");
+    await expect(country).toHaveAttribute("aria-expanded", "false");
+    await topic.fill("Youth Employment"); await topic.press("Enter");
+    await topic.fill("youth employment"); await topic.press("Enter");
+    await expect(page.getByRole("button", { name: "Remove Youth Employment", exact: true })).toHaveCount(1);
+    await topic.fill("Education"); await topic.press("Enter");
+    await page.getByRole("button", { name: "Remove Education", exact: true }).click();
+    await topic.fill("Social Inclusion"); await topic.press("Enter");
+    await page.getByLabel("Add partner logos", { exact: true }).setInputFiles(Array.from({ length: 3 }, (_, i) => ({ name: `logo-${i}.png`, mimeType: "image/png", buffer: png })));
+    await expect(page.getByText("Partner logos (3/8)", { exact: true })).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    await page.screenshot({ path: `test-results/project-admin-${width}.png`, fullPage: true });
+    await page.getByRole("button", { name: "Save changes", exact: true }).click();
+    await expect(page.getByRole("heading", { name: "Lifecycle project", exact: true })).toBeVisible();
+    expect(api.writes[0]).toMatchObject({ currency, grantValue: "123.45", countries: "North Macedonia, Italy", topics: "Youth Employment, Social Inclusion" });
+    await page.getByRole("button", { name: "Edit Lifecycle project", exact: true }).click();
+    await expect(page.getByLabel("Currency", { exact: true })).toHaveValue(currency);
+    await expect(page.getByRole("list", { name: "Selected countries covered" })).toHaveText("North Macedonia×Italy×");
+    await expect(page.getByRole("list", { name: "Selected topics" })).toHaveText("Youth Employment×Social Inclusion×");
+    await page.getByRole("button", { name: "Remove Youth Employment", exact: true }).click();
+    await topic.fill("youth");
+    await expect(page.getByRole("option", { name: "Youth Employment", exact: true })).toBeVisible();
+    await topic.press("Enter");
+    await expect(page.getByRole("button", { name: "Remove Youth Employment", exact: true })).toBeVisible();
+  });
+}
+
+test("invalid logo batches are rejected before any upload", async ({ page }) => {
+  await mockProjects(page); await openProjects(page);
+  let requests = 0;
+  page.on("request", request => { if (request.url().endsWith("/projects/media")) requests++; });
+  for (const invalid of [{ name: "invalid.svg", mimeType: "image/svg+xml", buffer: Buffer.from("<svg/>") }, { name: "large.png", mimeType: "image/png", buffer: Buffer.alloc(5 * 1024 * 1024 + 1) }]) {
+    await page.getByLabel("Add partner logos", { exact: true }).setInputFiles([{ name: "valid.png", mimeType: "image/png", buffer: png }, invalid]);
+    await expect(page.getByRole("alert").filter({ hasText: "up to 5 MB" })).toBeVisible();
+    expect(requests).toBe(0);
+  }
+});
 test("projects create with required fields, reopen, edit optional fields, and preserve failed drafts", async ({
   page,
 }) => {
@@ -151,11 +211,13 @@ test("projects create with required fields, reopen, edit optional fields, and pr
   ).toHaveValue("Project summary");
   await page.getByLabel("Programme", { exact: true }).fill("Erasmus+");
   await page.getByLabel("EU Grant", { exact: true }).fill("60000.25");
-  await page.getByLabel("Currency", { exact: true }).fill("EUR");
-  await page
-    .getByLabel("Countries covered (comma-separated)")
-    .fill("Italy, North Macedonia");
-  await page.getByLabel("Topics (comma-separated)").fill("Media, Inclusion");
+  await page.getByLabel("Currency", { exact: true }).selectOption("EUR");
+  for (const [label, items] of [["Countries covered", ["Italy", "North Macedonia"]], ["Topics", ["Media", "Inclusion"]]] as const) {
+    for (const item of items) {
+      await page.getByRole("combobox", { name: label, exact: true }).fill(item);
+      await page.getByRole("combobox", { name: label, exact: true }).press("Enter");
+    }
+  }
   await page.getByLabel("Key Action", { exact: true }).fill("Cooperation");
   await page.getByLabel("Action Type", { exact: true }).fill("Partnerships");
   await page.getByLabel("Website", { exact: true }).fill("https://example.org");
@@ -179,9 +241,9 @@ test("projects create with required fields, reopen, edit optional fields, and pr
   await expect(
     page.getByRole("combobox", { name: "Status", exact: true }),
   ).toHaveValue("completed");
-  await expect(
-    page.getByLabel("Countries covered (comma-separated)"),
-  ).toHaveValue("Italy, North Macedonia");
+  await expect(page.getByRole("list", { name: "Selected countries covered" })).toHaveText("Italy×North Macedonia×");
+  expect(api.writes[1].countries).toBe("Italy, North Macedonia");
+  expect(api.writes[1].topics).toBe("Media, Inclusion");
 });
 test("partner controls enforce eight, retain failures, reorder, replace and remove", async ({
   page,
@@ -235,6 +297,7 @@ test("partner controls enforce eight, retain failures, reorder, replace and remo
   await page
     .getByRole("button", { name: "Remove partner logo 8", exact: true })
     .click();
+  await expect(page.getByLabel("Add partner logos", { exact: true })).toBeEnabled();
   await page.getByRole("button", { name: "Save changes", exact: true }).click();
   await page
     .getByRole("button", { name: "Edit Lifecycle project", exact: true })

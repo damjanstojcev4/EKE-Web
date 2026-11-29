@@ -61,11 +61,13 @@ test("real Admin to Spring Boot to public details lifecycle", async ({
   ).toHaveValue("Background persisted text");
   await page.getByLabel("Programme", { exact: true }).fill("Erasmus+");
   await page.getByLabel("EU Grant", { exact: true }).fill("60000.25");
-  await page.getByLabel("Currency", { exact: true }).fill("EUR");
-  await page
-    .getByLabel("Countries covered (comma-separated)")
-    .fill("Italy, North Macedonia");
-  await page.getByLabel("Topics (comma-separated)").fill("Media, Inclusion");
+  await page.getByLabel("Currency", { exact: true }).selectOption("EUR");
+  for (const [label, items] of [["Countries covered", ["Italy", "North Macedonia"]], ["Topics", ["Media", "Inclusion"]]] as const) {
+    for (const item of items) {
+      await page.getByRole("combobox", { name: label, exact: true }).fill(item);
+      await page.getByRole("combobox", { name: label, exact: true }).press("Enter");
+    }
+  }
   await page.getByLabel("Key Action", { exact: true }).fill("Cooperation");
   await page.getByLabel("Action Type", { exact: true }).fill("Partnerships");
   await page.getByLabel("Website", { exact: true }).fill("https://example.org");
@@ -162,9 +164,7 @@ test("real Admin to Spring Boot to public details lifecycle", async ({
   await page.goto("/admin/");
   await projects();
   await edit();
-  await expect(page.getByLabel("Topics (comma-separated)")).toHaveValue(
-    "Media, Inclusion",
-  );
+  await expect(page.getByRole("list", { name: "Selected topics" })).toHaveText("Media×Inclusion×");
   await expect(
     page.getByRole("link", { name: "View current document" }),
   ).toHaveAttribute("href", records.pdfUrl);
