@@ -1,4 +1,7 @@
 export type ProjectRecord = {
+  background: string;
+  objectives: string;
+  implementation: string;
   resourcesJson: string | null;
   partnerMediaJson: string | null;
   uuid: string;

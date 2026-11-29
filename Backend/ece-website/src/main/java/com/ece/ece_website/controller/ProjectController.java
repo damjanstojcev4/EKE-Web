@@ -11,11 +11,9 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
-import java.io.File;
 import java.io.IOException;
 import java.time.LocalDate;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 import java.util.UUID;
 import java.util.stream.Collectors;
@@ -31,9 +29,12 @@ public class ProjectController {
     private ProjectService projectService;
 
     @Autowired private com.ece.ece_website.service.ContentValidation validation;
+    @Autowired private com.ece.ece_website.service.ProjectContent projectContent;
+    @Autowired private com.ece.ece_website.service.ProjectUploadValidation uploadValidation;
     @PostMapping(value="/media", consumes=MediaType.MULTIPART_FORM_DATA_VALUE)
     public java.util.Map<String,String> uploadSupportingMedia(@RequestParam("file") MultipartFile file) throws IOException {
         boolean pdf="application/pdf".equals(file.getContentType());
+        uploadValidation.check(file, pdf);
         String filename=validation.upload(file,java.nio.file.Path.of(pdf?PDF_UPLOAD_DIR:IMAGE_UPLOAD_DIR),pdf);
         return java.util.Map.of("url","/api/uploads/"+(pdf?"pdf/":"images/")+filename);
     }
@@ -52,7 +53,12 @@ public class ProjectController {
         if (project.getSlug()==null) project.setSlug("project-"+project.getUuid());
         if (projectService.findAll().stream().anyMatch(p -> p.getId()!=project.getId() && project.getSlug().equals(p.getSlug()))) throw new org.springframework.web.server.ResponseStatusException(org.springframework.http.HttpStatus.CONFLICT,"Slug already exists");
         if(r.resourcesJson()!=null) project.setResourcesJson(validation.mediaReferences(r.resourcesJson(),false));
-        if(r.partnerMediaJson()!=null) project.setPartnerMediaJson(validation.mediaReferences(r.partnerMediaJson(),true));
+        if(r.partnerMediaJson()!=null) {
+            String media = validation.mediaReferences(r.partnerMediaJson(),true);
+            try { if (new com.fasterxml.jackson.databind.ObjectMapper().readTree(media).size() > 8) validation.fail("Partners support a maximum of 8 logo images"); }
+            catch (com.fasterxml.jackson.core.JsonProcessingException e) { validation.fail("Invalid partner logos"); }
+            project.setPartnerMediaJson(media);
+        }
         if (r.programme()!=null) project.setProgramme(validation.text(r.programme(),255));
         if (r.grantValue()!=null) { if(r.grantValue().signum()<0) validation.fail("Grant cannot be negative"); project.setGrantValue(r.grantValue()); }
         if (r.currency()!=null) { if(!r.currency().isBlank() && !r.currency().matches("[A-Z]{3}")) validation.fail("Currency must be a three-letter code"); project.setCurrency(r.currency()); }
@@ -62,11 +68,25 @@ public class ProjectController {
         if (r.website()!=null) project.setWebsite(validation.url(r.website()));
         if (r.topics()!=null) project.setTopics(validation.text(r.topics(),2000));
         if (r.contentJson()!=null) project.setContentJson(validation.blocks(r.contentJson()));
+        project.setContentJson(validation.blocks(projectContent.merge(project.getContentJson(), r.background(), r.objectives(), r.implementation())));
         if (r.imageAlt()!=null) project.setImageAlt(validation.text(r.imageAlt(),255));
         if (r.downloadDescription()!=null) project.setDownloadDescription(validation.text(r.downloadDescription(),4000));
         if (project.getTitle()==null || project.getTitle().isBlank() || project.getTitle().length()>255 || project.getBudget()<0) validation.fail("Valid title and nonnegative budget required");
+        if (project.getDescription()==null || project.getDescription().isBlank()) validation.fail("Summary is required");
+        if (project.getStartDate()==null) validation.fail("Start date is required");
         validation.text(project.getQuickSummary(),4000);
         if(project.getStartDate()!=null && project.getEndDate()!=null && project.getEndDate().isBefore(project.getStartDate())) validation.fail("End date precedes start date");
+    }
+    private LocalDate projectDate(String value) {
+        try { return LocalDate.parse(value); }
+        catch (java.time.format.DateTimeParseException e) { validation.fail("Use a valid date in YYYY-MM-DD format"); return null; }
+    }
+    private ProjectStatus projectStatus(String value) {
+        return switch (value.toUpperCase(java.util.Locale.ROOT).replace(" ", "_")) {
+            case "ONGOING", "ON_GOING" -> ProjectStatus.ON_GOING;
+            case "COMPLETED", "PAST" -> ProjectStatus.PAST;
+            default -> throw new org.springframework.web.server.ResponseStatusException(org.springframework.http.HttpStatus.BAD_REQUEST, "Select Ongoing or Completed");
+        };
     }
     @GetMapping("/")
     List<ProjectResponseDTO> getAllProjects() {
@@ -99,18 +119,19 @@ public class ProjectController {
     @PutMapping(value = "/{uuid}", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public ResponseEntity<ProjectResponseDTO> updateProject(
             @PathVariable UUID uuid,
+            jakarta.servlet.http.HttpServletRequest request,
             @RequestParam(defaultValue = "false") boolean removeImage,
             @RequestParam(defaultValue = "false") boolean removeLogo,
             @RequestParam(defaultValue = "false") boolean removePdf,
             @RequestParam(defaultValue = "false") boolean clearGrantValue,
             @RequestParam("title") String title,
-            @RequestParam("budget") long budget,
+            @RequestParam(value="budget", defaultValue="0") long budget,
             @RequestParam("description") String description,
-            @RequestParam("quickSummary") String quickSummary,
+            @RequestParam(value="quickSummary", defaultValue="") String quickSummary,
             @RequestParam(value = "startDate", required = false) String startDate, // or LocalDate (recommended)
             @RequestParam(value = "endDate", required = false) String endDate, // or LocalDate (recommended)
             @RequestParam(value = "partners", required = false) List<String> partners,
-            @RequestParam("status") ProjectStatus status,
+            @RequestParam(value="status", required=false) String status,
             @RequestParam(value = "image", required = false) MultipartFile imageFile,
             @RequestParam(value = "pdf", required = false) MultipartFile pdfFile,
             @RequestParam(value = "logo", required = false) MultipartFile logo,
@@ -119,29 +140,31 @@ public class ProjectController {
         Project existing = projectService.findEntityByUuid(uuid);
 
         existing.setTitle(title);
-        existing.setBudget(budget);
+        if (request.getParameter("budget") != null) existing.setBudget(budget);
         existing.setDescription(description);
-        existing.setQuickSummary(quickSummary);
+        if (request.getParameter("quickSummary") != null) existing.setQuickSummary(quickSummary);
 
         // Missing parameters preserve values; explicit empty fields clear them.
-        if (startDate != null) existing.setStartDate(startDate.isBlank() ? null : LocalDate.parse(startDate));
-        if (endDate != null) existing.setEndDate(endDate.isBlank() ? null : LocalDate.parse(endDate));
+        if (startDate != null) existing.setStartDate(startDate.isBlank() ? null : projectDate(startDate));
+        if (endDate != null) existing.setEndDate(endDate.isBlank() ? null : projectDate(endDate));
         if (clearGrantValue) existing.setGrantValue(null);
         // Detach references only: shared or legacy files must not be deleted.
         if (removeImage) existing.setImageFilePath(null);
         if (removeLogo) existing.setLogoFilePath(null);
         if (removePdf) existing.setPdfFilePath(null);
 
-        // ✅ IMPORTANT: keep collection mutable and handle null (deleted all partners)
-        existing.getPartners().clear();
+        // Omitted legacy partner names preserve saved data; an explicit empty value clears it.
         if (partners != null) {
-            existing.getPartners().addAll(new ArrayList<>(partners));
+            existing.getPartners().clear();
+            existing.getPartners().addAll(partners.stream().filter(p -> !p.isBlank()).toList());
         }
 
-        existing.setStatus(status);
+        if (status != null && !status.isBlank()) existing.setStatus(projectStatus(status));
 
-        new File(IMAGE_UPLOAD_DIR).mkdirs();
-        new File(PDF_UPLOAD_DIR).mkdirs();
+        details(existing, detail);
+        uploadValidation.check(imageFile, false);
+        uploadValidation.check(pdfFile, true);
+        uploadValidation.check(logo, false);
 
         if (imageFile != null && !imageFile.isEmpty()) {
             String imageFileName = validation.upload(imageFile, java.nio.file.Path.of(IMAGE_UPLOAD_DIR), false);
@@ -153,7 +176,6 @@ public class ProjectController {
             existing.setPdfFilePath(pdfFileName);
         }
 
-        details(existing, detail);
         if(logo!=null && !logo.isEmpty()) existing.setLogoFilePath(validation.upload(logo, java.nio.file.Path.of(IMAGE_UPLOAD_DIR), false));
         Project updated = projectService.save(existing);
         return ResponseEntity.ok(ProjectMapper.toDTO(updated));
@@ -169,9 +191,9 @@ public class ProjectController {
     @PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public ResponseEntity<ProjectResponseDTO> addProject(
             @RequestParam("title") String title,
-            @RequestParam("budget") long budget,
+            @RequestParam(value="budget", defaultValue="0") long budget,
             @RequestParam("description") String description,
-            @RequestParam("quickSummary") String quickSummary,
+            @RequestParam(value="quickSummary", defaultValue="") String quickSummary,
             @RequestParam(value = "startDate", required = false) String startDate,
             @RequestParam(value = "endDate", required = false) String endDate,
             @RequestParam(value = "partners", required = false) List<String> partners,
@@ -182,22 +204,7 @@ public class ProjectController {
             @RequestParam(value = "status", required = false, defaultValue = "ON_GOING") String statusStr)
             throws IOException {
 
-        new File(IMAGE_UPLOAD_DIR).mkdirs();
-        new File(PDF_UPLOAD_DIR).mkdirs();
-
-        String imageFileName = imageFile == null || imageFile.isEmpty() ? null : validation.upload(imageFile, java.nio.file.Path.of(IMAGE_UPLOAD_DIR), false);
-
-        String pdfFileName = null;
-        if (pdfFile != null && !pdfFile.isEmpty()) {
-            pdfFileName = validation.upload(pdfFile, java.nio.file.Path.of(PDF_UPLOAD_DIR), true);
-        }
-
-        ProjectStatus status;
-        try {
-            status = ProjectStatus.valueOf(statusStr.toUpperCase().replace(" ", "_"));
-        } catch (IllegalArgumentException e) {
-            throw new org.springframework.web.server.ResponseStatusException(org.springframework.http.HttpStatus.BAD_REQUEST,"Invalid project status");
-        }
+        ProjectStatus status = projectStatus(statusStr);
 
         Project project = new Project();
         project.setTitle(title);
@@ -205,18 +212,21 @@ public class ProjectController {
         project.setDescription(description);
         project.setQuickSummary(quickSummary);
         if (startDate != null && !startDate.isBlank())
-            project.setStartDate(LocalDate.parse(startDate));
+            project.setStartDate(projectDate(startDate));
         if (endDate != null && !endDate.isBlank())
-            project.setEndDate(LocalDate.parse(endDate));
+            project.setEndDate(projectDate(endDate));
 
         // ✅ IMPORTANT: mutable list
         project.setPartners(partners != null ? new ArrayList<>(partners) : new ArrayList<>());
 
-        project.setImageFilePath(imageFileName);
-        project.setPdfFilePath(pdfFileName);
         project.setStatus(status);
 
         details(project, detail);
+        uploadValidation.check(imageFile, false);
+        uploadValidation.check(pdfFile, true);
+        uploadValidation.check(logo, false);
+        if (imageFile != null) project.setImageFilePath(validation.upload(imageFile, java.nio.file.Path.of(IMAGE_UPLOAD_DIR), false));
+        if (pdfFile != null) project.setPdfFilePath(validation.upload(pdfFile, java.nio.file.Path.of(PDF_UPLOAD_DIR), true));
         if(logo!=null && !logo.isEmpty()) project.setLogoFilePath(validation.upload(logo, java.nio.file.Path.of(IMAGE_UPLOAD_DIR), false));
         Project saved = projectService.save(project);
         return ResponseEntity.ok(ProjectMapper.toDTO(saved));

@@ -33,9 +33,7 @@ export default function PublicProject({ slug }: { slug: string | null }) {
   const p = state.data;
   const missing = slug !== null && (!valid || state.status === 404);
   const error = missing || state.status !== undefined;
-  const logo = p?.logoFilePath
-    ? mediaUrl(`/api/uploads/images/${encodeURIComponent(p.logoFilePath)}`)
-    : mediaUrl(p?.image);
+  const logo = mediaUrl(p?.image);
   function references(value: string | null | undefined): {
     name?: string;
     title?: string;
@@ -120,12 +118,11 @@ export default function PublicProject({ slug }: { slug: string | null }) {
                     ["Programme", p.programme],
                     [
                       "Project status",
-                      p.status === "ON_GOING" ? "Ongoing" : "Past",
+                      p.status === "ON_GOING" ? "Ongoing" : p.status === "PAST" ? "Completed" : null,
                     ],
                     ["Start date", p.startDate],
-                    ["End date", p.endDate],
                     [
-                      "Grant",
+                      "EU Grant",
                       p.grantValue == null
                         ? null
                         : `${p.grantValue} ${p.currency || ""}`,
@@ -137,6 +134,7 @@ export default function PublicProject({ slug }: { slug: string | null }) {
                       <div key={k} className={factCellClasses}>
                         <dt>{k}</dt>
                         <dd>{v}</dd>
+                        {k === "Start date" && p.endDate && <><dt>End date</dt><dd>{p.endDate}</dd></>}
                       </div>
                     ))}
                 </dl>
@@ -180,7 +178,7 @@ export default function PublicProject({ slug }: { slug: string | null }) {
                   >
                     <p>Topics</p>
                     <ul>
-                      {p.topics.split(",").map((t) => (
+                      {Array.from(new Set(p.topics.split(",").map(t => t.trim()).filter(Boolean))).map((t) => (
                         <li key={t}>{t.trim()}</li>
                       ))}
                     </ul>
@@ -196,6 +194,7 @@ export default function PublicProject({ slug }: { slug: string | null }) {
               ].join(" ")}
             >
               <div
+                style={logo ? undefined : { gridTemplateColumns: "1fr" }}
                 className={[
                   styles.summaryInner,
                   [
@@ -216,7 +215,7 @@ export default function PublicProject({ slug }: { slug: string | null }) {
                       ].join(" "),
                     ].join(" ")}
                   >
-                    <img src={logo} alt={`${p.title} logo`} />
+                    <img src={logo} alt={p.imageAlt || `${p.title} summary photo`} />
                   </div>
                 )}
                 <div>
@@ -224,15 +223,14 @@ export default function PublicProject({ slug }: { slug: string | null }) {
                     Summary
                   </h2>
                   <p className="text-[length:calc(24*var(--u))] leading-[calc(32*var(--u))] whitespace-pre-wrap [@media(max-width:1100px)]:text-[18px] [@media(max-width:1100px)]:leading-[1.5]">
-                    {p.description ||
-                      p.quickSummary ||
-                      "Further project information has not been supplied."}
+                    {p.description || p.quickSummary}
                   </p>
                 </div>
               </div>
             </section>
             <div
               className={[
+                styles.content,
                 "min-h-[calc(1592*var(--u))] [padding:calc(151*var(--u))_calc(80*var(--u))_calc(145*var(--u))]",
                 "[@media(max-width:1100px)]:min-h-0 [@media(max-width:1100px)]:[padding:72px_32px]",
                 "[@media(max-width:700px)]:[padding:56px_24px]",
@@ -240,7 +238,7 @@ export default function PublicProject({ slug }: { slug: string | null }) {
             >
               <ArticleContent blocks={articleBlocks(p.contentJson)} />
             </div>
-            <div
+            {(!!p.partners?.length || !!references(p.partnerMediaJson).length || !!mediaUrl(p.pdfUrl) || !!references(p.resourcesJson).length) && <div
               className={[
                 "min-h-[calc(382*var(--u))] bg-brand-navy text-white [padding:calc(23*var(--u))_calc(40*var(--u))_calc(26*var(--u))_calc(38*var(--u))] grid [grid-template-columns:900fr_921fr] gap-[calc(21*var(--u))]",
                 "[&_h2]:text-brand-blue [&_h2]:text-[length:calc(34*var(--u)_-_2px)] [&_h2]:leading-[calc(42*var(--u))] [&_h2]:font-bold [&_p]:text-[length:calc(20*var(--u))] [&_p]:leading-[calc(32*var(--u))]",
@@ -258,11 +256,12 @@ export default function PublicProject({ slug }: { slug: string | null }) {
                   ].join(" ")}
                 >
                   <h2>Partners</h2>
-                  <ul>
+                  <div>
+                  {!!p.partners?.length && <ul>
                     {(p.partners || []).map((partner) => (
                       <li key={partner}>{partner}</li>
                     ))}
-                  </ul>
+                  </ul>}
                   <div
                     className={[
                       styles.partnerGrid,
@@ -286,9 +285,10 @@ export default function PublicProject({ slug }: { slug: string | null }) {
                       </div>
                     ))}
                   </div>
+                  </div>
                 </section>
               )}
-              <section
+              {(mediaUrl(p.pdfUrl) || references(p.resourcesJson).length > 0) && <section
                 className={[
                   "[border:1px_solid_var(--light-blue)] rounded-[calc(28*var(--u))] grid [grid-template-columns:calc(331*var(--u))_1fr] gap-[calc(41*var(--u))] [padding:calc(48*var(--u))_calc(40*var(--u))_calc(30*var(--u))_calc(45*var(--u))]",
                   "[@media(min-width:1101px)]:[&>div:first-child>p]:mt-[calc(7*var(--u))]!",
@@ -312,9 +312,7 @@ export default function PublicProject({ slug }: { slug: string | null }) {
                   >
                     Download PDF
                   </a>
-                ) : (
-                  <p>No project document has been supplied.</p>
-                )}
+                ) : null}
                 <div>
                   {references(p.resourcesJson).map((resource, index) => (
                     <article key={index}>
@@ -328,8 +326,8 @@ export default function PublicProject({ slug }: { slug: string | null }) {
                     </article>
                   ))}
                 </div>
-              </section>
-            </div>
+              </section>}
+            </div>}
           </>
         )}
       </main>

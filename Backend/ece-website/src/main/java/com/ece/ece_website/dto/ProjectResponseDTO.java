@@ -12,6 +12,9 @@ import java.util.UUID;
 @Data
 @AllArgsConstructor
 public class ProjectResponseDTO {
+    public String getBackground() { return com.ece.ece_website.service.ProjectContent.section(contentJson, "Background"); }
+    public String getObjectives() { return com.ece.ece_website.service.ProjectContent.section(contentJson, "Objectives"); }
+    public String getImplementation() { return com.ece.ece_website.service.ProjectContent.section(contentJson, "Implementation"); }
     private String slug;
     private String programme;
     private java.math.BigDecimal grantValue;

@@ -10,7 +10,7 @@ import {
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ApiError, apiRequest, getCurrentAdmin, logout } from "@/lib/admin-api";
-import SupportingMedia from "./SupportingMedia";
+import ProjectLogos from "./ProjectLogos";
 import SessionAdmin from "./SessionAdmin";
 import s from "./admin.module.css";
 import {
@@ -23,6 +23,9 @@ import {
 
 type Section = "projects" | "news" | "opportunities" | "training";
 type Entry = {
+  background: string;
+  objectives: string;
+  implementation: string;
   logo: string;
   placement: string;
   mediaKind: string;
@@ -67,6 +70,9 @@ type Entry = {
 type ProjectRecord = import("@/lib/api/projects").ProjectRecord;
 type DeleteTarget = { id: string; kind: Section; label: string };
 const blank: Entry = {
+  background: "",
+  objectives: "",
+  implementation: "",
   logo: "",
   placement: "LATEST",
   mediaKind: "",
@@ -112,6 +118,9 @@ const blank: Entry = {
 function projectEntry(project: ProjectRecord): Entry {
   return {
     ...blank,
+    background: project.background || "",
+    objectives: project.objectives || "",
+    implementation: project.implementation || "",
     resourcesJson: project.resourcesJson || "[]",
     partnerMediaJson: project.partnerMediaJson || "[]",
     slug: project.slug || "",
@@ -227,7 +236,6 @@ export default function AdminDashboard() {
   const [busy, setBusy] = useState(false);
   const [imageFile, setImageFile] = useState<File | null>(null);
   const [removedMedia, setRemovedMedia] = useState<string[]>([]);
-  const [logoFile, setLogoFile] = useState<File | null>(null);
   const [heroFile, setHeroFile] = useState<File | null>(null);
   const [pdfFile, setPdfFile] = useState<File | null>(null);
   const [deleting, setDeleting] = useState<DeleteTarget | null>(null);
@@ -320,7 +328,6 @@ export default function AdminDashboard() {
     setImageFile(null);
     setPdfFile(null);
     setHeroFile(null);
-    setLogoFile(null);
     setRemovedMedia([]);
   }
   async function navigate(next: Section) {
@@ -394,11 +401,13 @@ export default function AdminDashboard() {
     event.preventDefault();
     if (!editor || busy) return;
     if (
-      !editor.summary.trim() ||
+      (editor.kind === "news" && !editor.summary.trim()) ||
       (editor.kind === "projects" &&
-        (!editor.title.trim() || !editor.description.trim()))
+        (!editor.title.trim() || !editor.description.trim() || !editor.startDate || !editor.background.trim() || !editor.objectives.trim() || !editor.implementation.trim()))
     ) {
-      setError("Please complete the required text fields.");
+      setError(editor.kind === "projects"
+        ? "Complete all required fields, including Start date, Summary, Background, Objectives and Implementation for projects."
+        : "Please complete the required text fields.");
       return;
     }
     if (
@@ -413,6 +422,9 @@ export default function AdminDashboard() {
     const data = new FormData();
     if (editor.kind === "projects") {
       for (const key of [
+        "background",
+        "objectives",
+        "implementation",
         "resourcesJson",
         "partnerMediaJson",
         "programme",
@@ -429,13 +441,12 @@ export default function AdminDashboard() {
       ] as const)
         if (editor[key] !== "" || key !== "grantValue")
           data.append(key, editor[key]);
-      if (logoFile) data.append("logo", logoFile);
       for (const key of removedMedia) data.append(key, "true");
       data.append("clearGrantValue", String(editor.grantValue === ""));
       data.append("title", editor.title.trim());
       data.append("quickSummary", editor.summary.trim());
       data.append("description", editor.description.trim());
-      data.append("budget", editor.budget);
+      data.append("budget", editor.budget || "0");
       data.append("status", editor.status === "ongoing" ? "ON_GOING" : "PAST");
       data.append("startDate", editor.startDate);
       data.append("endDate", editor.endDate);
@@ -799,7 +810,7 @@ export default function AdminDashboard() {
                         }
                       />
                     </label>
-                    <label className={s.full}>
+                    {section === "news" && <label className={s.full}>
                       {section === "news"
                         ? "Summary / excerpt"
                         : "Quick summary"}{" "}
@@ -813,8 +824,8 @@ export default function AdminDashboard() {
                         onChange={(e) => field("summary", e.target.value)}
                         placeholder="A short introduction that captures the essentials"
                       />
-                    </label>
-                    <label className={s.full}>
+                    </label>}
+                    {section === "news" && <label className={s.full}>
                       Slug
                       <input
                         maxLength={160}
@@ -823,11 +834,9 @@ export default function AdminDashboard() {
                         onChange={(e) => field("slug", e.target.value)}
                       />
                       <span>
-                        {section === "projects"
-                          ? "Leave blank for an automatic slug. Saved projects are available immediately."
-                          : "Leave blank for an automatic slug. New URLs require a route-manifest refresh and site rebuild."}
+                        Leave blank for an automatic slug. New URLs require a route-manifest refresh and site rebuild.
                       </span>
-                    </label>
+                    </label>}
                     {section === "news" && (
                       <>
                         <label>
@@ -943,15 +952,16 @@ export default function AdminDashboard() {
                     {section === "projects" ? (
                       <>
                         <label>
-                          programme
+                          Programme
                           <input
                             value={editor.programme}
                             onChange={(e) => field("programme", e.target.value)}
                           />
                         </label>
                         <label>
-                          grant Value
+                          EU Grant
                           <input
+                            type="number" min="0" step="0.01"
                             value={editor.grantValue}
                             onChange={(e) =>
                               field("grantValue", e.target.value)
@@ -959,28 +969,29 @@ export default function AdminDashboard() {
                           />
                         </label>
                         <label>
-                          currency
+                          Currency
                           <input
+                            maxLength={3} pattern="[A-Z]{3}"
                             value={editor.currency}
                             onChange={(e) => field("currency", e.target.value)}
                           />
                         </label>
                         <label>
-                          countries
+                          Countries covered (comma-separated)
                           <input
                             value={editor.countries}
                             onChange={(e) => field("countries", e.target.value)}
                           />
                         </label>
                         <label>
-                          key Action
+                          Key Action
                           <input
                             value={editor.keyAction}
                             onChange={(e) => field("keyAction", e.target.value)}
                           />
                         </label>
                         <label>
-                          action Type
+                          Action Type
                           <input
                             value={editor.actionType}
                             onChange={(e) =>
@@ -989,88 +1000,29 @@ export default function AdminDashboard() {
                           />
                         </label>
                         <label>
-                          website
+                          Website
                           <input
+                            type="url"
                             value={editor.website}
                             onChange={(e) => field("website", e.target.value)}
                           />
                         </label>
                         <label>
-                          topics
+                          Topics (comma-separated)
                           <input
                             value={editor.topics}
                             onChange={(e) => field("topics", e.target.value)}
                           />
                         </label>
-                        <label>
-                          download Description
-                          <input
-                            value={editor.downloadDescription}
-                            onChange={(e) =>
-                              field("downloadDescription", e.target.value)
-                            }
-                          />
-                        </label>
-                        <SupportingMedia onError={handleError} />
-                        <label className={s.full}>
-                          Additional resources (JSON)
-                          <textarea
-                            rows={5}
-                            value={editor.resourcesJson}
-                            onChange={(e) =>
-                              field("resourcesJson", e.target.value)
-                            }
-                          />
-                          <span>
-                            Array of objects with title, url and optional
-                            description. Use URLs from supporting-media uploads.
-                          </span>
-                        </label>
-                        <label className={s.full}>
-                          Partner media (JSON)
-                          <textarea
-                            rows={5}
-                            value={editor.partnerMediaJson}
-                            onChange={(e) =>
-                              field("partnerMediaJson", e.target.value)
-                            }
-                          />
-                          <span>
-                            Array of objects with name, url and alt. Existing
-                            partner names are preserved separately.
-                          </span>
-                        </label>
-                        <label className={s.full}>
-                          Project content (JSON blocks)
-                          <textarea
-                            rows={8}
-                            value={editor.contentJson}
-                            onChange={(e) =>
-                              field("contentJson", e.target.value)
-                            }
-                          />
-                        </label>
-                        <label>
-                          Image alternative text
-                          <input
-                            value={editor.imageAlt}
-                            onChange={(e) => field("imageAlt", e.target.value)}
-                          />
-                        </label>
-                        <label>
-                          Project logo
-                          <input
-                            type="file"
-                            accept="image/png,image/jpeg,image/webp,image/gif"
-                            onChange={(e) =>
-                              setLogoFile(e.target.files?.[0] || null)
-                            }
-                          />
-                        </label>
-                        {editor.logo && <a href={editor.logo} target="_blank" rel="noopener noreferrer">View current logo ↗</a>}
+                        <ProjectLogos value={editor.partnerMediaJson} onChange={value => field("partnerMediaJson", value)} onBusy={setBusy} onError={handleError} />
+                        {(["background", "objectives", "implementation"] as const).map(key => (
+                          <label key={key} className={s.full}>
+                            {key.charAt(0).toUpperCase() + key.slice(1)} *
+                            <textarea required rows={6} maxLength={10000} value={editor[key]} onChange={e => field(key, e.target.value)} />
+                          </label>
+                        ))}
                         {editor.id && [
-                          ["removeImage", "cover image"],
-                          ["removeLogo", "logo"],
+                          ["removeImage", "Summary Photo"],
                           ["removePdf", "PDF document"],
                         ].map(([key, label]) => (
                           <label key={key}>
@@ -1079,7 +1031,7 @@ export default function AdminDashboard() {
                           </label>
                         ))}
                         <label className={s.full}>
-                          Description *
+                          Summary *
                           <textarea
                             required
                             rows={6}
@@ -1090,29 +1042,19 @@ export default function AdminDashboard() {
                           />
                         </label>
                         <label>
-                          Budget (€) *
-                          <input
-                            type="number"
-                            min="0"
-                            step="1"
-                            required
-                            value={editor.budget}
-                            onChange={(e) => field("budget", e.target.value)}
-                          />
-                        </label>
-                        <label>
                           Status
                           <select
                             value={editor.status}
                             onChange={(e) => field("status", e.target.value)}
                           >
                             <option value="ongoing">Ongoing</option>
-                            <option value="completed">Past</option>
+                            <option value="completed">Completed</option>
                           </select>
                         </label>
                         <label>
-                          Start date
+                          Start date *
                           <input
+                            required
                             type="date"
                             value={editor.startDate}
                             onChange={(e) => field("startDate", e.target.value)}
@@ -1125,14 +1067,6 @@ export default function AdminDashboard() {
                             min={editor.startDate || undefined}
                             value={editor.endDate}
                             onChange={(e) => field("endDate", e.target.value)}
-                          />
-                        </label>
-                        <label className={s.full}>
-                          Partners
-                          <input
-                            value={editor.partners}
-                            onChange={(e) => field("partners", e.target.value)}
-                            placeholder="Separate partner names with commas"
                           />
                         </label>
                       </>
@@ -1235,7 +1169,7 @@ export default function AdminDashboard() {
                       </>
                     )}
                     <label className={s.upload}>
-                      Cover image
+                      {section === "projects" ? "Summary Photo" : "Cover image"}
                       <span>PNG, JPG, WebP or GIF · up to 5 MB</span>
                       {editor.image && (
                         <img src={editor.image} alt="Selected cover" />
