@@ -3,6 +3,7 @@
 import {
   useCallback,
   useEffect,
+  useLayoutEffect,
   useRef,
   useState,
   type FormEvent,
@@ -246,6 +247,16 @@ export default function AdminDashboard() {
   const summaryInput = useRef<HTMLTextAreaElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
   const imagePreview = useRef<string | null>(null);
+  const editorId = editor?.id;
+  const editorKind = editor?.kind;
+
+  // Focus once when an editor opens, before paint. A deferred animation frame
+  // can otherwise steal focus after the user has already selected another field.
+  useLayoutEffect(() => {
+    if (!editorKind) return;
+    if (editorKind === "news") summaryInput.current?.focus();
+    else titleInput.current?.focus();
+  }, [editorId, editorKind]);
 
   const handleError = useCallback(
     (cause: unknown) => {
@@ -366,11 +377,6 @@ export default function AdminDashboard() {
     );
     setError("");
     setNotice("");
-    requestAnimationFrame(() =>
-      section === "news"
-        ? summaryInput.current?.focus()
-        : titleInput.current?.focus(),
-    );
   }
   function cancel() {
     if (busy || !window.confirm("Discard your unsaved changes?")) return;

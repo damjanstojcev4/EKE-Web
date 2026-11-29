@@ -245,6 +245,37 @@ test("projects create with required fields, reopen, edit optional fields, and pr
   expect(api.writes[1].countries).toBe("Italy, North Macedonia");
   expect(api.writes[1].topics).toBe("Media, Inclusion");
 });
+test("opening an editor cannot steal focus after the user chooses another field", async ({ page }) => {
+  const api = await mockProjects(page);
+  await openProjects(page);
+  await required(page);
+  await page.getByRole("button", { name: "Save changes", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "Lifecycle project", exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Make an impact.", exact: true })).toBeFocused();
+  // Hold the next animation frame to reproduce a user selecting a field before
+  // a delayed editor-autofocus callback gets a chance to run on a fast CI runner.
+  await page.evaluate(() => {
+    const original = window.requestAnimationFrame;
+    const pending: FrameRequestCallback[] = [];
+    window.requestAnimationFrame = callback => { pending.push(callback); return -pending.length; };
+    window.addEventListener("release-editor-frame", () => {
+      window.requestAnimationFrame = original;
+      pending.forEach(callback => callback(performance.now()));
+    }, { once: true });
+  });
+  await page.getByRole("button", { name: "Edit Lifecycle project", exact: true }).click();
+  const programme = page.getByLabel("Programme", { exact: true });
+  await programme.focus();
+  await page.evaluate(() => window.dispatchEvent(new Event("release-editor-frame")));
+  await expect(programme).toBeFocused();
+  await page.keyboard.insertText("Erasmus+");
+  api.failSave(true);
+  await page.getByRole("button", { name: "Save changes", exact: true }).click();
+  await expect(page.getByRole("alert").filter({ hasText: "File upload failed" })).toBeVisible();
+  await expect(programme).toHaveValue("Erasmus+");
+  await expect(page.getByLabel("Title *", { exact: true })).toHaveValue("Lifecycle project");
+});
+
 test("partner controls enforce eight, retain failures, reorder, replace and remove", async ({
   page,
 }) => {
