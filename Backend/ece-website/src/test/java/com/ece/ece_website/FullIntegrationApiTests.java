@@ -52,11 +52,12 @@ class FullIntegrationApiTests {
  }
 
  @Test void projectCrudPreservesFilesAndUuidAndRejectsUnsafeUploads() throws Exception {
-  var image=new MockMultipartFile("image","cover.png","image/png",new byte[]{1,2,3});
+  var image=new MockMultipartFile("image","cover.png","image/png",ProjectApiTests.PNG);
   var pdf=new MockMultipartFile("pdf","card.pdf","application/pdf","%PDF-1.4\n".getBytes());
   var response=mvc.perform(multipart("/projects").file(image).file(pdf).with(user("editor").authorities(()->"ADMIN"))
    .param("title","Local project").param("slug","local-project").param("budget","0").param("description","Verified project")
-   .param("quickSummary","Summary").param("programme","Local test programme").param("status","ON_GOING"))
+   .param("quickSummary","Summary").param("programme","Local test programme").param("status","ON_GOING")
+   .param("startDate","2026-11-01").param("background","Background").param("objectives","Objectives").param("implementation","Implementation"))
    .andExpect(status().isOk()).andReturn().getResponse().getContentAsString();
   var record=json.readTree(response); String uuid=record.path("uuid").asText();
   mvc.perform(get("/projects/slug/local-project")).andExpect(jsonPath("$.uuid").value(uuid));
