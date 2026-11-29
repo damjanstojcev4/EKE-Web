@@ -161,13 +161,12 @@ try {
     page.getByText("Local QA full article", { exact: true }),
   ).toBeVisible();
   // Generated after the static build: no manifest entry or frontend rebuild.
-  const projectSlug = "fresh-cms-project-" + randomBytes(5).toString("hex");
+  let projectSlug;
   const projectsTab = () => page.getByRole("navigation", { name: "Admin navigation" }).getByRole("button", { name: /^Projects/ });
   await page.goto(origin + "/admin/");
   await projectsTab().click();
   await page.getByRole("button", { name: "Add project", exact: true }).click();
   await page.getByLabel("Title *", { exact: true }).fill("Local QA project");
-  await page.getByLabel(/^Slug/).fill(projectSlug);
   await page.getByRole("textbox", { name: "Summary *", exact: true }).fill("Local QA project details");
   for (const [label, value] of Object.entries({ Programme: "Erasmus+", "EU Grant": "12000", Currency: "EUR", "Countries covered (comma-separated)": "North Macedonia", "Key Action": "KA2", "Action Type": "Cooperation", Website: "https://example.org/project", "Topics (comma-separated)": "Education, Inclusion" })) {
     await page.getByLabel(label, { exact: true }).fill(value);
@@ -186,6 +185,7 @@ try {
   await expect(page.getByText("Partner logos (1/8)", { exact: true })).toBeVisible();
   await page.getByRole("button", { name: "Save changes", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Local QA project", exact: true })).toBeVisible();
+  projectSlug = (await (await anon.get("/api/projects/public")).json()).find(p => p.title === "Local QA project").slug;
   // Retain coverage for legacy metadata that is preserved but no longer edited as raw JSON.
   const savedProject = await (await anon.get("/api/projects/slug/" + projectSlug)).json();
   await write("/projects/" + savedProject.uuid, { method: "PUT", multipart: {
