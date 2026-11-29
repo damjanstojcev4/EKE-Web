@@ -168,27 +168,31 @@ try {
   await page.getByRole("button", { name: "Add project", exact: true }).click();
   await page.getByLabel("Title *", { exact: true }).fill("Local QA project");
   await page.getByLabel(/^Slug/).fill(projectSlug);
-  await page.getByLabel("Quick summary").fill("Local QA project summary");
-  await page.getByLabel(/^Description \*/).fill("Local QA project details");
-  await page.getByLabel("Budget (€) *", { exact: true }).fill("0");
-  for (const [label, value] of Object.entries({ programme: "Erasmus+", "grant Value": "12000", currency: "EUR", countries: "North Macedonia", "key Action": "KA2", "action Type": "Cooperation", website: "https://example.org/project", topics: "Education, Inclusion", "download Description": "Local downloadable document" })) {
+  await page.getByRole("textbox", { name: "Summary *", exact: true }).fill("Local QA project details");
+  for (const [label, value] of Object.entries({ Programme: "Erasmus+", "EU Grant": "12000", Currency: "EUR", "Countries covered (comma-separated)": "North Macedonia", "Key Action": "KA2", "Action Type": "Cooperation", Website: "https://example.org/project", "Topics (comma-separated)": "Education, Inclusion" })) {
     await page.getByLabel(label, { exact: true }).fill(value);
   }
-  await page.getByLabel("Start date", { exact: true }).fill("2026-01-01");
+  await page.getByLabel("Start date *", { exact: true }).fill("2026-01-01");
   await page.getByLabel("End date", { exact: true }).fill("2027-01-01");
-  await page.getByLabel("Partners", { exact: true }).fill("Local partner");
-  await page.getByLabel("Project content (JSON blocks)").fill('[{"type":"paragraph","text":[{"text":"Persisted detailed content"}]}]');
-  await page.getByLabel(/Cover image/).setInputFiles(image);
-  await page.getByLabel("Project logo", { exact: true }).setInputFiles({ ...image, buffer: await readFile("public/assets/project-details/logo 1.png") });
-  await page.getByLabel("Image alternative text", { exact: true }).fill("Local project image");
+  await page.getByLabel("Background *", { exact: true }).fill("Persisted detailed content");
+  await page.getByLabel("Objectives *", { exact: true }).fill("Persisted objectives");
+  await page.getByLabel("Implementation *", { exact: true }).fill("Persisted implementation");
+  await page.locator("label").filter({ hasText: /^Summary Photo/ }).locator('input[type="file"]').setInputFiles(image);
   const pdf = { name: "local.pdf", mimeType: "application/pdf", buffer: Buffer.from("%PDF-1.4\n%%EOF") };
   await page.getByLabel(/Project document/).setInputFiles(pdf);
   const supporting = await write("/projects/media", { method: "POST", multipart: { file: pdf } });
   const partnerImage = await write("/projects/media", { method: "POST", multipart: { file: image } });
-  await page.getByLabel("Additional resources (JSON)").fill(JSON.stringify([{ title: "Extra resource", url: supporting.url, description: "Additional persisted resource" }]));
-  await page.getByLabel("Partner media (JSON)").fill(JSON.stringify([{ name: "Local partner logo", url: partnerImage.url, alt: "Partner logo" }]));
+  await page.getByLabel("Add partner logos", { exact: true }).setInputFiles(image);
+  await expect(page.getByText("Partner logos (1/8)", { exact: true })).toBeVisible();
   await page.getByRole("button", { name: "Save changes", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Local QA project", exact: true })).toBeVisible();
+  // Retain coverage for legacy metadata that is preserved but no longer edited as raw JSON.
+  const savedProject = await (await anon.get("/api/projects/slug/" + projectSlug)).json();
+  await write("/projects/" + savedProject.uuid, { method: "PUT", multipart: {
+    title: savedProject.title, description: savedProject.description,
+    resourcesJson: JSON.stringify([{ title: "Extra resource", url: supporting.url, description: "Additional persisted resource" }]),
+    partnerMediaJson: JSON.stringify([{ name: "Local partner logo", url: partnerImage.url, alt: "Partner logo" }]),
+  } });
   await mkdir("test-results/full-stack", { recursive: true });
   await page.screenshot({ path: "test-results/full-stack/project-admin.png", fullPage: true });
   const project = await (await anon.get("/api/projects/slug/" + projectSlug)).json();
@@ -224,7 +228,7 @@ try {
     await page.goto(origin + "/projects/" + slug + "/");
     await expect(page.getByRole("heading", { name: "Project not found" })).toBeVisible();
   }
-  const minimal = await write("/projects", { method: "POST", multipart: { title: "Minimal project", slug: "minimal-project", budget: "0", description: "", quickSummary: "" } });
+  const minimal = await write("/projects", { method: "POST", multipart: { title: "Minimal project", slug: "minimal-project", description: "Required summary", startDate: "2026-01-01", background: "Required background", objectives: "Required objectives", implementation: "Required implementation" } });
   await page.goto(origin + "/projects/minimal-project/");
   await expect(page.getByRole("heading", { name: "Minimal project", exact: true })).toBeVisible();
   await write("/projects/" + minimal.uuid, { method: "DELETE" });
@@ -350,16 +354,16 @@ try {
   await page.goto(origin + "/admin/");
   await projectsTab().click();
   await page.getByRole("button", { name: "Edit Local QA project", exact: true }).click();
-  await expect(page.getByLabel("programme", { exact: true })).toHaveValue("Erasmus+");
-  await page.getByLabel(/^Description \*/).fill("Updated persisted project description");
-  await page.getByLabel("Start date", { exact: true }).fill("");
+  await expect(page.getByLabel("Programme", { exact: true })).toHaveValue("Erasmus+");
+  await page.getByRole("textbox", { name: "Summary *", exact: true }).fill("Updated persisted project description");
   await page.getByLabel("End date", { exact: true }).fill("");
-  await page.getByLabel("grant Value", { exact: true }).fill("");
-  for (const label of ["cover image", "logo", "PDF document"]) await page.getByLabel("Remove current " + label, { exact: true }).check();
+  await page.getByLabel("EU Grant", { exact: true }).fill("");
+  for (const label of ["Summary Photo", "PDF document"]) await page.getByLabel("Remove current " + label, { exact: true }).check();
   await page.getByRole("button", { name: "Save changes", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Local QA project", exact: true })).toBeVisible();
   const edited = await (await anon.get("/api/projects/slug/" + projectSlug)).json();
-  for (const field of ["startDate", "endDate", "grantValue", "image", "pdfUrl", "logoFilePath"]) expect(edited[field]).toBeNull();
+  expect(edited.startDate).toBe("2026-01-01");
+  for (const field of ["endDate", "grantValue", "image", "pdfUrl", "logoFilePath"]) expect(edited[field]).toBeNull();
   await page.goto(origin + "/projects/" + projectSlug + "/");
   await expect(page.getByText("Updated persisted project description", { exact: true })).toBeVisible();
   await page.reload();
