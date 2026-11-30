@@ -12,6 +12,10 @@
 * {
   box-sizing: border-box;
 }
+::selection {
+  background: var(--light-blue);
+  color: var(--dark-blue);
+}
 html {
   scroll-behavior: smooth;
   scroll-padding-top: calc(24 * var(--u));
