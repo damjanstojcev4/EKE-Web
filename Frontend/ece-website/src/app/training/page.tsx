@@ -13,8 +13,10 @@ const asset = (file: string) =>
 
 function ThemeBanner({
   illustration = "Group 96.png",
+  image = "Rectangle 156.png",
 }: {
   illustration?: string;
+  image?: string;
 }) {
   return (
     <div
@@ -24,24 +26,31 @@ function ThemeBanner({
       ].join(" ")}
       aria-hidden="true"
     >
-      <img
+      <div
         className={[
-          "w-[calc(413*var(--u))] h-[calc(194*var(--u))] shrink-0",
-          "[@media(max-width:1100px)]:w-[65.76%] [@media(max-width:1100px)]:h-[auto]",
+          "relative w-[calc(413*var(--u))] h-[calc(194*var(--u))] shrink-0",
+          "[@media(max-width:1100px)]:w-[65.76%] [@media(max-width:1100px)]:h-[auto] [@media(max-width:1100px)]:aspect-[413/194]",
         ].join(" ")}
-        src={asset(illustration)}
-        alt=""
-        width={413}
-        height={194}
-      />
+      >
+        {illustration.endsWith(".svg") && (
+          <span className="absolute inset-x-0 top-[11.34%] h-[76.8%] bg-[linear-gradient(90deg,#fafafa_0%,#00e2bc_50%,#ede9e2_100%)]" />
+        )}
+        <img
+          className="relative w-full h-full object-cover object-top"
+          src={asset(illustration)}
+          alt=""
+          width={413}
+          height={194}
+        />
+      </div>
       <img
         className={[
           "w-[calc(215*var(--u))] h-[calc(149*var(--u))] object-cover rounded-[0_calc(24*var(--u))_calc(24*var(--u))_0]",
           "[@media(max-width:1100px)]:w-[34.24%] [@media(max-width:1100px)]:h-[auto] [@media(max-width:1100px)]:aspect-[215/149] [@media(max-width:1100px)]:rounded-[0_18px_18px_0]",
         ].join(" ")}
-        src={asset("Rectangle 156.png")}
+        src={asset(image)}
         alt=""
-        width={237}
+        width={215}
         height={149}
       />
     </div>
@@ -251,8 +260,8 @@ export default function TrainingPage() {
                   "w-[100%] h-[calc(248*var(--u))] object-cover rounded-[calc(16*var(--u))_calc(16*var(--u))_0_0]",
                   "[@media(max-width:1100px)]:h-[180px] [@media(max-width:1100px)]:rounded-[12px_12px_0_0]",
                 ].join(" ")}
-                src={asset("Rectangle 190.png")}
-                alt="Research and project planning at a desk (placeholder)"
+                src={asset("non-formal-education.webp")}
+                alt="An educator planning participatory activities with sticky notes"
                 width={655}
                 height={248}
               />
@@ -327,7 +336,7 @@ export default function TrainingPage() {
             >
               {trainingThemes.slice(start, start + 2).map((theme) => (
                 <article key={theme.id}>
-                  <ThemeBanner illustration={theme.illustration} />
+                  <ThemeBanner illustration={theme.illustration} image={theme.image} />
                   <div
                     className={[
                       "[margin:calc(70*var(--u))_0_0_calc(85*var(--u))]!",
@@ -377,7 +386,7 @@ export default function TrainingPage() {
               "[@media(max-width:700px)]:grid-cols-[1fr] [@media(max-width:700px)]:gap-[26px] [@media(max-width:700px)]:[padding:40px_0_55px]",
             ].join(" ")}
           >
-            <ThemeBanner />
+            <ThemeBanner illustration="tailor-made.svg" image="tailor-made.webp" />
             <div
               className={[
                 "pt-[calc(22*var(--u))]",

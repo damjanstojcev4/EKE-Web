@@ -1,0 +1,86 @@
+[
+  {
+    "source": "2nd-left-svg.svg",
+    "path": "Frontend/ece-website/public/assets/training-page/technology.svg",
+    "sha256": "f819be3e92f38951a98faf7b11bc48c0a6a9fd5d7e72ed97ee7eec7d18f0e0ca",
+    "sourceIdentical": true,
+    "exportIdentical": true
+  },
+  {
+    "source": "2nd-right-svg.svg",
+    "path": "Frontend/ece-website/public/assets/training-page/environment.svg",
+    "sha256": "db7561e1b6588c74ec237a2d9c744bf93bb3519e9de4cb8826617a4d0759006c",
+    "sourceIdentical": true,
+    "exportIdentical": true
+  },
+  {
+    "source": "3rd-left-svg.svg",
+    "path": "Frontend/ece-website/public/assets/training-page/prison-education.svg",
+    "sha256": "3b494ce4ba18b81f103052d8a396706187b9b88bbc1cea40851c3da07efd2e3a",
+    "sourceIdentical": true,
+    "exportIdentical": true
+  },
+  {
+    "source": "3rd-right-svg.svg",
+    "path": "Frontend/ece-website/public/assets/training-page/specialized-learning.svg",
+    "sha256": "c1c9a3aba6ac967f71736c9ba6556cc3807e70038369803a33fa4528d030e19f",
+    "sourceIdentical": true,
+    "exportIdentical": true
+  },
+  {
+    "source": "last-left-svg.svg",
+    "path": "Frontend/ece-website/public/assets/training-page/tailor-made.svg",
+    "sha256": "bdd6c051b1bb9e92b51db4c1afa5effe31d357c6256162edacfa487d7b633aba",
+    "sourceIdentical": true,
+    "exportIdentical": true
+  },
+  {
+    "source": "1st-right-img.webp",
+    "path": "Frontend/ece-website/public/assets/training-page/sport-wellbeing.webp",
+    "sha256": "65ce64a7ed013032fb2baff258327a5937fc6f9f7fe567b635ec32aa7389c577",
+    "sourceIdentical": true,
+    "exportIdentical": true
+  },
+  {
+    "source": "2nd-left-img.webp",
+    "path": "Frontend/ece-website/public/assets/training-page/technology.webp",
+    "sha256": "01ee3a7c20aafbc25efbf1eef0d4e187528de58831ef6260d78056d04727e45a",
+    "sourceIdentical": true,
+    "exportIdentical": true
+  },
+  {
+    "source": "2nd-right-img.webp",
+    "path": "Frontend/ece-website/public/assets/training-page/environment.webp",
+    "sha256": "6148f86b8158c3c709064d35646086dff74c52009fe2c638b3ae893f8851ea81",
+    "sourceIdentical": true,
+    "exportIdentical": true
+  },
+  {
+    "source": "3rd-left-img.webp",
+    "path": "Frontend/ece-website/public/assets/training-page/prison-education.webp",
+    "sha256": "53e072eb674d7cbba1cc20c3d0beee4eaebf99993b4d1c5f28903bdcb7258253",
+    "sourceIdentical": true,
+    "exportIdentical": true
+  },
+  {
+    "source": "3rd-right-img.webp",
+    "path": "Frontend/ece-website/public/assets/training-page/specialized-learning.webp",
+    "sha256": "846e4a6d06d8862fce6efabc9a951f7a194d92512b78d4dba32d2d0570bb3a30",
+    "sourceIdentical": true,
+    "exportIdentical": true
+  },
+  {
+    "source": "left-last-img.webp",
+    "path": "Frontend/ece-website/public/assets/training-page/tailor-made.webp",
+    "sha256": "8122af5ad6670b01ba3716908e1d35b6b714c77564d4ba4de6eb166c02717389",
+    "sourceIdentical": true,
+    "exportIdentical": true
+  },
+  {
+    "source": "Rectangle 191.webp",
+    "path": "Frontend/ece-website/public/assets/training-page/non-formal-education.webp",
+    "sha256": "596fee36b43390da39537d1e2a9cb87bd54299c0dba8a95838fffffabdc60cf1",
+    "sourceIdentical": true,
+    "exportIdentical": true
+  }
+]

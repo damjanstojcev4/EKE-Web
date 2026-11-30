@@ -51,17 +51,18 @@ export default function SessionListings({
           state === "OPEN" && deadline
             ? Math.max(0, Math.ceil((Date.parse(deadline) - now) / 86400000))
             : null;
+        const trainingActionClass = [
+          "absolute right-[calc(26*var(--u))] bottom-[calc(38*var(--u))]",
+          "[@media(max-width:1100px)]:right-[24px] [@media(max-width:1100px)]:bottom-[20px]",
+          "inline-flex items-center justify-center min-h-[48px] [padding:12px_24px] [border:1px_solid_#4da6ff99] rounded-[8px] bg-brand-navy font-bold",
+          state === "OPEN" ? "text-brand-turquoise!" : "text-[#FE6464]!",
+        ].join(" ");
         const action =
           state === "OPEN" && url ? (
             <a
               className={
                 module === "training"
-                  ? [
-                      "absolute right-[calc(26*var(--u))] bottom-[calc(38*var(--u))]",
-                      "[@media(max-width:1100px)]:right-[24px] [@media(max-width:1100px)]:bottom-[20px]",
-                    ].join(" ") +
-                    " " +
-                    "inline-flex items-center justify-center min-h-[48px] [padding:12px_24px] [border:1px_solid_#4da6ff99] rounded-[8px] bg-brand-navy text-brand-turquoise! font-bold"
+                  ? trainingActionClass
                   : o.applicationLink
               }
               href={url}
@@ -82,12 +83,7 @@ export default function SessionListings({
             <span
               className={
                 module === "training"
-                  ? [
-                      "absolute right-[calc(26*var(--u))] bottom-[calc(38*var(--u))]",
-                      "[@media(max-width:1100px)]:right-[24px] [@media(max-width:1100px)]:bottom-[20px]",
-                    ].join(" ") +
-                    " " +
-                    "text-[#ff6767] [cursor:default]"
+                  ? trainingActionClass + " cursor-default"
                   : o.closed
               }
             >
