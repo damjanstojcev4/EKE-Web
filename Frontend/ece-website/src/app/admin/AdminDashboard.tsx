@@ -1014,7 +1014,7 @@ export default function AdminDashboard() {
                           />
                         </label>
                         <ProjectMultiSelect label="Topics" value={editor.topics} suggestions={entries.filter(entry => entry.kind === "projects").flatMap(entry => selectedValues(entry.topics))} custom onChange={value => field("topics", value)} />
-                        <label className={s.full}>Download paragraph<textarea rows={4} maxLength={4000} value={editor.downloadDescription} onChange={e => field("downloadDescription", e.target.value)} /></label>
+                        <label className={s.full}>Download paragraph<textarea aria-label="Download paragraph" rows={4} maxLength={4000} value={editor.downloadDescription} onChange={e => field("downloadDescription", e.target.value)} /></label>
                         <ProjectLogos value={editor.partnerMediaJson} onChange={value => field("partnerMediaJson", value)} onBusy={setBusy} onError={handleError} />
                         {(["background", "objectives", "implementation"] as const).map(key => (
                           <label key={key} className={s.full}>
