@@ -32,9 +32,6 @@ function ThemeBanner({
           "[@media(max-width:1100px)]:w-[65.76%] [@media(max-width:1100px)]:h-[auto] [@media(max-width:1100px)]:aspect-[413/194]",
         ].join(" ")}
       >
-        {illustration.endsWith(".svg") && (
-          <span className="absolute inset-x-0 top-[11.34%] h-[76.8%] bg-[linear-gradient(90deg,#fafafa_0%,#00e2bc_50%,#ede9e2_100%)]" />
-        )}
         <img
           className="relative w-full h-full object-cover object-top"
           src={asset(illustration)}

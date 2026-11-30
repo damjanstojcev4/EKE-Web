@@ -1,5 +1,7 @@
 # Training assets and registration status — 30 November 2026
 
+This report records the initial implementation at `b0705de8`. For the subsequent glass-effect correction, Open label and latest test-session investigation, see [the follow-up report](TRAINING_GLASS_FOLLOWUP.md). Initial asset hashes and screenshots below are preserved as checkpoint evidence.
+
 The twelve supplied assets are integrated. Open registration uses `#212C5D` / `#00E2BC`; Closed uses `#212C5D` / `#FE6464`. The reported staging session is correctly Closed: its deadline expired **17.516428 seconds before it was created**. No registration rule, live record, schema, server configuration or backend runtime code was changed.
 
 ## Asset integration

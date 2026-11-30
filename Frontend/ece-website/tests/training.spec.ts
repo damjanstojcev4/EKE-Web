@@ -42,7 +42,10 @@ for (const width of [1920, 1440, 1280, 1024, 768, 390, 375]) {
     const errors: string[] = [];
     page.on("pageerror", error => errors.push(error.message));
     page.on("console", msg => { if (msg.type() === "error") errors.push(msg.text()); });
-    await load(page, [session, expired]);
+    await load(page, [session, expired,
+      { ...session, id: 3, title: "Upcoming training", availability: "UPCOMING", lifecycle: "UPCOMING" },
+      { ...session, id: 4, title: "Training without a registration link", registrationUrl: null },
+    ]);
     const areas = page.getByRole("region", { name: "Training areas" });
     const expected = ["Rectangle%20156.png", "sport-wellbeing.webp", "technology.webp", "environment.webp", "prison-education.webp", "specialized-learning.webp", "tailor-made.webp"];
     for (const file of expected) await expect(areas.locator(`img[src$="${file}"]`)).toHaveCount(1);
@@ -52,9 +55,11 @@ for (const width of [1920, 1440, 1280, 1024, 768, 390, 375]) {
     const boxes = await areas.locator("article").evaluateAll(articles => articles.map(a => a.getBoundingClientRect().toJSON()));
     if (width > 700) { expect(boxes[0].y).toBe(boxes[1].y); expect(boxes[1].x).toBeGreaterThan(boxes[0].x); }
     else { expect(boxes[1].y).toBeGreaterThan(boxes[0].y); expect(boxes[1].x).toBe(boxes[0].x); }
-    const register = page.getByRole("link", { name: "Register", exact: true });
+    const register = page.getByRole("link", { name: "Open", exact: true });
     const closed = page.getByText("CLOSED", { exact: true }).last();
-    for (const control of [register, closed]) await expect(control).toHaveCSS("background-color", "rgb(33, 44, 93)");
+    const upcoming = page.getByText("UPCOMING", { exact: true }).last();
+    const missingLink = page.getByText("Link not supplied", { exact: true });
+    for (const control of [register, closed, upcoming, missingLink]) await expect(control).toHaveCSS("background-color", "rgb(33, 44, 93)");
     await expect(register).toHaveCSS("color", "rgb(0, 226, 188)");
     await expect(closed).toHaveCSS("color", "rgb(254, 100, 100)");
     await expect(register).toHaveAttribute("href", session.registrationUrl!);
@@ -79,7 +84,7 @@ test("empty training and open training without a link remain non-actionable", as
   await page.route("**/api/training/sessions", r => r.fulfill({ json: [{ ...session, registrationUrl: null }] }));
   await page.reload();
   await expect(page.getByText("Link not supplied")).toHaveCSS("color", "rgb(0, 226, 188)");
-  await expect(page.getByRole("link", { name: "Register", exact: true })).toHaveCount(0);
+  await expect(page.getByRole("link", { name: "Open", exact: true })).toHaveCount(0);
 });
 
 test("admin training defaults and datetime payload preserve Skopje instants", async ({ page }) => {

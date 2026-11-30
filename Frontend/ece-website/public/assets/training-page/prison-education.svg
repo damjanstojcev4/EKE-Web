@@ -1,5 +1,11 @@
 <svg width="413" height="194" viewBox="0 0 413 194" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-<circle cx="207" cy="97" r="97" fill="#00E2BC"/>
+<defs>
+<clipPath id="glass-clear"><path d="M0 0H413V22H0ZM0 173H413V230H0Z"/></clipPath>
+<clipPath id="glass-band"><rect y="22" width="413" height="151"/></clipPath>
+<filter id="glass-blur" x="0" y="0" width="413" height="194" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="25"/></filter>
+</defs>
+<circle cx="207" cy="97" r="97" fill="#00E2BC" clip-path="url(#glass-clear)"/>
+<g clip-path="url(#glass-band)"><rect y="22" width="413" height="151" fill="#FAFAFA"/><circle cx="207" cy="97" r="97" fill="#00E2BC" filter="url(#glass-blur)"/></g>
 <rect y="22" width="413" height="151" fill="white" fill-opacity="0.1"/>
 <use xlink:href="#stroke0_3398_604" fill="#212C5D"/>
 <mask id="stroke1_3398_604" maskUnits="userSpaceOnUse" x="120" y="12" width="170" height="170" fill="black">
