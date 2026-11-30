@@ -62,11 +62,21 @@ export default function SessionListings({
                     ].join(" ") +
                     " " +
                     "inline-flex items-center justify-center min-h-[48px] [padding:12px_24px] [border:1px_solid_#4da6ff99] rounded-[8px] bg-brand-navy text-brand-turquoise! font-bold"
-                  : `${o.pending} ${o.applicationLink}`
+                  : o.applicationLink
               }
               href={url}
             >
               {module === "training" ? "Register" : "Apply"}
+              {module === "opportunities" && (
+                <img
+                  className={o.applyArrow}
+                  src="/assets/opportunities-page/arrow-apply.svg"
+                  width="35"
+                  height="27"
+                  alt=""
+                  aria-hidden="true"
+                />
+              )}
             </a>
           ) : (
             <span

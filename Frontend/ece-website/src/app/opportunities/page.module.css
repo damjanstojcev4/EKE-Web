@@ -5,11 +5,6 @@
 .page :global(.nav-cta) {
   color: var(--light-blue);
 }
-.pending :global(.original-arrow img) {
-  width: calc(26.47 * var(--u));
-  height: calc(34.61 * var(--u));
-  transform: translate(-50%, -50%) rotate(90deg);
-}
 .label {
   font-size: calc(24 * var(--u));
   line-height: calc(30 * var(--u));
@@ -100,7 +95,7 @@
 }
 .listing {
   min-height: 240px;
-  padding: calc(69 * var(--u)) calc(80 * var(--u)) 0;
+  padding: calc(69 * var(--u)) calc(80 * var(--u)) calc(130 * var(--u));
 }
 .sortLabel {
   color: var(--light-blue);
@@ -121,7 +116,7 @@
   grid-template-rows: auto auto auto;
   column-gap: calc(24 * var(--u));
   min-height: calc(245 * var(--u));
-  padding: calc(25 * var(--u)) calc(30 * var(--u)) 100px;
+  padding: calc(25 * var(--u)) calc(30 * var(--u)) calc(126 * var(--u));
   border-radius: calc(16 * var(--u));
   background: var(--light-blue);
 }
@@ -172,13 +167,13 @@
 .call li::marker {
   font-size: calc(25 * var(--u));
 }
-.pending,
+.applicationLink,
 .closed {
   position: absolute;
   right: calc(23 * var(--u));
   bottom: calc(25 * var(--u));
 }
-.pending button,
+.applicationLink,
 .closed {
   display: flex;
   align-items: center;
@@ -189,23 +184,19 @@
   border-radius: calc(8 * var(--u));
   font-size: calc(22 * var(--u));
   font-weight: 700;
+  text-transform: uppercase;
+  white-space: nowrap;
 }
-.pending button {
+.applicationLink {
+  width: calc(166 * var(--u));
   background: var(--dark-blue);
   color: var(--tirkiz);
   border: 0;
-  cursor: default;
 }
-.applicationLink {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 48px;
-  padding: 12px 24px;
-  border-radius: 8px;
-  background: var(--dark-blue);
-  color: var(--tirkiz);
-  font-weight: 700;
+.applyArrow {
+  width: calc(35 * var(--u));
+  height: calc(27 * var(--u));
+  flex-shrink: 0;
 }
 .count time {
   display: block;
@@ -222,29 +213,12 @@
   .call ul { grid-column: 2; grid-row: 2; }
 }
 .closed {
-  color: #ff7777;
-  border: var(--u) solid #ff7777;
+  min-width: calc(136 * var(--u));
+  padding-inline: calc(22 * var(--u));
+  color: #db0e0e;
+  border: var(--u) solid #db0e0e;
   background: transparent;
   cursor: default;
-}
-.pending > span {
-  display: none;
-  position: absolute;
-  bottom: 110%;
-  right: 0;
-  width: 240px;
-  padding: 12px;
-  background: white;
-  color: var(--dark-blue);
-  font-size: 15px;
-  line-height: 1.4;
-  border-radius: 6px;
-  z-index: 2;
-  box-shadow: 0 2px 12px #212c5d33;
-}
-.pending:hover > span,
-.pending:focus-within > span {
-  display: block;
 }
 .paths {
   height: calc(1614 * var(--u));
@@ -445,10 +419,10 @@
     gap: 24px;
   }
   .call {
-    height: 230px;
+    height: auto;
     grid-template-columns: 180px 1fr;
-    grid-template-rows: 100px 1fr;
-    padding: 24px;
+    grid-template-rows: minmax(100px, auto) auto auto;
+    padding: 24px 24px 90px;
     column-gap: 24px;
     border-radius: 16px;
   }
@@ -484,18 +458,29 @@
   .call li::marker {
     font-size: 20px;
   }
-  .pending,
+  .applicationLink,
   .closed {
     right: 20px;
     bottom: 20px;
   }
-  .pending button,
+  .applicationLink,
   .closed {
     height: 50px;
     font-size: 16px;
     padding: 0 15px;
     gap: 10px;
     border-radius: 6px;
+  }
+  .applicationLink {
+    width: 122px;
+  }
+  .closed {
+    min-width: 100px;
+    padding-inline: 15px;
+  }
+  .applyArrow {
+    width: 26px;
+    height: 20px;
   }
   .paths {
     height: auto;
@@ -621,7 +606,7 @@
     font-size: 16px;
   }
   .callDescription { grid-row: auto; }
-  .pending,
+  .applicationLink,
   .closed {
     bottom: 20px;
     right: 22px;
