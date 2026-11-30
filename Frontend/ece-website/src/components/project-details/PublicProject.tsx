@@ -1,4 +1,5 @@
 "use client";
+import { formatGrant } from "@/lib/project-format";
 import Link from "next/link";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
@@ -125,7 +126,7 @@ export default function PublicProject({ slug }: { slug: string | null }) {
                       "EU Grant",
                       p.grantValue == null
                         ? null
-                        : `${p.grantValue} ${p.currency || ""}`,
+                        : formatGrant(p.grantValue, p.currency),
                     ],
                     ["Countries covered", p.countries],
                   ]
@@ -299,13 +300,15 @@ export default function PublicProject({ slug }: { slug: string | null }) {
               >
                 <div>
                   <h2>Download</h2>
-                  <p>{p.downloadDescription}</p>
+                  <p>Project card · <strong>English (PDF)</strong></p>
                 </div>
+                <div>
+                  {p.downloadDescription && <p className="whitespace-pre-line">{p.downloadDescription}</p>}
                 {mediaUrl(p.pdfUrl) ? (
                   <a
                     className={[
                       "justify-self-start self-start focus-visible:outline-2 focus-visible:outline-offset-4",
-                      "inline-flex items-center gap-[calc(18*var(--u))] mt-[calc(40*var(--u))] min-h-[calc(73*var(--u))] [border:1px_solid_#fff] rounded-[calc(6*var(--u))] [padding:calc(12*var(--u))_calc(17*var(--u))] bg-transparent text-white! text-[length:calc(18*var(--u))] font-bold uppercase",
+                      "inline-flex items-center gap-[calc(18*var(--u))] mt-[calc(40*var(--u))] min-h-[calc(73*var(--u))] border border-solid border-white rounded-[calc(6*var(--u))] [padding:calc(12*var(--u))_calc(17*var(--u))] bg-transparent text-white! text-[length:calc(18*var(--u))] font-bold uppercase",
                       "[&:not([aria-disabled=true]):is(:hover,:active,:focus-visible)]:bg-brand-blue [&:not([aria-disabled=true]):is(:hover,:active,:focus-visible)]:text-brand-navy! [&:not([aria-disabled=true]):is(:hover,:active,:focus-visible)]:border-brand-blue",
                       "[@media(max-width:1100px)]:text-[16px] [@media(max-width:1100px)]:min-h-[52px] [@media(max-width:1100px)]:[padding:12px_16px] [@media(max-width:1100px)]:gap-[16px] [@media(max-width:1100px)]:mt-[24px]",
                     ].join(" ")}
@@ -317,6 +320,7 @@ export default function PublicProject({ slug }: { slug: string | null }) {
                       className="shrink-0 w-[calc(27*var(--u))] h-[calc(35*var(--u))] [@media(max-width:1100px)]:w-[22px] [@media(max-width:1100px)]:h-[29px]" />
                   </a>
                 ) : null}
+                </div>
                 <div>
                   {references(p.resourcesJson).map((resource, index) => (
                     <article key={index}>

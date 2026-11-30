@@ -11,8 +11,9 @@ import {
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ApiError, apiRequest, getCurrentAdmin, logout } from "@/lib/admin-api";
+import { formatGrantInput, grantForApi, grantFromApi } from "@/lib/project-format";
 import ProjectLogos from "./ProjectLogos";
-import ProjectMultiSelect, { countries, selectedValues } from "./ProjectMultiSelect";
+import ProjectMultiSelect, { selectedValues } from "./ProjectMultiSelect";
 import SessionAdmin from "./SessionAdmin";
 import s from "./admin.module.css";
 import {
@@ -130,7 +131,7 @@ function projectEntry(project: ProjectRecord): Entry {
     contentJson: project.contentJson || "[]",
     imageAlt: project.imageAlt || "",
     programme: project.programme == null ? "" : String(project.programme),
-    grantValue: project.grantValue == null ? "" : String(project.grantValue),
+    grantValue: project.grantValue == null ? "" : grantFromApi(project.grantValue),
     currency: project.currency == null ? "" : String(project.currency),
     countries: project.countries == null ? "" : String(project.countries),
     keyAction: project.keyAction == null ? "" : String(project.keyAction),
@@ -447,7 +448,7 @@ export default function AdminDashboard() {
         "imageAlt",
       ] as const)
         if (editor[key] !== "" || key !== "grantValue")
-          data.append(key, editor[key]);
+          data.append(key, key === "grantValue" ? grantForApi(editor[key]) : editor[key]);
       for (const key of removedMedia) data.append(key, "true");
       data.append("clearGrantValue", String(editor.grantValue === ""));
       data.append("title", editor.title.trim());
@@ -968,10 +969,10 @@ export default function AdminDashboard() {
                         <label>
                           EU Grant
                           <input
-                            type="number" min="0" step="0.01"
+                            type="text" inputMode="decimal" pattern="[0-9.]+(,[0-9]{1,2})?" placeholder="60.000,00"
                             value={editor.grantValue}
                             onChange={(e) =>
-                              field("grantValue", e.target.value)
+                              field("grantValue", formatGrantInput(e.target.value))
                             }
                           />
                         </label>
@@ -983,11 +984,11 @@ export default function AdminDashboard() {
                             onChange={(e) => field("currency", e.target.value)}
                           >
                             <option value="">Select currency</option>
-                            {["EUR", "USD", "MKD"].map(currency => <option key={currency} value={currency}>{currency}</option>)}
+                            {["EUR", "USD", "MKD"].map(currency => <option key={currency} value={currency}>{currency === "EUR" ? "€" : currency === "USD" ? "$" : currency}</option>)}
                             {editor.currency && !["EUR", "USD", "MKD"].includes(editor.currency) && <option value={editor.currency} disabled>{editor.currency} (choose a supported currency)</option>}
                           </select>
                         </label>
-                        <ProjectMultiSelect label="Countries covered" value={editor.countries} suggestions={countries} onChange={value => field("countries", value)} />
+                        <label>Countries covered<input value={editor.countries} maxLength={2000} onChange={e => field("countries", e.target.value)} /></label>
                         <label>
                           Key Action
                           <input
@@ -1013,6 +1014,7 @@ export default function AdminDashboard() {
                           />
                         </label>
                         <ProjectMultiSelect label="Topics" value={editor.topics} suggestions={entries.filter(entry => entry.kind === "projects").flatMap(entry => selectedValues(entry.topics))} custom onChange={value => field("topics", value)} />
+                        <label className={s.full}>Download paragraph<textarea rows={4} maxLength={4000} value={editor.downloadDescription} onChange={e => field("downloadDescription", e.target.value)} /></label>
                         <ProjectLogos value={editor.partnerMediaJson} onChange={value => field("partnerMediaJson", value)} onBusy={setBusy} onError={handleError} />
                         {(["background", "objectives", "implementation"] as const).map(key => (
                           <label key={key} className={s.full}>
