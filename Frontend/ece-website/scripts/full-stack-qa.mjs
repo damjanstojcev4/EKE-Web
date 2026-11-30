@@ -172,7 +172,8 @@ try {
     await page.getByLabel(label, { exact: true }).fill(value);
   }
   await page.getByLabel("Currency", { exact: true }).selectOption("EUR");
-  for (const [label, items] of [["Countries covered", ["North Macedonia"]], ["Topics", ["Education", "Inclusion"]]]) {
+  await page.getByLabel("Countries covered", { exact: true }).fill("North Macedonia");
+  for (const [label, items] of [["Topics", ["Education", "Inclusion"]]]) {
     for (const item of items) {
       await page.getByRole("combobox", { name: label, exact: true }).fill(item);
       await page.getByRole("combobox", { name: label, exact: true }).press("Enter");
