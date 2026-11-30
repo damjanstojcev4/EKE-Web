@@ -60,9 +60,10 @@ test("real Admin to Spring Boot to public details lifecycle", async ({
     page.getByRole("textbox", { name: "Background *", exact: true }),
   ).toHaveValue("Background persisted text");
   await page.getByLabel("Programme", { exact: true }).fill("Erasmus+");
-  await page.getByLabel("EU Grant", { exact: true }).fill("60000.25");
+  await page.getByLabel("EU Grant", { exact: true }).fill("60.000,25");
   await page.getByLabel("Currency", { exact: true }).selectOption("EUR");
-  for (const [label, items] of [["Countries covered", ["Italy", "North Macedonia"]], ["Topics", ["Media", "Inclusion"]]] as const) {
+  await page.getByLabel("Countries covered", { exact: true }).fill("Italy, North Macedonia");
+  for (const [label, items] of [["Topics", ["Media", "Inclusion"]]] as const) {
     for (const item of items) {
       await page.getByRole("combobox", { name: label, exact: true }).fill(item);
       await page.getByRole("combobox", { name: label, exact: true }).press("Enter");
