@@ -40,11 +40,6 @@ export default function Footer() {
             <span title="YouTube destination not supplied">
               <img src="/assets/vector1.svg" alt="YouTube" />
             </span>
-            <img
-              className="social-small-detail"
-              src="/assets/group1.svg"
-              alt=""
-            />
           </div>
           <Divider file="line13.svg" />
         </div>

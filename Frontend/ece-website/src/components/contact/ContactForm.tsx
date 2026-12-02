@@ -153,7 +153,7 @@ export default function ContactForm() {
             </div>
             {errors[field.name] && (
               <p
-                className="[color:#ffbdbd] text-[length:max(12px,_calc(16*var(--u)))] mt-[6px]!"
+                className="[color:#ffbdbd] text-[length:calc(max(12px,_calc(16*var(--u)))_-_var(--mobile-paragraph-reduction,0px))] mt-[6px]!"
                 id={`${field.name}-error`}
               >
                 {errors[field.name]}
@@ -214,13 +214,13 @@ export default function ContactForm() {
             PDF, DOC, DOCX (up to 5 MB each)
           </span>
           {files.length > 0 && (
-            <p className="[overflow-wrap:anywhere] text-[length:14px]">
+            <p className="[overflow-wrap:anywhere] text-[length:calc(14px_-_var(--mobile-paragraph-reduction,0px))]">
               {files.join(", ")}
             </p>
           )}
           {errors.documentation && (
             <p
-              className="[color:#ffbdbd] text-[length:max(12px,_calc(16*var(--u)))] mt-[6px]!"
+              className="[color:#ffbdbd] text-[length:calc(max(12px,_calc(16*var(--u)))_-_var(--mobile-paragraph-reduction,0px))] mt-[6px]!"
               id="documentation-error"
             >
               {errors.documentation}
@@ -240,17 +240,17 @@ export default function ContactForm() {
         placeholder="Your Message..."
         className="block w-full h-[calc(184*var(--u))] mt-[calc(57*var(--u))] [padding:calc(28*var(--u))_calc(20*var(--u))] [border:1px_solid_#ddd] rounded-[calc(7*var(--u))] bg-surface text-brand-navy [font-family:inherit] [font-style:inherit] [font-variant:inherit] [font-weight:inherit] [font-stretch:inherit] leading-[inherit] text-[length:calc(18*var(--u))] resize-y placeholder:text-brand-navy placeholder:opacity-100 [@media(max-width:1100px)]:text-[length:16px] [@media(max-width:768px)]:mt-[30px] [@media(max-width:768px)]:h-[184px] [@media(max-width:768px)]:[padding:18px] [@media(max-width:768px)]:rounded-[6px]"
       />
-      <div className="flex items-center gap-[calc(34*var(--u))] mt-[calc(16*var(--u))] [@media(max-width:768px)]:gap-[20px] [@media(max-width:768px)]:mt-[16px] [@media(max-width:768px)]:items-start">
+      <div className="flex flex-wrap items-center gap-[calc(34*var(--u))] mt-[calc(16*var(--u))] [@media(max-width:768px)]:gap-[20px] [@media(max-width:768px)]:mt-[16px] [@media(max-width:768px)]:items-start">
         <button
           type="submit"
           disabled={sending}
-          className="[&:is(:hover,:active,:focus-visible)]:bg-brand-blue [&:is(:hover,:active,:focus-visible)]:text-brand-navy! [&:is(:hover,:active,:focus-visible)]:[border-color:var(--color-brand-blue)] bg-surface text-brand-navy [border:0] rounded-[calc(5*var(--u))] [padding:calc(10*var(--u))_calc(25*var(--u))] text-[length:calc(18*var(--u))]! leading-[1.35]! font-bold! uppercase [@media(max-width:1100px)]:text-[length:14px]! [@media(max-width:1100px)]:min-h-[44px] [@media(max-width:768px)]:[padding:10px_22px] [@media(max-width:768px)]:rounded-[5px]"
+          className="site-button [&:is(:hover,:active,:focus-visible)]:bg-brand-blue [&:is(:hover,:active,:focus-visible)]:text-brand-navy! [&:is(:hover,:active,:focus-visible)]:[border-color:var(--color-brand-blue)] bg-surface text-brand-navy [border:0] rounded-[calc(5*var(--u))] [padding:calc(10*var(--u))_calc(25*var(--u))] text-[length:calc(18*var(--u))]! leading-[1.35]! font-bold! uppercase [@media(max-width:1100px)]:text-[length:14px]! [@media(max-width:1100px)]:min-h-[44px] [@media(max-width:768px)]:[padding:10px_22px] [@media(max-width:768px)]:rounded-[5px]"
         >
           {sending ? "Sending…" : "Submit"}
         </button>
         <p
           id="submission-note"
-          className="focus-visible:[outline:2px_solid_var(--color-brand-turquoise)] focus-visible:[outline-offset:4px] text-brand-turquoise text-[length:max(12px,_calc(18*var(--u)))] leading-[1.4] [@media(max-width:768px)]:text-[length:13px]"
+          className="focus-visible:[outline:2px_solid_var(--color-brand-turquoise)] focus-visible:[outline-offset:4px] text-brand-turquoise text-[length:calc(max(12px,_calc(18*var(--u)))_-_var(--mobile-paragraph-reduction,0px))] leading-[1.4] [@media(max-width:768px)]:text-[length:calc(13px_-_var(--mobile-paragraph-reduction,0px))]"
         >
           We will respond to the email address you provide.
         </p>
@@ -259,7 +259,7 @@ export default function ContactForm() {
         ref={status}
         role="status"
         tabIndex={-1}
-        className="focus-visible:[outline:2px_solid_var(--color-brand-turquoise)] focus-visible:[outline-offset:4px] text-brand-turquoise text-[length:max(12px,_calc(18*var(--u)))] leading-[1.4] [&:not(:empty)]:mt-[16px]! [@media(max-width:768px)]:text-[length:13px]"
+        className="focus-visible:[outline:2px_solid_var(--color-brand-turquoise)] focus-visible:[outline-offset:4px] text-brand-turquoise text-[length:calc(max(12px,_calc(18*var(--u)))_-_var(--mobile-paragraph-reduction,0px))] leading-[1.4] [&:not(:empty)]:mt-[16px]! [@media(max-width:768px)]:text-[length:calc(13px_-_var(--mobile-paragraph-reduction,0px))]"
       >
         {notice}
       </p>

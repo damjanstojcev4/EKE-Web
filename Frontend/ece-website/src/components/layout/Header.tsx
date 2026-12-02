@@ -85,7 +85,7 @@ export default function Header() {
               <img src="/assets/eke-logo-bitola.svg" alt="Bitola" />
             </span>
           </Link>
-          <button className="menu-close" onClick={close} aria-label="Close navigation menu">
+          <button autoFocus className="menu-close" onClick={close} aria-label="Close navigation menu">
             <span>Close</span>{" "}
             <img src="/assets/menu-close.svg" alt="" width={28} height={28} />
           </button>

@@ -24,7 +24,7 @@ export default function ProjectsPage() {
           <div className={styles.heroArtwork} aria-hidden="true">
             <img src={projectAsset("Group.svg")} alt="" />
           </div>
-          <p className="text-[length:calc(22*var(--u))] leading-[calc(28*var(--u))] font-bold uppercase text-white [@media(max-width:1100px)]:text-[16px] [@media(max-width:1100px)]:leading-[24px] [@media(max-width:700px)]:text-[16px] [@media(max-width:700px)]:leading-[24px]">
+          <p className="text-[length:calc(calc(22*var(--u))_-_var(--mobile-paragraph-reduction,0px))] leading-[calc(28*var(--u))] font-bold uppercase text-white [@media(max-width:1100px)]:text-[length:calc(16px_-_var(--mobile-paragraph-reduction,0px))] [@media(max-width:1100px)]:leading-[24px] [@media(max-width:700px)]:text-[length:calc(16px_-_var(--mobile-paragraph-reduction,0px))] [@media(max-width:700px)]:leading-[24px]">
             Projects
           </p>
           <h1
@@ -38,9 +38,9 @@ export default function ProjectsPage() {
             className={[
               styles.heroCopy,
               "hero-copy",
-              "absolute left-[calc(594*var(--u))] top-[calc(477*var(--u))] w-[calc(1143*var(--u))] text-[length:calc(24*var(--u))] leading-[calc(32*var(--u))] text-white",
-              "[@media(max-width:1100px)]:static [@media(max-width:1100px)]:w-auto [@media(max-width:1100px)]:text-[18px] [@media(max-width:1100px)]:leading-[1.5] [@media(max-width:1100px)]:mt-[25px]! [@media(max-width:1100px)]:max-w-[850px]",
-              "[@media(max-width:700px)]:static [@media(max-width:700px)]:w-auto [@media(max-width:700px)]:text-[18px] [@media(max-width:700px)]:leading-[1.5] [@media(max-width:700px)]:mt-[28px]!",
+              "absolute left-[calc(594*var(--u))] top-[calc(477*var(--u))] w-[calc(1143*var(--u))] text-[length:calc(calc(24*var(--u))_-_var(--mobile-paragraph-reduction,0px))] leading-[calc(32*var(--u))] text-white",
+              "[@media(max-width:1100px)]:static [@media(max-width:1100px)]:w-auto [@media(max-width:1100px)]:text-[length:calc(18px_-_var(--mobile-paragraph-reduction,0px))] [@media(max-width:1100px)]:leading-[1.5] [@media(max-width:1100px)]:mt-[25px]! [@media(max-width:1100px)]:max-w-[850px]",
+              "[@media(max-width:700px)]:static [@media(max-width:700px)]:w-auto [@media(max-width:700px)]:text-[length:calc(18px_-_var(--mobile-paragraph-reduction,0px))] [@media(max-width:700px)]:leading-[1.5] [@media(max-width:700px)]:mt-[28px]!",
             ].join(" ")}
           >
             EKE began with a simple desire to bring the life-changing
@@ -65,7 +65,7 @@ export default function ProjectsPage() {
           </div>
         </section>
         <div className="[margin:0_calc(81*var(--u))] [padding:calc(138*var(--u))_calc(16*var(--u))_0] h-[calc(541*var(--u))] [border-bottom:1px_solid_#212c5d40] [@media(max-width:1100px)]:h-auto [@media(max-width:1100px)]:[padding:60px_0] [@media(max-width:700px)]:h-auto [@media(max-width:700px)]:[margin:0_24px] [@media(max-width:700px)]:[padding:50px_0]">
-          <p className="text-[length:calc(40*var(--u))] leading-[calc(50*var(--u))] [text-indent:calc(140*var(--u))] [@media(max-width:1100px)]:text-[28px] [@media(max-width:1100px)]:leading-[1.4] [@media(max-width:1100px)]:[text-indent:0] [@media(max-width:700px)]:text-[24px] [@media(max-width:700px)]:leading-[1.4] [@media(max-width:700px)]:[text-indent:0]">
+          <p className="text-[length:calc(calc(40*var(--u))_-_var(--mobile-paragraph-reduction,0px))] leading-[calc(50*var(--u))] [text-indent:calc(140*var(--u))] [@media(max-width:1100px)]:text-[length:calc(28px_-_var(--mobile-paragraph-reduction,0px))] [@media(max-width:1100px)]:leading-[1.4] [@media(max-width:1100px)]:[text-indent:0] [@media(max-width:700px)]:text-[length:calc(24px_-_var(--mobile-paragraph-reduction,0px))] [@media(max-width:700px)]:leading-[1.4] [@media(max-width:700px)]:[text-indent:0]">
             The value of our work lies in the practical footprints we leave
             behind in our communities. Through{" "}
             <strong>
@@ -80,7 +80,7 @@ export default function ProjectsPage() {
         <ProjectsList />
         <section aria-labelledby="programs-heading">
           <div className="h-[calc(737*var(--u))] bg-brand-blue [padding:calc(134*var(--u))_calc(80*var(--u))_0] [@media(max-width:1100px)]:h-auto [@media(max-width:1100px)]:pb-[60px] [@media(max-width:700px)]:[padding:50px_24px]">
-            <p className="text-[length:calc(22*var(--u))] leading-[calc(28*var(--u))] font-bold uppercase text-white [@media(max-width:1100px)]:text-[16px] [@media(max-width:1100px)]:leading-[24px] [@media(max-width:700px)]:text-[16px] [@media(max-width:700px)]:leading-[24px]">
+            <p className="text-[length:calc(calc(22*var(--u))_-_var(--mobile-paragraph-reduction,0px))] leading-[calc(28*var(--u))] font-bold uppercase text-white [@media(max-width:1100px)]:text-[length:calc(16px_-_var(--mobile-paragraph-reduction,0px))] [@media(max-width:1100px)]:leading-[24px] [@media(max-width:700px)]:text-[length:calc(16px_-_var(--mobile-paragraph-reduction,0px))] [@media(max-width:700px)]:leading-[24px]">
               Programs
             </p>
             <div className="grid [grid-template-columns:calc(1000*var(--u))_minmax(0,_1fr)] gap-[calc(77*var(--u))] mt-[calc(36*var(--u))] [@media(max-width:1100px)]:[grid-template-columns:1.2fr_1fr] [@media(max-width:1100px)]:gap-[30px] [@media(max-width:700px)]:block [@media(max-width:700px)]:mt-[25px]">
@@ -151,7 +151,7 @@ export default function ProjectsPage() {
                   <h3 className="text-[length:calc(44*var(--u)_-_2px)] leading-[calc(52*var(--u))] font-bold whitespace-pre-line [margin:calc(-6*var(--u))_0_calc(28*var(--u))]! [@media(max-width:1100px)]:text-[26px] [@media(max-width:1100px)]:leading-[1.2] [@media(max-width:700px)]:text-[26px] [@media(max-width:700px)]:[margin:0_0_20px]! [@media(max-width:700px)]:whitespace-normal">
                     {program.title}
                   </h3>
-                  <p className="text-[length:calc(20*var(--u))] leading-[calc(32*var(--u))] pr-[calc(110*var(--u))] [@media(max-width:1100px)]:text-[16px] [@media(max-width:1100px)]:leading-[1.5] [@media(max-width:1100px)]:pr-[0] [@media(max-width:700px)]:text-[17px] [@media(max-width:700px)]:leading-[1.5]">
+                  <p className="text-[length:calc(calc(20*var(--u))_-_var(--mobile-paragraph-reduction,0px))] leading-[calc(32*var(--u))] pr-[calc(110*var(--u))] [@media(max-width:1100px)]:text-[length:calc(16px_-_var(--mobile-paragraph-reduction,0px))] [@media(max-width:1100px)]:leading-[1.5] [@media(max-width:1100px)]:pr-[0] [@media(max-width:700px)]:text-[length:calc(17px_-_var(--mobile-paragraph-reduction,0px))] [@media(max-width:700px)]:leading-[1.5]">
                     {program.text}
                   </p>
                 </div>
@@ -165,7 +165,7 @@ export default function ProjectsPage() {
         </section>
         <section aria-labelledby="outputs-heading">
           <div className="h-[calc(718*var(--u))] bg-brand-blue relative [padding:calc(127*var(--u))_calc(81*var(--u))_0] overflow-hidden [@media(max-width:700px)]:h-auto [@media(max-width:700px)]:[padding:50px_24px_30px]">
-            <p className="text-[length:calc(22*var(--u))] leading-[calc(28*var(--u))] font-bold uppercase text-white [@media(max-width:1100px)]:text-[16px] [@media(max-width:1100px)]:leading-[24px] [@media(max-width:700px)]:text-[16px] [@media(max-width:700px)]:leading-[24px]">
+            <p className="text-[length:calc(calc(22*var(--u))_-_var(--mobile-paragraph-reduction,0px))] leading-[calc(28*var(--u))] font-bold uppercase text-white [@media(max-width:1100px)]:text-[length:calc(16px_-_var(--mobile-paragraph-reduction,0px))] [@media(max-width:1100px)]:leading-[24px] [@media(max-width:700px)]:text-[length:calc(16px_-_var(--mobile-paragraph-reduction,0px))] [@media(max-width:700px)]:leading-[24px]">
               Project Outputs
             </p>
             <h2
@@ -197,7 +197,7 @@ export default function ProjectsPage() {
               <img src={projectAsset("Group (1).svg")} alt="" />
               <img src={projectAsset("Group (2).svg")} alt="" />
             </div>
-            <p className="text-[length:calc(40*var(--u))] leading-[calc(50*var(--u))] [text-indent:calc(130*var(--u))] [padding:0_calc(4*var(--u))_calc(46*var(--u))] [border-bottom:1px_solid_#212c5d60] [@media(max-width:700px)]:text-[24px] [@media(max-width:700px)]:leading-[1.4] [@media(max-width:700px)]:[text-indent:0] [@media(max-width:700px)]:[padding:0_0_30px]">
+            <p className="text-[length:calc(calc(40*var(--u))_-_var(--mobile-paragraph-reduction,0px))] leading-[calc(50*var(--u))] [text-indent:calc(130*var(--u))] [padding:0_calc(4*var(--u))_calc(46*var(--u))] [border-bottom:1px_solid_#212c5d60] [@media(max-width:700px)]:text-[length:calc(24px_-_var(--mobile-paragraph-reduction,0px))] [@media(max-width:700px)]:leading-[1.4] [@media(max-width:700px)]:[text-indent:0] [@media(max-width:700px)]:[padding:0_0_30px]">
               Our initiatives produce practical resources that continue to
               support learning long after the project calendar wraps up. These
               outputs help{" "}
@@ -215,7 +215,7 @@ export default function ProjectsPage() {
                     "ml-[calc(120*var(--u))] w-[calc(840*var(--u))] min-h-[calc(324*var(--u))] [&:nth-child(even)]:ml-[calc(781*var(--u))] [&:nth-child(even)]:w-[calc(865*var(--u))] [&:nth-child(2)]:min-h-[calc(354*var(--u))] [&:nth-child(3)]:min-h-[calc(304*var(--u))] [&:nth-child(4)]:min-h-[calc(326*var(--u))] [&:nth-child(5)]:min-h-[calc(312*var(--u))] [&:nth-child(-n_+_2)_p]:mt-[calc(28*var(--u))]!",
                     "[@media(min-width:1101px)]:[&:nth-child(1)]:min-h-[calc(313*var(--u))] [@media(min-width:1101px)]:[&:nth-child(2)]:min-h-[calc(360*var(--u))] [@media(min-width:1101px)]:[&:nth-child(4)]:min-h-[calc(327*var(--u))] [@media(min-width:1101px)]:[&:nth-child(5)]:min-h-[calc(315*var(--u))]",
                     "[@media(max-width:1100px)]:w-[75%] [@media(max-width:1100px)]:min-h-[0] [@media(max-width:1100px)]:[margin:0_0_40px] [@media(max-width:1100px)]:[&:nth-child(even)]:w-[75%] [@media(max-width:1100px)]:[&:nth-child(even)]:min-h-[0] [@media(max-width:1100px)]:[&:nth-child(even)]:[margin:0_0_40px] [@media(max-width:1100px)]:[&:nth-child(even)]:ml-[25%]",
-                    "[@media(max-width:700px)]:w-auto [@media(max-width:700px)]:[margin:0_0_40px] [@media(max-width:700px)]:[&:nth-child(even)]:w-auto [@media(max-width:700px)]:[&:nth-child(even)]:[margin:0_0_40px] [@media(max-width:700px)]:[&:nth-child(n)_p]:mt-[18px]! [@media(max-width:700px)]:[&:nth-child(n)_p]:text-[18px]",
+                    "[@media(max-width:700px)]:w-auto [@media(max-width:700px)]:[margin:0_0_40px] [@media(max-width:700px)]:[&:nth-child(even)]:w-auto [@media(max-width:700px)]:[&:nth-child(even)]:[margin:0_0_40px] [@media(max-width:700px)]:[&:nth-child(n)_p]:mt-[18px]! [@media(max-width:700px)]:[&:nth-child(n)_p]:text-[length:calc(18px_-_var(--mobile-paragraph-reduction,0px))]",
                   ].join(" ")}
                   key={output.title}
                 >
@@ -228,7 +228,7 @@ export default function ProjectsPage() {
                   >
                     {output.title}
                   </h3>
-                  <p className="text-[length:calc(24*var(--u))] leading-[calc(32*var(--u))] [@media(max-width:1100px)]:text-[17px] [@media(max-width:1100px)]:leading-[1.5] [@media(max-width:1100px)]:mt-[15px]!">
+                  <p className="text-[length:calc(calc(24*var(--u))_-_var(--mobile-paragraph-reduction,0px))] leading-[calc(32*var(--u))] [@media(max-width:1100px)]:text-[length:calc(17px_-_var(--mobile-paragraph-reduction,0px))] [@media(max-width:1100px)]:leading-[1.5] [@media(max-width:1100px)]:mt-[15px]!">
                     <EmphasizedText
                       text={output.text}
                       phrases={output.emphasis}

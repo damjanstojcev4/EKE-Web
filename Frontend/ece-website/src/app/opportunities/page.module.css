@@ -6,7 +6,7 @@
   color: var(--light-blue);
 }
 .label {
-  font-size: calc(24 * var(--u));
+  font-size: calc(calc(24 * var(--u)) - var(--mobile-paragraph-reduction, 0px));
   line-height: calc(30 * var(--u));
   font-weight: 700;
   text-transform: uppercase;
@@ -51,7 +51,7 @@
   top: calc(475 * var(--u));
   left: calc(853 * var(--u));
   width: calc(906 * var(--u));
-  font-size: calc(24 * var(--u));
+  font-size: calc(calc(24 * var(--u)) - var(--mobile-paragraph-reduction, 0px));
   line-height: calc(32 * var(--u));
 }
 .heroPhoto {
@@ -99,7 +99,7 @@
 }
 .sortLabel {
   color: var(--light-blue);
-  font-size: calc(24 * var(--u));
+  font-size: calc(calc(24 * var(--u)) - var(--mobile-paragraph-reduction, 0px));
   line-height: calc(32 * var(--u));
   margin-bottom: calc(20 * var(--u));
 }
@@ -149,7 +149,7 @@
   width: calc(174 * var(--u));
   padding-top: calc(16 * var(--u));
   white-space: pre-line;
-  font-size: calc(20 * var(--u));
+  font-size: calc(calc(20 * var(--u)) - var(--mobile-paragraph-reduction, 0px));
   line-height: calc(24 * var(--u));
   font-weight: 700;
 }
@@ -244,7 +244,7 @@
   top: calc(-382 * var(--u));
 }
 .pathsIntro .label {
-  font-size: calc(28 * var(--u));
+  font-size: calc(calc(28 * var(--u)) - var(--mobile-paragraph-reduction, 0px));
   line-height: calc(36 * var(--u));
 }
 .pathsIntro h2 {
@@ -259,7 +259,7 @@
   left: calc(1019 * var(--u));
   top: calc(185 * var(--u));
   width: calc(820 * var(--u));
-  font-size: calc(24 * var(--u));
+  font-size: calc(calc(24 * var(--u)) - var(--mobile-paragraph-reduction, 0px));
   line-height: calc(32 * var(--u));
 }
 .pathGrid {
@@ -362,7 +362,7 @@
     background: linear-gradient(var(--dark-blue) 0 85%, transparent 85%);
   }
   .label {
-    font-size: 18px;
+    font-size: calc(18px - var(--mobile-paragraph-reduction, 0px));
     line-height: 26px;
   }
   .hero h1 {
@@ -374,7 +374,7 @@
     position: static;
     width: auto;
     margin-top: 30px;
-    font-size: 18px;
+    font-size: calc(18px - var(--mobile-paragraph-reduction, 0px));
     line-height: 1.5;
   }
   .heroPhoto {
@@ -410,7 +410,7 @@
     padding: 40px 40px 60px;
   }
   .sortLabel {
-    font-size: 18px;
+    font-size: calc(18px - var(--mobile-paragraph-reduction, 0px));
     line-height: 26px;
     margin-bottom: 20px;
   }
@@ -447,7 +447,7 @@
     width: 160px;
     margin-top: 10px;
     padding-top: 15px;
-    font-size: 17px;
+    font-size: calc(17px - var(--mobile-paragraph-reduction, 0px));
     line-height: 22px;
   }
   .call ul {
@@ -492,7 +492,7 @@
     padding: 60px 40px;
   }
   .pathsIntro .label {
-    font-size: 18px;
+    font-size: calc(18px - var(--mobile-paragraph-reduction, 0px));
     line-height: 26px;
   }
   .pathsIntro h2 {
@@ -504,7 +504,7 @@
     position: static;
     width: auto;
     margin-top: 30px;
-    font-size: 18px;
+    font-size: calc(18px - var(--mobile-paragraph-reduction, 0px));
     line-height: 1.5;
   }
   .pathGrid {
@@ -597,7 +597,7 @@
     margin: 0;
     padding-top: 14px;
     width: 100%;
-    font-size: 16px;
+    font-size: calc(16px - var(--mobile-paragraph-reduction, 0px));
     line-height: 20px;
     white-space: normal;
   }

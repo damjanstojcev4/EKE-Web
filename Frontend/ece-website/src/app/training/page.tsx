@@ -81,8 +81,8 @@ export default function TrainingPage() {
           </div>
           <p
             className={[
-              "text-[length:calc(22*var(--u))] leading-[calc(28*var(--u))] font-bold uppercase",
-              "[@media(max-width:1100px)]:text-[length:17px] [@media(max-width:1100px)]:leading-[24px]",
+              "text-[length:calc(calc(22*var(--u))_-_var(--mobile-paragraph-reduction,0px))] leading-[calc(28*var(--u))] font-bold uppercase",
+              "[@media(max-width:1100px)]:text-[length:calc(17px_-_var(--mobile-paragraph-reduction,0px))] [@media(max-width:1100px)]:leading-[24px]",
             ].join(" ")}
           >Training</p>
           <h1
@@ -98,8 +98,8 @@ export default function TrainingPage() {
           </h1>
           <p
             className={[
-              "hero-copy absolute top-[calc(500*var(--u))] left-[calc(870*var(--u))] w-[calc(900*var(--u))] text-[length:calc(24*var(--u))] leading-[calc(32*var(--u))]",
-              "[@media(max-width:1100px)]:static [@media(max-width:1100px)]:w-[auto] [@media(max-width:1100px)]:text-[length:18px] [@media(max-width:1100px)]:leading-[1.5] [@media(max-width:1100px)]:mt-[30px]!",
+              "hero-copy absolute top-[calc(500*var(--u))] left-[calc(870*var(--u))] w-[calc(900*var(--u))] text-[length:calc(calc(24*var(--u))_-_var(--mobile-paragraph-reduction,0px))] leading-[calc(32*var(--u))]",
+              "[@media(max-width:1100px)]:static [@media(max-width:1100px)]:w-[auto] [@media(max-width:1100px)]:text-[length:calc(18px_-_var(--mobile-paragraph-reduction,0px))] [@media(max-width:1100px)]:leading-[1.5] [@media(max-width:1100px)]:mt-[30px]!",
             ].join(" ")}
           >
             We believe local expertise lies at the heart of enduring systemic
@@ -187,8 +187,8 @@ export default function TrainingPage() {
               />
               <p
                 className={[
-                  "relative [margin:calc(-36*var(--u))_0_0_calc(-24*var(--u))]! w-[calc(460*var(--u))] [padding:calc(22*var(--u))_calc(50*var(--u))] [background:linear-gradient(#d0d6d6ee,_#f1f1f1ee)] text-[length:calc(22*var(--u))] leading-[calc(28*var(--u))] font-bold uppercase",
-                  "[@media(max-width:1100px)]:[margin:-30px_0_0_-16px]! [@media(max-width:1100px)]:w-[fit-content] [@media(max-width:1100px)]:max-w-[100%] [@media(max-width:1100px)]:text-[length:15px] [@media(max-width:1100px)]:leading-[22px] [@media(max-width:1100px)]:[padding:16px_25px]",
+                  "relative [margin:calc(-36*var(--u))_0_0_calc(-24*var(--u))]! w-[calc(460*var(--u))] [padding:calc(22*var(--u))_calc(50*var(--u))] [background:linear-gradient(#d0d6d6ee,_#f1f1f1ee)] text-[length:calc(calc(22*var(--u))_-_var(--mobile-paragraph-reduction,0px))] leading-[calc(28*var(--u))] font-bold uppercase",
+                  "[@media(max-width:1100px)]:[margin:-30px_0_0_-16px]! [@media(max-width:1100px)]:w-[fit-content] [@media(max-width:1100px)]:max-w-[100%] [@media(max-width:1100px)]:text-[length:calc(15px_-_var(--mobile-paragraph-reduction,0px))] [@media(max-width:1100px)]:leading-[22px] [@media(max-width:1100px)]:[padding:16px_25px]",
                 ].join(" ")}
               >Approach</p>
               <h2
@@ -210,8 +210,8 @@ export default function TrainingPage() {
             >
               <p
                 className={[
-                  "text-[length:calc(34*var(--u))] leading-[calc(42*var(--u))]",
-                  "[@media(max-width:1100px)]:text-[length:23px] [@media(max-width:1100px)]:leading-[1.3]",
+                  "text-[length:calc(calc(34*var(--u))_-_var(--mobile-paragraph-reduction,0px))] leading-[calc(42*var(--u))]",
+                  "[@media(max-width:1100px)]:text-[length:calc(23px_-_var(--mobile-paragraph-reduction,0px))] [@media(max-width:1100px)]:leading-[1.3]",
                 ].join(" ")}
               >
                 Our work brings together educational research, specialist
@@ -220,8 +220,8 @@ export default function TrainingPage() {
               </p>
               <p
                 className={[
-                  "mt-[calc(50*var(--u))]! text-[length:calc(20*var(--u))] leading-[calc(32*var(--u))]",
-                  "[@media(max-width:1100px)]:mt-[26px]! [@media(max-width:1100px)]:text-[length:16px] [@media(max-width:1100px)]:leading-[1.6]",
+                  "mt-[calc(50*var(--u))]! text-[length:calc(calc(20*var(--u))_-_var(--mobile-paragraph-reduction,0px))] leading-[calc(32*var(--u))]",
+                  "[@media(max-width:1100px)]:mt-[26px]! [@media(max-width:1100px)]:text-[length:calc(16px_-_var(--mobile-paragraph-reduction,0px))] [@media(max-width:1100px)]:leading-[1.6]",
                 ].join(" ")}
               >
                 By replacing rigid instruction with horizontal, dialogue-based
@@ -258,8 +258,8 @@ export default function TrainingPage() {
               />
               <p
                 className={[
-                  "relative [margin:calc(-36*var(--u))_0_0_calc(-24*var(--u))]! w-[calc(460*var(--u))] [padding:calc(22*var(--u))_calc(50*var(--u))] [background:linear-gradient(#d0d6d6ee,_#f1f1f1ee)] text-[length:calc(22*var(--u))] leading-[calc(28*var(--u))] font-bold uppercase",
-                  "[@media(max-width:1100px)]:[margin:-30px_0_0_-16px]! [@media(max-width:1100px)]:w-[fit-content] [@media(max-width:1100px)]:max-w-[100%] [@media(max-width:1100px)]:text-[length:15px] [@media(max-width:1100px)]:leading-[22px] [@media(max-width:1100px)]:[padding:16px_25px]",
+                  "relative [margin:calc(-36*var(--u))_0_0_calc(-24*var(--u))]! w-[calc(460*var(--u))] [padding:calc(22*var(--u))_calc(50*var(--u))] [background:linear-gradient(#d0d6d6ee,_#f1f1f1ee)] text-[length:calc(calc(22*var(--u))_-_var(--mobile-paragraph-reduction,0px))] leading-[calc(28*var(--u))] font-bold uppercase",
+                  "[@media(max-width:1100px)]:[margin:-30px_0_0_-16px]! [@media(max-width:1100px)]:w-[fit-content] [@media(max-width:1100px)]:max-w-[100%] [@media(max-width:1100px)]:text-[length:calc(15px_-_var(--mobile-paragraph-reduction,0px))] [@media(max-width:1100px)]:leading-[22px] [@media(max-width:1100px)]:[padding:16px_25px]",
                 ].join(" ")}
               >Non-Formal Education</p>
               <h2
@@ -281,8 +281,8 @@ export default function TrainingPage() {
             >
               <p
                 className={[
-                  "text-[length:calc(34*var(--u))] leading-[calc(42*var(--u))]",
-                  "[@media(max-width:1100px)]:text-[length:23px] [@media(max-width:1100px)]:leading-[1.3]",
+                  "text-[length:calc(calc(34*var(--u))_-_var(--mobile-paragraph-reduction,0px))] leading-[calc(42*var(--u))]",
+                  "[@media(max-width:1100px)]:text-[length:calc(23px_-_var(--mobile-paragraph-reduction,0px))] [@media(max-width:1100px)]:leading-[1.3]",
                 ].join(" ")}
               >
                 Non-formal education is the foundation of EKE’s training work.
@@ -291,8 +291,8 @@ export default function TrainingPage() {
               </p>
               <p
                 className={[
-                  "mt-[calc(50*var(--u))]! text-[length:calc(20*var(--u))] leading-[calc(32*var(--u))]",
-                  "[@media(max-width:1100px)]:mt-[26px]! [@media(max-width:1100px)]:text-[length:16px] [@media(max-width:1100px)]:leading-[1.6]",
+                  "mt-[calc(50*var(--u))]! text-[length:calc(calc(20*var(--u))_-_var(--mobile-paragraph-reduction,0px))] leading-[calc(32*var(--u))]",
+                  "[@media(max-width:1100px)]:mt-[26px]! [@media(max-width:1100px)]:text-[length:calc(16px_-_var(--mobile-paragraph-reduction,0px))] [@media(max-width:1100px)]:leading-[1.6]",
                 ].join(" ")}
               >
                 We help educators and youth workers apply these approaches in
@@ -345,8 +345,8 @@ export default function TrainingPage() {
                   >
                     <p
                       className={[
-                        "text-[length:calc(22*var(--u))] leading-[calc(28*var(--u))] font-bold uppercase",
-                        "[@media(max-width:1100px)]:text-[length:17px] [@media(max-width:1100px)]:leading-[24px]",
+                        "text-[length:calc(calc(22*var(--u))_-_var(--mobile-paragraph-reduction,0px))] leading-[calc(28*var(--u))] font-bold uppercase",
+                        "[@media(max-width:1100px)]:text-[length:calc(17px_-_var(--mobile-paragraph-reduction,0px))] [@media(max-width:1100px)]:leading-[24px]",
                       ].join(" ")}
                     >{theme.label}</p>
                     <h2
@@ -361,8 +361,8 @@ export default function TrainingPage() {
                     >{theme.title}</h2>
                     <p
                       className={[
-                        "max-w-[calc(620*var(--u))] text-[length:calc(20*var(--u))] leading-[calc(32*var(--u))] mt-[calc(40*var(--u))]!",
-                        "[@media(max-width:1100px)]:max-w-[none] [@media(max-width:1100px)]:text-[length:16px] [@media(max-width:1100px)]:leading-[1.6] [@media(max-width:1100px)]:mt-[26px]!",
+                        "max-w-[calc(620*var(--u))] text-[length:calc(calc(20*var(--u))_-_var(--mobile-paragraph-reduction,0px))] leading-[calc(32*var(--u))] mt-[calc(40*var(--u))]!",
+                        "[@media(max-width:1100px)]:max-w-[none] [@media(max-width:1100px)]:text-[length:calc(16px_-_var(--mobile-paragraph-reduction,0px))] [@media(max-width:1100px)]:leading-[1.6] [@media(max-width:1100px)]:mt-[26px]!",
                       ].join(" ")}
                     >{theme.description}</p>
                   </div>
@@ -387,8 +387,8 @@ export default function TrainingPage() {
             >
               <p
                 className={[
-                  "text-[length:calc(22*var(--u))] leading-[calc(28*var(--u))] font-bold uppercase",
-                  "[@media(max-width:1100px)]:text-[length:17px] [@media(max-width:1100px)]:leading-[24px]",
+                  "text-[length:calc(calc(22*var(--u))_-_var(--mobile-paragraph-reduction,0px))] leading-[calc(28*var(--u))] font-bold uppercase",
+                  "[@media(max-width:1100px)]:text-[length:calc(17px_-_var(--mobile-paragraph-reduction,0px))] [@media(max-width:1100px)]:leading-[24px]",
                 ].join(" ")}
               >Tailor-Made Training</p>
               <h2
@@ -404,9 +404,9 @@ export default function TrainingPage() {
             </div>
             <p
               className={[
-                "[grid-column:1_/_-1] w-[calc(850*var(--u))] [margin:calc(80*var(--u))_0_0_calc(413*var(--u))]! text-[length:calc(20*var(--u))] leading-[calc(32*var(--u))]",
-                "[@media(max-width:1100px)]:w-[auto] [@media(max-width:1100px)]:[margin:10px_40px_0]! [@media(max-width:1100px)]:text-[length:17px] [@media(max-width:1100px)]:leading-[1.6]",
-                "[@media(max-width:700px)]:[margin:0_12px]! [@media(max-width:700px)]:text-[length:16px]",
+                "[grid-column:1_/_-1] w-[calc(850*var(--u))] [margin:calc(80*var(--u))_0_0_calc(413*var(--u))]! text-[length:calc(calc(20*var(--u))_-_var(--mobile-paragraph-reduction,0px))] leading-[calc(32*var(--u))]",
+                "[@media(max-width:1100px)]:w-[auto] [@media(max-width:1100px)]:[margin:10px_40px_0]! [@media(max-width:1100px)]:text-[length:calc(17px_-_var(--mobile-paragraph-reduction,0px))] [@media(max-width:1100px)]:leading-[1.6]",
+                "[@media(max-width:700px)]:[margin:0_12px]! [@media(max-width:700px)]:text-[length:calc(16px_-_var(--mobile-paragraph-reduction,0px))]",
               ].join(" ")}
             >
               Every organization works with different people, priorities and
@@ -440,9 +440,9 @@ export default function TrainingPage() {
         >
           <p
             className={[
-              "indent-[calc(215*var(--u))] text-[length:calc(40*var(--u))] leading-[calc(50*var(--u))]",
-              "[@media(max-width:1100px)]:indent-[0] [@media(max-width:1100px)]:text-[length:28px] [@media(max-width:1100px)]:leading-[1.4]",
-              "[@media(max-width:700px)]:text-[length:24px]",
+              "indent-[calc(215*var(--u))] text-[length:calc(calc(40*var(--u))_-_var(--mobile-paragraph-reduction,0px))] leading-[calc(50*var(--u))]",
+              "[@media(max-width:1100px)]:indent-[0] [@media(max-width:1100px)]:text-[length:calc(28px_-_var(--mobile-paragraph-reduction,0px))] [@media(max-width:1100px)]:leading-[1.4]",
+              "[@media(max-width:700px)]:text-[length:calc(24px_-_var(--mobile-paragraph-reduction,0px))]",
             ].join(" ")}
           >
             Organizational growth comes from solving everyday operational

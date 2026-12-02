@@ -8,7 +8,7 @@
 }
 
 .label {
-  font-size: calc(22 * var(--u));
+  font-size: calc(calc(22 * var(--u)) - var(--mobile-paragraph-reduction, 0px));
   line-height: calc(32 * var(--u));
   font-weight: 700;
   text-transform: uppercase;
@@ -59,7 +59,7 @@
   top: calc(481 * var(--u));
   width: calc(910 * var(--u));
   color: white;
-  font-size: calc(24 * var(--u));
+  font-size: calc(calc(24 * var(--u)) - var(--mobile-paragraph-reduction, 0px));
   line-height: calc(32 * var(--u));
 }
 
@@ -102,7 +102,7 @@
 }
 
 .pillars p {
-  font-size: calc(20 * var(--u));
+  font-size: calc(calc(20 * var(--u)) - var(--mobile-paragraph-reduction, 0px));
   line-height: calc(24 * var(--u));
   margin-top: calc(4 * var(--u));
 }
@@ -113,7 +113,7 @@
 }
 
 .mission .label {
-  font-size: calc(28 * var(--u));
+  font-size: calc(calc(28 * var(--u)) - var(--mobile-paragraph-reduction, 0px));
   line-height: calc(40 * var(--u));
 }
 
@@ -248,7 +248,7 @@
 }
 
 .valueCopy p {
-  font-size: calc(18 * var(--u));
+  font-size: calc(calc(18 * var(--u)) - var(--mobile-paragraph-reduction, 0px));
   line-height: calc(32 * var(--u));
   margin-top: calc(32 * var(--u));
 }
@@ -288,7 +288,7 @@
 
 .teamIntro {
   width: calc(1690 * var(--u));
-  font-size: calc(40 * var(--u));
+  font-size: calc(calc(40 * var(--u)) - var(--mobile-paragraph-reduction, 0px));
   line-height: calc(50 * var(--u));
   text-indent: calc(298 * var(--u));
   margin-top: calc(55 * var(--u));
@@ -341,7 +341,7 @@
 }
 
 .role {
-  font-size: calc(22 * var(--u));
+  font-size: calc(calc(22 * var(--u)) - var(--mobile-paragraph-reduction, 0px));
   line-height: calc(28 * var(--u));
   font-weight: 500;
   margin-top: calc(11 * var(--u));
@@ -350,7 +350,7 @@
 
 .bio {
   width: calc(450 * var(--u));
-  font-size: calc(18 * var(--u));
+  font-size: calc(calc(18 * var(--u)) - var(--mobile-paragraph-reduction, 0px));
   line-height: calc(24 * var(--u));
   margin-top: calc(99 * var(--u));
 }
@@ -432,7 +432,7 @@
 }
 
 .networkCopy>p {
-  font-size: calc(35 * var(--u));
+  font-size: calc(calc(35 * var(--u)) - var(--mobile-paragraph-reduction, 0px));
   line-height: calc(50 * var(--u));
   text-indent: calc(187 * var(--u));
 }
@@ -491,7 +491,7 @@
 }
 
 .governanceIntro>p {
-  font-size: calc(20 * var(--u));
+  font-size: calc(calc(20 * var(--u)) - var(--mobile-paragraph-reduction, 0px));
   line-height: calc(30 * var(--u));
   padding-top: calc(21 * var(--u));
   width: calc(935 * var(--u));
@@ -515,7 +515,7 @@
 }
 
 .documents article>p {
-  font-size: calc(20 * var(--u));
+  font-size: calc(calc(20 * var(--u)) - var(--mobile-paragraph-reduction, 0px));
   line-height: calc(30 * var(--u));
   color: white;
   flex: 1;
@@ -625,7 +625,7 @@
 
   .label,
   .mission .label {
-    font-size: 18px;
+    font-size: calc(18px - var(--mobile-paragraph-reduction, 0px));
     line-height: 1.4;
   }
 
@@ -648,7 +648,7 @@
   .intro {
     position: static;
     width: auto;
-    font-size: 20px;
+    font-size: calc(20px - var(--mobile-paragraph-reduction, 0px));
     line-height: 1.5;
     margin-top: 28px;
   }
@@ -682,7 +682,7 @@
   }
 
   .pillars p {
-    font-size: 18px;
+    font-size: calc(18px - var(--mobile-paragraph-reduction, 0px));
     line-height: 1.4;
   }
 
@@ -740,7 +740,7 @@
   }
 
   .valueCopy p {
-    font-size: 18px;
+    font-size: calc(18px - var(--mobile-paragraph-reduction, 0px));
     line-height: 1.6;
     margin-top: 20px;
   }
@@ -763,7 +763,7 @@
 
   .teamIntro {
     width: auto;
-    font-size: 24px;
+    font-size: calc(24px - var(--mobile-paragraph-reduction, 0px));
     line-height: 1.5;
     text-indent: 0;
     margin-top: 30px;
@@ -806,7 +806,7 @@
 
   .role {
     white-space: normal;
-    font-size: 20px;
+    font-size: calc(20px - var(--mobile-paragraph-reduction, 0px));
     line-height: 1.4;
     margin-top: 12px;
   }
@@ -815,7 +815,7 @@
   .members article:last-child:nth-child(odd) .bio,
   .members article:nth-child(n) .bio {
     width: auto;
-    font-size: 18px;
+    font-size: calc(18px - var(--mobile-paragraph-reduction, 0px));
     line-height: 1.6;
     margin-top: 24px;
   }
@@ -864,7 +864,7 @@
   }
 
   .networkCopy>p {
-    font-size: 24px;
+    font-size: calc(24px - var(--mobile-paragraph-reduction, 0px));
     line-height: 1.5;
     text-indent: 0;
   }
@@ -901,7 +901,7 @@
   .governanceIntro>p {
     width: auto;
     padding-top: 25px;
-    font-size: 20px;
+    font-size: calc(20px - var(--mobile-paragraph-reduction, 0px));
     line-height: 1.5;
   }
 
@@ -920,7 +920,7 @@
   }
 
   .documents article>p {
-    font-size: 18px;
+    font-size: calc(18px - var(--mobile-paragraph-reduction, 0px));
     line-height: 1.5;
   }
 

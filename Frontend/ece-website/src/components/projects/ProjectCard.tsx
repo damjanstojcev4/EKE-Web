@@ -31,16 +31,16 @@ export default function ProjectCard({
           {p.title}
         </h2>
         <div>
-          <p className="[font-family:var(--font-google-flex)] text-[length:calc(20*var(--u))] leading-[calc(24*var(--u))] font-semibold uppercase [@media(max-width:1100px)]:text-[14px] [@media(max-width:1100px)]:leading-[1.5] [@media(max-width:700px)]:text-[16px]">
+          <p className="[font-family:var(--font-google-flex)] text-[length:calc(calc(20*var(--u))_-_var(--mobile-paragraph-reduction,0px))] leading-[calc(24*var(--u))] font-semibold uppercase [@media(max-width:1100px)]:text-[length:calc(14px_-_var(--mobile-paragraph-reduction,0px))] [@media(max-width:1100px)]:leading-[1.5] [@media(max-width:700px)]:text-[length:calc(16px_-_var(--mobile-paragraph-reduction,0px))]">
             {p.status === "ON_GOING" ? "Ongoing" : "Past"}
           </p>
-          <p className="text-[length:calc(16*var(--u))] leading-[calc(24*var(--u))] mt-[calc(4*var(--u))]! [overflow-wrap:anywhere] [@media(max-width:1100px)]:text-[11px] [@media(max-width:1100px)]:leading-[1.5] [@media(max-width:1100px)]:whitespace-normal [@media(max-width:700px)]:text-[14px] [@media(max-width:700px)]:mt-[3px]!">
+          <p className="text-[length:calc(calc(16*var(--u))_-_var(--mobile-paragraph-reduction,0px))] leading-[calc(24*var(--u))] mt-[calc(4*var(--u))]! [overflow-wrap:anywhere] [@media(max-width:1100px)]:text-[length:calc(11px_-_var(--mobile-paragraph-reduction,0px))] [@media(max-width:1100px)]:leading-[1.5] [@media(max-width:1100px)]:whitespace-normal [@media(max-width:700px)]:text-[length:calc(14px_-_var(--mobile-paragraph-reduction,0px))] [@media(max-width:700px)]:mt-[3px]!">
             {[p.startDate, p.endDate].filter(Boolean).join(" – ")}
           </p>
         </div>
       </div>
       <div className="pt-[calc(16*var(--u))] flex flex-col justify-between gap-[calc(24*var(--u))] [@media(max-width:1100px)]:[padding:10px_0] [@media(max-width:1100px)]:gap-[15px] [@media(max-width:700px)]:pt-[20px]">
-        <p className="[overflow-wrap:anywhere] text-[length:calc(20*var(--u))] leading-[calc(32*var(--u))] [@media(max-width:1100px)]:text-[15px] [@media(max-width:1100px)]:leading-[1.5] [@media(max-width:700px)]:text-[17px]">
+        <p className="[overflow-wrap:anywhere] text-[length:calc(calc(20*var(--u))_-_var(--mobile-paragraph-reduction,0px))] leading-[calc(32*var(--u))] [@media(max-width:1100px)]:text-[length:calc(15px_-_var(--mobile-paragraph-reduction,0px))] [@media(max-width:1100px)]:leading-[1.5] [@media(max-width:700px)]:text-[length:calc(17px_-_var(--mobile-paragraph-reduction,0px))]">
           {p.quickSummary || p.description}
         </p>
         {href ? (
@@ -59,7 +59,7 @@ export default function ProjectCard({
             />
           </a>
         ) : (
-          <p className="[overflow-wrap:anywhere] text-[length:calc(20*var(--u))] leading-[calc(32*var(--u))] [@media(max-width:1100px)]:text-[15px] [@media(max-width:1100px)]:leading-[1.5] [@media(max-width:700px)]:text-[17px]">
+          <p className="[overflow-wrap:anywhere] text-[length:calc(calc(20*var(--u))_-_var(--mobile-paragraph-reduction,0px))] leading-[calc(32*var(--u))] [@media(max-width:1100px)]:text-[length:calc(15px_-_var(--mobile-paragraph-reduction,0px))] [@media(max-width:1100px)]:leading-[1.5] [@media(max-width:700px)]:text-[length:calc(17px_-_var(--mobile-paragraph-reduction,0px))]">
             Detail page awaiting the next site update.
           </p>
         )}

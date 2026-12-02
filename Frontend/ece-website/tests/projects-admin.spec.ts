@@ -116,24 +116,13 @@ for (const [width, currency] of [[1440, "EUR"], [768, "USD"], [390, "MKD"]] as c
     const api = await mockProjects(page);
     await openProjects(page); await required(page);
     await page.getByLabel("Currency", { exact: true }).selectOption(currency);
-    await page.getByLabel("EU Grant", { exact: true }).fill("123.45");
-    const country = page.getByRole("combobox", { name: "Countries covered", exact: true });
+    await page.getByLabel("EU Grant", { exact: true }).fill("123,45");
+    const country = page.getByRole("textbox", { name: "Countries covered", exact: true });
     const topic = page.getByRole("combobox", { name: "Topics", exact: true });
-    await expect(page.getByText("No countries covered selected.", { exact: true })).toBeVisible();
-    await country.fill("Maced");
-    await page.getByRole("option", { name: "North Macedonia", exact: true }).click();
-    await country.fill("north macedonia");
-    await expect(page.getByRole("option", { name: "North Macedonia", exact: true })).toHaveCount(0);
-    await country.press("Enter");
-    await country.fill("Albania"); await country.press("Enter");
-    await country.fill("United"); await country.press("ArrowDown");
-    await expect(page.getByRole("option", { name: "United Kingdom", exact: true })).toHaveAttribute("aria-selected", "true");
-    await country.press("Enter");
-    await page.getByRole("button", { name: "Remove Albania", exact: true }).click();
-    await expect(country).toBeFocused();
-    await country.press("Backspace");
-    await country.fill("Italy"); await country.press("Enter"); await country.press("Escape");
-    await expect(country).toHaveAttribute("aria-expanded", "false");
+    await country.fill("North Macedonia, Italy");
+    await expect(country).toHaveValue("North Macedonia, Italy");
+    await expect(page.getByLabel("EU Grant", { exact: true })).toHaveValue("123,45");
+    await page.getByLabel("Download paragraph", { exact: true }).fill("International cooperation strengthens this project.");
     await topic.fill("Youth Employment"); await topic.press("Enter");
     await topic.fill("youth employment"); await topic.press("Enter");
     await expect(page.getByRole("button", { name: "Remove Youth Employment", exact: true })).toHaveCount(1);
@@ -149,7 +138,8 @@ for (const [width, currency] of [[1440, "EUR"], [768, "USD"], [390, "MKD"]] as c
     expect(api.writes[0]).toMatchObject({ currency, grantValue: "123.45", countries: "North Macedonia, Italy", topics: "Youth Employment, Social Inclusion" });
     await page.getByRole("button", { name: "Edit Lifecycle project", exact: true }).click();
     await expect(page.getByLabel("Currency", { exact: true })).toHaveValue(currency);
-    await expect(page.getByRole("list", { name: "Selected countries covered" })).toHaveText("North Macedonia×Italy×");
+    await expect(page.getByLabel("Countries covered", { exact: true })).toHaveValue("North Macedonia, Italy");
+    await expect(page.getByLabel("Download paragraph", { exact: true })).toHaveValue("International cooperation strengthens this project.");
     await expect(page.getByRole("list", { name: "Selected topics" })).toHaveText("Youth Employment×Social Inclusion×");
     await page.getByRole("button", { name: "Remove Youth Employment", exact: true }).click();
     await topic.fill("youth");
@@ -210,9 +200,10 @@ test("projects create with required fields, reopen, edit optional fields, and pr
     page.getByRole("textbox", { name: "Summary *", exact: true }),
   ).toHaveValue("Project summary");
   await page.getByLabel("Programme", { exact: true }).fill("Erasmus+");
-  await page.getByLabel("EU Grant", { exact: true }).fill("60000.25");
+  await page.getByLabel("EU Grant", { exact: true }).fill("60.000,25");
   await page.getByLabel("Currency", { exact: true }).selectOption("EUR");
-  for (const [label, items] of [["Countries covered", ["Italy", "North Macedonia"]], ["Topics", ["Media", "Inclusion"]]] as const) {
+  await page.getByLabel("Countries covered", { exact: true }).fill("Italy, North Macedonia");
+  for (const [label, items] of [["Topics", ["Media", "Inclusion"]]] as const) {
     for (const item of items) {
       await page.getByRole("combobox", { name: label, exact: true }).fill(item);
       await page.getByRole("combobox", { name: label, exact: true }).press("Enter");
@@ -241,7 +232,7 @@ test("projects create with required fields, reopen, edit optional fields, and pr
   await expect(
     page.getByRole("combobox", { name: "Status", exact: true }),
   ).toHaveValue("completed");
-  await expect(page.getByRole("list", { name: "Selected countries covered" })).toHaveText("Italy×North Macedonia×");
+  await expect(page.getByLabel("Countries covered", { exact: true })).toHaveValue("Italy, North Macedonia");
   expect(api.writes[1].countries).toBe("Italy, North Macedonia");
   expect(api.writes[1].topics).toBe("Media, Inclusion");
 });

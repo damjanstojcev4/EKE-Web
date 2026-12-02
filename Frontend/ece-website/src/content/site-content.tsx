@@ -95,7 +95,7 @@ export const siteContent = {
       "[word-break:break-word] font-normal leading-[0] not-italic text-[calc(0*var(--u))] text-[color:var(--dark-blue,#212c5d)] whitespace-pre-wrap",
     content: (
       <>
-        <p className="mb-0 text-[calc(40*var(--u))]">
+        <p className="mb-0 text-[length:calc(calc(40*var(--u))_-_var(--mobile-paragraph-reduction,0px))]">
           <span className="leading-[calc(50*var(--u))]">{`                Strong cooperation creates stronger solutions. Alongside organizations from different fields and nations, EKE aims to challenge, refine, and implement projects that foster real-world change. Since 2012, this effort has brought us to partners in `}</span>
           <span className="[word-break:break-word] font-bold leading-[calc(50*var(--u))] not-italic">
             Ireland, Italy, Spain, Romania, Turkey, and beyond
@@ -107,13 +107,13 @@ export const siteContent = {
             and the simple belief that we can do more when we work together.
           </span>
         </p>
-        <p className="leading-[calc(50*var(--u))] mb-0 text-[calc(40*var(--u))]">
+        <p className="leading-[calc(50*var(--u))] mb-0 text-[length:calc(calc(40*var(--u))_-_var(--mobile-paragraph-reduction,0px))]">
 
         </p>
-        <p className="leading-[calc(50*var(--u))] mb-0 text-[calc(40*var(--u))]">
+        <p className="leading-[calc(50*var(--u))] mb-0 text-[length:calc(calc(40*var(--u))_-_var(--mobile-paragraph-reduction,0px))]">
 
         </p>
-        <p className="leading-[calc(50*var(--u))] text-[calc(40*var(--u))]">
+        <p className="leading-[calc(50*var(--u))] text-[length:calc(calc(40*var(--u))_-_var(--mobile-paragraph-reduction,0px))]">
 
         </p>
       </>

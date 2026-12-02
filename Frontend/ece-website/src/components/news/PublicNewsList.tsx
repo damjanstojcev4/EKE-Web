@@ -20,7 +20,7 @@ const featureCopy =
 const rowCopy =
   "pt-[calc(15*var(--u))] min-h-[calc(330*var(--u))] [@media(max-width:768px)]:pt-[24px] [@media(max-width:768px)]:min-h-0";
 const copyText =
-  "text-[length:calc(18*var(--u))] leading-[calc(26*var(--u))] [@media(min-width:769px)_and_(max-width:1100px)]:text-[14px] [@media(min-width:769px)_and_(max-width:1100px)]:leading-[1.45] [@media(max-width:768px)]:text-[16px] [@media(max-width:768px)]:leading-[1.5]";
+  "text-[length:calc(calc(18*var(--u))_-_var(--mobile-paragraph-reduction,0px))] leading-[calc(26*var(--u))] [@media(min-width:769px)_and_(max-width:1100px)]:text-[length:calc(14px_-_var(--mobile-paragraph-reduction,0px))] [@media(min-width:769px)_and_(max-width:1100px)]:leading-[1.45] [@media(max-width:768px)]:text-[length:calc(16px_-_var(--mobile-paragraph-reduction,0px))] [@media(max-width:768px)]:leading-[1.5]";
 const readMore =
   "flex items-center gap-[calc(30*var(--u))] uppercase text-[length:calc(20*var(--u))] font-bold mt-auto! self-end min-h-[44px] [@media(min-width:769px)_and_(max-width:1100px)]:text-[14px] [@media(max-width:768px)]:text-[16px] [@media(max-width:768px)]:gap-[20px] [@media(max-width:768px)]:pt-[20px]";
 export default function PublicNewsList() {

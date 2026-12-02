@@ -25,7 +25,7 @@ export default function ContactPage() {
           className="mt-[calc(77*var(--u))] bg-brand-navy h-[calc(560*var(--u))] [padding:calc(158*var(--u))_calc(80*var(--u))_0] [@media(max-width:768px)]:mt-[48px] [@media(max-width:768px)]:h-auto [@media(max-width:768px)]:[padding:112px_24px_55px]"
           aria-labelledby="contact-title"
         >
-          <p className="text-[length:calc(22*var(--u))] leading-[1.3] font-bold uppercase ml-[calc(4*var(--u))]! [@media(max-width:1100px)]:text-[length:16px]">
+          <p className="text-[length:calc(calc(22*var(--u))_-_var(--mobile-paragraph-reduction,0px))] leading-[1.3] font-bold uppercase ml-[calc(4*var(--u))]! [@media(max-width:1100px)]:text-[length:calc(16px_-_var(--mobile-paragraph-reduction,0px))]">
             Contact
           </p>
           <h1
@@ -34,7 +34,7 @@ export default function ContactPage() {
           >
             Set Change In Motion
           </h1>
-          <p className="hero-copy text-brand-blue text-[length:calc(40*var(--u))] leading-[1.25] [margin:calc(9*var(--u))_0_0_calc(4*var(--u))]! [@media(max-width:768px)]:text-[length:24px] [@media(max-width:768px)]:[margin:18px_0_0]!">
+          <p className="hero-copy text-brand-blue text-[length:calc(calc(40*var(--u))_-_var(--mobile-paragraph-reduction,0px))] leading-[1.25] [margin:calc(9*var(--u))_0_0_calc(4*var(--u))]! [@media(max-width:768px)]:text-[length:calc(24px_-_var(--mobile-paragraph-reduction,0px))] [@media(max-width:768px)]:[margin:18px_0_0]!">
             Ready to build a project, partner on a proposal, or join
             <br className="[@media(max-width:768px)]:[display:none]" /> our
             network? Let’s move forward together.
@@ -45,7 +45,7 @@ export default function ContactPage() {
           aria-labelledby="partner-title"
         >
           <div className="[border-top:1px_solid_#4da6ffb3] [border-left:1px_solid_#4da6ffb3] [border-bottom:1px_solid_#4da6ffb3] [border-right:0] rounded-[calc(25*var(--u))_0_0_calc(25*var(--u))] [padding:calc(46*var(--u))_calc(35*var(--u))] [@media(max-width:768px)]:[padding:24px] [@media(max-width:768px)]:[border-right:1px_solid_#4da6ffb3] [@media(max-width:768px)]:rounded-[20px]">
-            <p className="text-[length:calc(22*var(--u))] leading-[1.3] font-bold uppercase [@media(max-width:1100px)]:text-[length:16px]">
+            <p className="text-[length:calc(calc(22*var(--u))_-_var(--mobile-paragraph-reduction,0px))] leading-[1.3] font-bold uppercase [@media(max-width:1100px)]:text-[length:calc(16px_-_var(--mobile-paragraph-reduction,0px))]">
               Institutional Partnership
             </p>
             <h2
@@ -79,9 +79,9 @@ export default function ContactPage() {
               height={231}
               className="w-full h-auto rounded-[calc(25*var(--u))_calc(25*var(--u))_0_0] [@media(max-width:768px)]:rounded-[18px_18px_0_0]"
             />
-            <div className="grid gap-[calc(22*var(--u))] [margin:calc(42*var(--u))_calc(45*var(--u))_calc(26*var(--u))] [@media(max-width:1100px)]:[margin:24px_4px_12px] [@media(max-width:1100px)]:gap-[16px] [@media(max-width:768px)]:[margin:24px_12px_12px]">
+            <div className="grid grid-cols-[minmax(0,1fr)] gap-[calc(22*var(--u))] [margin:calc(42*var(--u))_calc(30*var(--u))_calc(26*var(--u))] [@media(max-width:1100px)]:[margin:24px_4px_12px] [@media(max-width:1100px)]:gap-[16px] [@media(max-width:768px)]:[margin:24px_6px_12px]">
               <a
-                className="flex items-center justify-center gap-[calc(18*var(--u))] min-h-[calc(64*var(--u))] [padding:calc(10*var(--u))] rounded-[calc(7*var(--u))] uppercase font-bold whitespace-nowrap text-[length:calc(18*var(--u))] bg-surface text-brand-navy! [&:is(:hover,:active,:focus-visible)]:bg-brand-blue [&:is(:hover,:active,:focus-visible)]:text-brand-navy! [&:is(:hover,:active,:focus-visible)]:[border-color:var(--color-brand-blue)] [@media(max-width:1100px)]:whitespace-normal [@media(max-width:1100px)]:text-[length:12px] [@media(max-width:1100px)]:min-h-[44px] [@media(max-width:768px)]:text-[length:14px] [@media(max-width:768px)]:[padding:12px] [@media(max-width:768px)]:rounded-[6px]"
+                className="site-button flex items-center justify-center gap-[calc(18*var(--u))] min-h-[calc(64*var(--u))] [padding:calc(10*var(--u))] rounded-[calc(7*var(--u))] uppercase font-bold whitespace-nowrap text-[length:calc(18*var(--u))] bg-surface text-brand-navy! [&:is(:hover,:active,:focus-visible)]:bg-brand-blue [&:is(:hover,:active,:focus-visible)]:text-brand-navy! [&:is(:hover,:active,:focus-visible)]:[border-color:var(--color-brand-blue)] [@media(max-width:1100px)]:whitespace-normal [@media(max-width:1100px)]:text-[length:12px] [@media(max-width:1100px)]:min-h-[44px] [@media(max-width:768px)]:text-[length:14px] [@media(max-width:768px)]:[padding:12px] [@media(max-width:768px)]:rounded-[6px]"
                 href="/assets/eke-partner-information-2025.pdf"
                 download
               >
@@ -103,7 +103,7 @@ export default function ContactPage() {
                 </h2>
                 {/* Preserve the original text runs around hidden line breaks. */}
                 {/* prettier-ignore */}
-                <p className="text-[length:calc(20*var(--u))] leading-[1.4] mt-[calc(57*var(--u))]! [@media(max-width:1100px)]:text-[length:16px] [@media(max-width:768px)]:mt-[24px]!">
+                <p className="text-[length:calc(calc(20*var(--u))_-_var(--mobile-paragraph-reduction,0px))] leading-[1.4] mt-[calc(57*var(--u))]! [@media(max-width:1100px)]:text-[length:calc(16px_-_var(--mobile-paragraph-reduction,0px))] [@media(max-width:768px)]:mt-[24px]!">
                   Please tell us who you are and what
                   <br className="[@media(max-width:768px)]:[display:none]" /> you want to build together.
                   <br className="[@media(max-width:768px)]:[display:none]" /> We reply within 3 working days.

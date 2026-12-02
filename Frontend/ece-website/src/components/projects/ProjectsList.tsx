@@ -73,7 +73,7 @@ export default function ProjectsList() {
           <div className="flex justify-center">
             <button
               type="button"
-              className="bg-brand-navy text-surface rounded-[calc(8*var(--u))] border-0 px-[calc(20*var(--u))] py-[calc(14*var(--u))] text-[length:calc(20*var(--u))] leading-[calc(26*var(--u))] font-bold uppercase hover:bg-brand-blue focus-visible:bg-brand-blue hover:text-brand-navy! focus-visible:text-brand-navy! transition-colors [@media(max-width:1100px)]:text-[14px] [@media(max-width:1100px)]:leading-[20px] [@media(max-width:1100px)]:px-[18px] [@media(max-width:1100px)]:py-[12px]"
+              className="site-button bg-brand-navy text-surface rounded-[calc(8*var(--u))] border-0 px-[calc(20*var(--u))] py-[calc(14*var(--u))] text-[length:calc(20*var(--u))] leading-[calc(26*var(--u))] font-bold uppercase hover:bg-brand-blue focus-visible:bg-brand-blue hover:text-brand-navy! focus-visible:text-brand-navy! transition-colors [@media(max-width:1100px)]:text-[14px] [@media(max-width:1100px)]:leading-[20px] [@media(max-width:1100px)]:px-[18px] [@media(max-width:1100px)]:py-[12px]"
               aria-controls="project-results"
               onClick={() => setVisibleCount((count) => count + PAGE_SIZE)}
             >
@@ -84,7 +84,7 @@ export default function ProjectsList() {
         {error && <p role="alert">{error}</p>}
         {!projects && !error && <p role="status">Loading projects…</p>}
         {projects && !visible.length && (
-          <p className="[padding:calc(45*var(--u))_0] text-[length:clamp(18px,_2vw,_32px)] min-h-[280px]">
+          <p className="[padding:calc(45*var(--u))_0] text-[length:calc(clamp(18px,_2vw,_32px)_-_var(--mobile-paragraph-reduction,0px))] min-h-[280px]">
             No projects match this filter.
           </p>
         )}

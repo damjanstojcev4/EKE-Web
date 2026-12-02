@@ -1,4 +1,5 @@
 "use client";
+import { formatGrant } from "@/lib/project-format";
 import Link from "next/link";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
@@ -81,7 +82,7 @@ export default function PublicProject({ slug }: { slug: string | null }) {
               <div className="min-h-[calc(476*var(--u))] [@media(max-width:1100px)]:min-h-0">
                 <p
                   className={
-                    "text-[length:calc(22*var(--u))] leading-[calc(72*var(--u))] font-bold uppercase [@media(max-width:1100px)]:text-[18px] [@media(max-width:1100px)]:leading-[1.4]"
+                    "text-[length:calc(calc(22*var(--u))_-_var(--mobile-paragraph-reduction,0px))] leading-[calc(72*var(--u))] font-bold uppercase [@media(max-width:1100px)]:text-[length:calc(18px_-_var(--mobile-paragraph-reduction,0px))] [@media(max-width:1100px)]:leading-[1.4]"
                   }
                 >
                   Project details
@@ -125,7 +126,7 @@ export default function PublicProject({ slug }: { slug: string | null }) {
                       "EU Grant",
                       p.grantValue == null
                         ? null
-                        : `${p.grantValue} ${p.currency || ""}`,
+                        : formatGrant(p.grantValue, p.currency),
                     ],
                     ["Countries covered", p.countries],
                   ]
@@ -222,7 +223,7 @@ export default function PublicProject({ slug }: { slug: string | null }) {
                   <h2 className="text-[length:calc(44*var(--u)_-_2px)] font-bold leading-[calc(42*var(--u))] mb-[calc(30*var(--u))]! [@media(max-width:1100px)]:text-[30px] [@media(max-width:1100px)]:leading-[1.2] [@media(max-width:1100px)]:mb-[20px]!">
                     Summary
                   </h2>
-                  <p className="text-[length:calc(24*var(--u))] leading-[calc(32*var(--u))] whitespace-pre-wrap [@media(max-width:1100px)]:text-[18px] [@media(max-width:1100px)]:leading-[1.5]">
+                  <p className="text-[length:calc(calc(24*var(--u))_-_var(--mobile-paragraph-reduction,0px))] leading-[calc(32*var(--u))] whitespace-pre-wrap [@media(max-width:1100px)]:text-[length:calc(18px_-_var(--mobile-paragraph-reduction,0px))] [@media(max-width:1100px)]:leading-[1.5]">
                     {p.description || p.quickSummary}
                   </p>
                 </div>
@@ -242,8 +243,8 @@ export default function PublicProject({ slug }: { slug: string | null }) {
             {(!!p.partners?.length || !!references(p.partnerMediaJson).length || !!mediaUrl(p.pdfUrl) || !!references(p.resourcesJson).length) && <div
               className={[
                 "min-h-[calc(382*var(--u))] bg-brand-navy text-white [padding:calc(23*var(--u))_calc(40*var(--u))_calc(26*var(--u))_calc(38*var(--u))] grid [grid-template-columns:900fr_921fr] gap-[calc(21*var(--u))]",
-                "[&_h2]:text-brand-blue [&_h2]:text-[length:calc(34*var(--u)_-_2px)] [&_h2]:leading-[calc(42*var(--u))] [&_h2]:font-bold [&_p]:text-[length:calc(20*var(--u))] [&_p]:leading-[calc(32*var(--u))]",
-                "[@media(max-width:1100px)]:h-auto [@media(max-width:1100px)]:p-[24px] [@media(max-width:1100px)]:[grid-template-columns:1fr] [@media(max-width:1100px)]:gap-[24px] [@media(max-width:1100px)]:[&_h2]:text-[26px] [@media(max-width:1100px)]:[&_h2]:leading-[1.3] [@media(max-width:1100px)]:[&_p]:text-[17px] [@media(max-width:1100px)]:[&_p]:leading-[1.6]",
+                "[&_h2]:text-brand-blue [&_h2]:text-[length:calc(34*var(--u)_-_2px)] [&_h2]:leading-[calc(42*var(--u))] [&_h2]:font-bold [&_p]:text-[length:calc(20*var(--u)_-_var(--mobile-paragraph-reduction,0px))] [&_p]:leading-[calc(32*var(--u))]",
+                "[@media(max-width:1100px)]:h-auto [@media(max-width:1100px)]:p-[24px] [@media(max-width:1100px)]:[grid-template-columns:1fr] [@media(max-width:1100px)]:gap-[24px] [@media(max-width:1100px)]:[&_h2]:text-[26px] [@media(max-width:1100px)]:[&_h2]:leading-[1.3] [@media(max-width:1100px)]:[&_p]:text-[length:calc(17px_-_var(--mobile-paragraph-reduction,0px))] [@media(max-width:1100px)]:[&_p]:leading-[1.6]",
                 "[@media(max-width:700px)]:p-[16px]",
               ].join(" ")}
             >
@@ -299,13 +300,15 @@ export default function PublicProject({ slug }: { slug: string | null }) {
               >
                 <div>
                   <h2>Download</h2>
-                  <p>{p.downloadDescription}</p>
+                  <p>Project card · <strong>English (PDF)</strong></p>
                 </div>
+                <div>
+                  {p.downloadDescription && <p className="whitespace-pre-line">{p.downloadDescription}</p>}
                 {mediaUrl(p.pdfUrl) ? (
                   <a
                     className={[
                       "justify-self-start self-start focus-visible:outline-2 focus-visible:outline-offset-4",
-                      "inline-flex items-center gap-[calc(18*var(--u))] mt-[calc(40*var(--u))] min-h-[calc(73*var(--u))] [border:1px_solid_#fff] rounded-[calc(6*var(--u))] [padding:calc(12*var(--u))_calc(17*var(--u))] bg-transparent text-white! text-[length:calc(18*var(--u))] font-bold uppercase",
+                      "site-button inline-flex items-center gap-[calc(18*var(--u))] mt-[calc(40*var(--u))] min-h-[calc(73*var(--u))] border border-solid border-white rounded-[calc(6*var(--u))] [padding:calc(12*var(--u))_calc(17*var(--u))] bg-transparent text-white! text-[length:calc(18*var(--u))] font-bold uppercase",
                       "[&:not([aria-disabled=true]):is(:hover,:active,:focus-visible)]:bg-brand-blue [&:not([aria-disabled=true]):is(:hover,:active,:focus-visible)]:text-brand-navy! [&:not([aria-disabled=true]):is(:hover,:active,:focus-visible)]:border-brand-blue",
                       "[@media(max-width:1100px)]:text-[16px] [@media(max-width:1100px)]:min-h-[52px] [@media(max-width:1100px)]:[padding:12px_16px] [@media(max-width:1100px)]:gap-[16px] [@media(max-width:1100px)]:mt-[24px]",
                     ].join(" ")}
@@ -317,6 +320,7 @@ export default function PublicProject({ slug }: { slug: string | null }) {
                       className="shrink-0 w-[calc(27*var(--u))] h-[calc(35*var(--u))] [@media(max-width:1100px)]:w-[22px] [@media(max-width:1100px)]:h-[29px]" />
                   </a>
                 ) : null}
+                </div>
                 <div>
                   {references(p.resourcesJson).map((resource, index) => (
                     <article key={index}>

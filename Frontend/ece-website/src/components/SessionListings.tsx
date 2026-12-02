@@ -54,7 +54,7 @@ export default function SessionListings({
         const action =
           state === "OPEN" && url ? (
             <a
-              className={
+              className={"site-button session-action " + (
                 module === "training"
                   ? [
                       "absolute right-[calc(26*var(--u))] bottom-[calc(38*var(--u))]",
@@ -62,7 +62,7 @@ export default function SessionListings({
                     ].join(" ") +
                     " " +
                     "inline-flex items-center justify-center min-h-[48px] [padding:12px_24px] [border:1px_solid_#4da6ff99] rounded-[8px] bg-brand-navy text-brand-turquoise! font-bold"
-                  : o.applicationLink
+                  : o.applicationLink)
               }
               href={url}
             >
@@ -225,9 +225,9 @@ export default function SessionListings({
                 {s.category && (
                   <p
                     className={[
-                      "whitespace-pre-line uppercase text-white w-[calc(278*var(--u))] [border-top:1px_solid_#212c5d80] mt-[calc(32*var(--u))]! pt-[calc(18*var(--u))] text-[length:calc(20*var(--u))] leading-[calc(24*var(--u))] font-bold",
-                      "[@media(max-width:1100px)]:w-[140px] [@media(max-width:1100px)]:mt-[20px]! [@media(max-width:1100px)]:pt-[16px] [@media(max-width:1100px)]:text-[length:15px] [@media(max-width:1100px)]:leading-[20px]",
-                      "[@media(max-width:700px)]:[border-top:0] [@media(max-width:700px)]:[border-left:1px_solid_#212c5d80] [@media(max-width:700px)]:[padding:0_0_0_18px] [@media(max-width:700px)]:[margin:0]! [@media(max-width:700px)]:w-[auto] [@media(max-width:700px)]:text-[length:13px] [@media(max-width:700px)]:leading-[17px]",
+                      "whitespace-pre-line uppercase text-white w-[calc(278*var(--u))] [border-top:1px_solid_#212c5d80] mt-[calc(32*var(--u))]! pt-[calc(18*var(--u))] text-[length:calc(calc(20*var(--u))_-_var(--mobile-paragraph-reduction,0px))] leading-[calc(24*var(--u))] font-bold",
+                      "[@media(max-width:1100px)]:w-[140px] [@media(max-width:1100px)]:mt-[20px]! [@media(max-width:1100px)]:pt-[16px] [@media(max-width:1100px)]:text-[length:calc(15px_-_var(--mobile-paragraph-reduction,0px))] [@media(max-width:1100px)]:leading-[20px]",
+                      "[@media(max-width:700px)]:[border-top:0] [@media(max-width:700px)]:[border-left:1px_solid_#212c5d80] [@media(max-width:700px)]:[padding:0_0_0_18px] [@media(max-width:700px)]:[margin:0]! [@media(max-width:700px)]:w-[auto] [@media(max-width:700px)]:text-[length:calc(13px_-_var(--mobile-paragraph-reduction,0px))] [@media(max-width:700px)]:leading-[17px]",
                     ].join(" ")}
                   >{s.category}</p>
                 )}
@@ -243,16 +243,16 @@ export default function SessionListings({
                 {s.description && (
                   <p
                     className={[
-                      "text-[length:calc(20*var(--u))] leading-[calc(26*var(--u))] mt-[calc(14*var(--u))]!",
-                      "[@media(max-width:1100px)]:text-[length:16px] [@media(max-width:1100px)]:leading-[22px] [@media(max-width:1100px)]:mt-[14px]!",
+                      "text-[length:calc(calc(20*var(--u))_-_var(--mobile-paragraph-reduction,0px))] leading-[calc(26*var(--u))] mt-[calc(14*var(--u))]!",
+                      "[@media(max-width:1100px)]:text-[length:calc(16px_-_var(--mobile-paragraph-reduction,0px))] [@media(max-width:1100px)]:leading-[22px] [@media(max-width:1100px)]:mt-[14px]!",
                     ].join(" ")}
                   >{s.description}</p>
                 )}
                 {s.learningObjectives && (
                   <p
                     className={[
-                      "text-[length:calc(20*var(--u))] leading-[calc(26*var(--u))] mt-[calc(14*var(--u))]!",
-                      "[@media(max-width:1100px)]:text-[length:16px] [@media(max-width:1100px)]:leading-[22px] [@media(max-width:1100px)]:mt-[14px]!",
+                      "text-[length:calc(calc(20*var(--u))_-_var(--mobile-paragraph-reduction,0px))] leading-[calc(26*var(--u))] mt-[calc(14*var(--u))]!",
+                      "[@media(max-width:1100px)]:text-[length:calc(16px_-_var(--mobile-paragraph-reduction,0px))] [@media(max-width:1100px)]:leading-[22px] [@media(max-width:1100px)]:mt-[14px]!",
                     ].join(" ")}
                   >
                     <strong>WHAT YOU WILL LEARN:</strong> {s.learningObjectives}
@@ -261,8 +261,8 @@ export default function SessionListings({
                 {s.trainingMethods && (
                   <p
                     className={[
-                      "text-[length:calc(20*var(--u))] leading-[calc(26*var(--u))] mt-[calc(14*var(--u))]!",
-                      "[@media(max-width:1100px)]:text-[length:16px] [@media(max-width:1100px)]:leading-[22px] [@media(max-width:1100px)]:mt-[14px]!",
+                      "text-[length:calc(calc(20*var(--u))_-_var(--mobile-paragraph-reduction,0px))] leading-[calc(26*var(--u))] mt-[calc(14*var(--u))]!",
+                      "[@media(max-width:1100px)]:text-[length:calc(16px_-_var(--mobile-paragraph-reduction,0px))] [@media(max-width:1100px)]:leading-[22px] [@media(max-width:1100px)]:mt-[14px]!",
                     ].join(" ")}
                   >
                     <strong>HOW WE TEACH IT:</strong> {s.trainingMethods}

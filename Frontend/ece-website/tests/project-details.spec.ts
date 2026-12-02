@@ -31,7 +31,7 @@ for (const width of [1920, 1440, 768, 390]) {
     const image = "/api/uploads/images/summary.png", pdf = "/api/uploads/pdf/project.pdf";
     await page.route("**/api/projects/slug/complete-project", route => route.fulfill({ json: {
       title: "Complete project", slug: "complete-project", status: "PAST", startDate: "2026-01-01", endDate: "2026-12-31",
-      programme: "Erasmus+", grantValue: 60000, currency: "EUR", countries: "Italy, North Macedonia", keyAction: "Cooperation", actionType: "Partnerships",
+      downloadDescription: "International cooperation strengthens this project.", programme: "Erasmus+", grantValue: 60000, currency: "EUR", countries: "Italy, North Macedonia", keyAction: "Cooperation", actionType: "Partnerships",
       website: "https://example.org", topics: "Media, Inclusion, ,Media", description: "Saved summary", image, pdfUrl: pdf,
       partnerMediaJson: JSON.stringify(Array.from({ length: 8 }, (_, i) => ({ name: "", alt: `Partner ${i + 1}`, url: `/api/uploads/images/partner-${i}.png` }))),
       contentJson: JSON.stringify(["Background", "Objectives", "Implementation"].flatMap(name => [{ type: "heading", text: name }, { type: "paragraph", text: [{ text: `${name} content from the API. `.repeat(12) }] }])),
@@ -43,6 +43,10 @@ for (const width of [1920, 1440, 768, 390]) {
     await expect(page.getByText("Completed", { exact: true })).toBeVisible();
     for (const name of ["Summary", "Background", "Objectives", "Implementation", "Partners", "Download"]) await expect(page.getByRole("heading", { name, exact: true })).toBeVisible();
     await expect(page.getByText("Italy, North Macedonia", { exact: true })).toBeVisible();
+    await expect(page.getByText("60.000,00 €", { exact: true })).toBeVisible();
+    await expect(page.getByText("International cooperation strengthens this project.", { exact: true })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Download PDF", exact: true })).toHaveCSS("border-top-style", "solid");
+    await expect(page.getByRole("link", { name: "Download PDF", exact: true })).toHaveCSS("border-top-width", "1px");
     await expect(page.getByText("Media", { exact: true })).toHaveCount(1);
     await expect(page.getByRole("link", { name: "https://example.org", exact: true })).toHaveAttribute("href", "https://example.org/");
     await expect(page.getByAltText("Complete project summary photo")).toHaveAttribute("src", image);

@@ -41,6 +41,9 @@
   white-space: pre-wrap;
   margin-bottom: calc(90 * var(--u));
 }
+.content p {
+  font-size: calc(calc(calc(20 * var(--u)) - var(--mobile-paragraph-reduction, 0px)) - var(--mobile-paragraph-reduction, 0px));
+}
 .content > p {
   columns: 2;
   column-gap: calc(90 * var(--u));
@@ -70,6 +73,9 @@
   .content p, .content ul {
     font-size: 18px;
     margin-bottom: 48px;
+  }
+  .content p {
+    font-size: calc(calc(18px - var(--mobile-paragraph-reduction, 0px)) - var(--mobile-paragraph-reduction, 0px));
   }
   .page :global(.footer) {
     height: auto;

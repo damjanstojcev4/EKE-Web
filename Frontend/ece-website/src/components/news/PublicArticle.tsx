@@ -56,7 +56,7 @@ export default function PublicArticle({ slug }: { slug: string }) {
             <h1 className="text-[length:calc(clamp(32px,4vw,64px)-2px)] max-w-[1100px] leading-[1.1]">
               Article unavailable
             </h1>
-            <p className="my-[30px]! mx-0! text-[20px]" role="alert">
+            <p className="my-[30px]! mx-0! text-[length:calc(20px_-_var(--mobile-paragraph-reduction,0px))]" role="alert">
               {error}
             </p>
             <Link className="underline!" href="/news/">
@@ -101,7 +101,7 @@ export default function PublicArticle({ slug }: { slug: string }) {
                     {article.title}
                   </h1>
                 </header>
-                <p className="text-[length:calc(28*var(--u))] leading-[calc(36*var(--u))] mt-[calc(50*var(--u))]! mr-[calc(222*var(--u))]! ml-[calc(54*var(--u))]! [@media(min-width:769px)_and_(max-width:1100px)]:text-[20px] [@media(min-width:769px)_and_(max-width:1100px)]:leading-[1.4] [@media(min-width:769px)_and_(max-width:1100px)]:mr-[45px]! [@media(max-width:768px)]:mt-[22px]! [@media(max-width:768px)]:mx-0! [@media(max-width:768px)]:text-[21px] [@media(max-width:768px)]:leading-[1.4]">
+                <p className="text-[length:calc(calc(28*var(--u))_-_var(--mobile-paragraph-reduction,0px))] leading-[calc(36*var(--u))] mt-[calc(50*var(--u))]! mr-[calc(222*var(--u))]! ml-[calc(54*var(--u))]! [@media(min-width:769px)_and_(max-width:1100px)]:text-[length:calc(20px_-_var(--mobile-paragraph-reduction,0px))] [@media(min-width:769px)_and_(max-width:1100px)]:leading-[1.4] [@media(min-width:769px)_and_(max-width:1100px)]:mr-[45px]! [@media(max-width:768px)]:mt-[22px]! [@media(max-width:768px)]:mx-0! [@media(max-width:768px)]:text-[length:calc(21px_-_var(--mobile-paragraph-reduction,0px))] [@media(max-width:768px)]:leading-[1.4]">
                   {article.introduction || article.shortDescription}
                 </p>
                 <div
