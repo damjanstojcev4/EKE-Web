@@ -58,7 +58,9 @@ for (const width of [1920, 1440, 768, 390]) {
     const downloadButton = page.getByRole("link", { name: "Download PDF", exact: true });
     const buttonBox = await downloadButton.boundingBox();
     const iconBox = await downloadButton.locator("img").boundingBox();
-    expect(buttonBox!.width).toBeLessThan(300);
+    expect(buttonBox!.width).toBeLessThanOrEqual(360);
+    expect(buttonBox!.height).toBeGreaterThanOrEqual(44);
+    if (width <= 700) expect(buttonBox!.width).toBe(260);
     expect(Math.abs((iconBox!.y + iconBox!.height / 2) - (buttonBox!.y + buttonBox!.height / 2))).toBeLessThan(1);
     await downloadButton.focus();
     expect(await downloadButton.evaluate(element => parseFloat(getComputedStyle(element).outlineWidth))).toBeGreaterThan(0);
