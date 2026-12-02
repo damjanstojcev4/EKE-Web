@@ -1,6 +1,6 @@
 import type { TrainingSession, TrainingTheme } from "@/types/training";
 
-// Missing photographs/illustrations reuse the supplied originals with user approval.
+// Static training areas; session availability comes from the CMS API.
 export const trainingThemes: TrainingTheme[] = [
   {
     id: "inclusion",
@@ -9,6 +9,7 @@ export const trainingThemes: TrainingTheme[] = [
     description:
       "EKE designs adaptive learning opportunities tailored to the realities of geographically isolated, economically marginalized, and institutionalized populations. Relying on a decade of practice across rural communities, disadvantaged urban neighborhoods, and correctional settings, we equip field specialists with the exact methods needed to give those who face the steepest challenges a genuine space to move forward.",
     illustration: "Group 96.png",
+    image: "Rectangle 156.png",
   },
   {
     id: "sport",
@@ -18,6 +19,7 @@ export const trainingThemes: TrainingTheme[] = [
     description:
       "Through long-term Street Workout activities, youth exchanges and sport-based learning, we use movement to explore teamwork, self-discipline, communication, leadership and active citizenship. Our experience includes supporting youth workers and local leaders in designing inclusive activities, adapting them to different abilities and using public spaces as accessible places for learning and community participation.",
     illustration: "Group 97.png",
+    image: "sport-wellbeing.webp",
   },
   {
     id: "technology",
@@ -26,7 +28,8 @@ export const trainingThemes: TrainingTheme[] = [
       "Embedding digital tools and Artificial Intelligence into youth work",
     description:
       "Technology creates new possibilities for education, alongside questions that require careful consideration. EKE delivers capacity-building activities exploring artificial intelligence in youth work and education, digital skills, media literacy and the responsible use of online tools. Our work also addresses disinformation, helping young people, educators and adult learners evaluate information, question what they encounter online and make more informed decisions.",
-    illustration: "Group 96.png",
+    illustration: "technology.svg",
+    image: "technology.webp",
   },
   {
     id: "environment",
@@ -34,7 +37,8 @@ export const trainingThemes: TrainingTheme[] = [
     title: "Grounding sustainability in experiential learning",
     description:
       "Sustainability becomes more tangible when people can connect it to their surroundings and everyday choices. Drawing on experience in environmental education, youth exchanges and community initiatives, EKE uses practical activities and outdoor learning to explore sustainable living, environmental responsibility and local action. Our programs encourage participants to work together, understand the challenges affecting their communities and consider what they can do about them.",
-    illustration: "Group 96.png",
+    illustration: "environment.svg",
+    image: "environment.webp",
   },
   {
     id: "correctional",
@@ -42,7 +46,8 @@ export const trainingThemes: TrainingTheme[] = [
     title: "Structuring learning for resocialization and growth",
     description:
       "EKE works with correctional institutions and professionals in prison education, bringing together educational practice, research and international cooperation. Through projects such as Pathways for Change and our work with the European Prison Education Association, we contribute to discussions on inclusive learning, resocialization and the role of European educational programs in correctional institutions. Our experience includes cooperation with prison educators and other professionals, research into educational needs, and the exchange of approaches that can inform practice.",
-    illustration: "Group 96.png",
+    illustration: "prison-education.svg",
+    image: "prison-education.webp",
   },
   {
     id: "specialized",
@@ -50,7 +55,8 @@ export const trainingThemes: TrainingTheme[] = [
     title: "Adapting educational methodologies to diverse abilities",
     description:
       "Making learning accessible means considering how people encounter, understand and use information. EKE’s work includes initiatives that make activities more accessible to people with visual impairments and groups who may face barriers to participation. Through projects such as Invisible Move, which promotes accessible chess learning, we explore how educational content and tools can be adapted to reach more people and support participation in activities that might otherwise be out of reach.",
-    illustration: "Group 96.png",
+    illustration: "specialized-learning.svg",
+    image: "specialized-learning.webp",
   },
 ];
 

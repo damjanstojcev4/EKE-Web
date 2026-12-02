@@ -25,11 +25,11 @@ const server=spawn(process.execPath,['scripts/serve.mjs'],{cwd:front,env:{...pro
   };
   for(mode of ['populated','long','short','empty','error']){await page.goto('http://127.0.0.1:3215/training/',{waitUntil:'networkidle'});await expect(page.locator('#training-title')).toBeVisible();await save(mode);}
   if([1440,820,390].includes(width)){
-   mode='populated';await page.reload({waitUntil:'networkidle'});const registration=page.getByRole('link',{name:'Register',exact:true}).first(),contact=page.getByRole('link',{name:'Contact us',exact:true}).last();
+   mode='populated';await page.reload({waitUntil:'networkidle'});const registration=page.getByRole('link',{name:/^(Register|Open)$/}).first(),contact=page.getByRole('link',{name:'Contact us',exact:true}).last();
    for(const [name,locator]of [['register',registration],['contact',contact]]){await locator.hover();await save(name+'-hover');await locator.focus();await save(name+'-focus');}
    await expect(registration).toHaveAttribute('href','https://example.org/register');await registration.focus();await page.keyboard.press('Tab');await save('register-keyboard');
    if(live){mode='live';await page.reload({waitUntil:'networkidle'});await save('live');}
-   mode='loading';await page.reload({waitUntil:'domcontentloaded'});await expect(page.getByText('Loading training…')).toBeVisible();await save('loading');mode='populated';release();await expect(page.getByRole('link',{name:'Register',exact:true}).first()).toBeVisible();
+   mode='loading';await page.reload({waitUntil:'domcontentloaded'});await expect(page.getByText('Loading training…')).toBeVisible();await save('loading');mode='populated';release();await expect(page.getByRole('link',{name:/^(Register|Open)$/}).first()).toBeVisible();
   }
   await page.close();console.log(phase,width);
  }

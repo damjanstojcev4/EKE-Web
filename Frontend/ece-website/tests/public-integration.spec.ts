@@ -126,7 +126,7 @@ test("expired opportunities have no application action and training uses supplie
   );
   await page.goto("/training/");
   await expect(
-    page.getByRole("link", { name: "Register", exact: true }),
+    page.getByRole("link", { name: "Open", exact: true }),
   ).toHaveAttribute("href", "https://example.org/local-test");
 });
 test("API failures are visible and never replaced by mock content", async ({

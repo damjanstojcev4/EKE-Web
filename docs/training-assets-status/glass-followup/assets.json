@@ -1,0 +1,37 @@
+[
+  {
+    "path": "Frontend/ece-website/public/assets/training-page/technology.svg",
+    "previousSha256": "f819be3e92f38951a98faf7b11bc48c0a6a9fd5d7e72ed97ee7eec7d18f0e0ca",
+    "sha256": "f711a69ce629dedd403c7db5b0d5842ea07677d280def51d4da791352e0ab123",
+    "originalIconPathsPreserved": true,
+    "exportIdentical": true
+  },
+  {
+    "path": "Frontend/ece-website/public/assets/training-page/environment.svg",
+    "previousSha256": "db7561e1b6588c74ec237a2d9c744bf93bb3519e9de4cb8826617a4d0759006c",
+    "sha256": "7ebc9658c5d13497456cf873c323844e99e0421ae97e03684c95c090f079b732",
+    "originalIconPathsPreserved": true,
+    "exportIdentical": true
+  },
+  {
+    "path": "Frontend/ece-website/public/assets/training-page/prison-education.svg",
+    "previousSha256": "3b494ce4ba18b81f103052d8a396706187b9b88bbc1cea40851c3da07efd2e3a",
+    "sha256": "93413a553373d88fa28eba88653175536540ef8c23943edb023964ee4ef83947",
+    "originalIconPathsPreserved": true,
+    "exportIdentical": true
+  },
+  {
+    "path": "Frontend/ece-website/public/assets/training-page/specialized-learning.svg",
+    "previousSha256": "c1c9a3aba6ac967f71736c9ba6556cc3807e70038369803a33fa4528d030e19f",
+    "sha256": "b3c1de61a52a46ab6fdf3bc918650913d5c405d58046b5908d045a496c80bd13",
+    "originalIconPathsPreserved": true,
+    "exportIdentical": true
+  },
+  {
+    "path": "Frontend/ece-website/public/assets/training-page/tailor-made.svg",
+    "previousSha256": "bdd6c051b1bb9e92b51db4c1afa5effe31d357c6256162edacfa487d7b633aba",
+    "sha256": "93802c78804c3d4485e3692de331ac967e955bf8af204103035d85b1a6fae7ae",
+    "originalIconPathsPreserved": true,
+    "exportIdentical": true
+  }
+]

@@ -23,4 +23,5 @@ export type TrainingTheme = {
   title: string;
   description: string;
   illustration: string;
+  image: string;
 };

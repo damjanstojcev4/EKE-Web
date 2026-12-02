@@ -1,0 +1,55 @@
+{
+  "date": "2026-11-30",
+  "base": "fb9fe11f6d062eb4600fda848a6f79b88335daf4",
+  "frontend": {
+    "lint": "pass",
+    "typecheck": "pass",
+    "build": "pass",
+    "seoTests": 4,
+    "seoExportPages": 14,
+    "browserPassed": 46,
+    "browserSkipped": 1,
+    "trainingTests": 10,
+    "responsiveWidths": [
+      1920,
+      1440,
+      1280,
+      1024,
+      768,
+      390,
+      375
+    ],
+    "assetCopiesVerified": 12
+  },
+  "backend": {
+    "command": "mvn.cmd -B -ntp verify",
+    "tests": 42,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "newLifecycleTests": 5,
+    "runtimeChanged": false
+  },
+  "fullStack": "pass: disposable local H2, admin/API/browser, all four modules, restart persistence",
+  "visual": {
+    "privacyExact": 3,
+    "unaffectedTrainingExact": 15,
+    "unrelatedPagesInitialExact": 19,
+    "unrelatedPagesInitialTotal": 21,
+    "homepageRecheckExact": 2,
+    "historicalTrainingChanged": 22,
+    "historicalTrainingThresholdsUnchanged": true
+  },
+  "live": {
+    "readOnly": true,
+    "recordId": 1,
+    "reason": "registration deadline expired 17.516428 seconds before creation",
+    "recordsChanged": false
+  },
+  "deployment": {
+    "pushed": false,
+    "merged": false,
+    "deployed": false,
+    "backendDeploymentNeeded": false
+  }
+}

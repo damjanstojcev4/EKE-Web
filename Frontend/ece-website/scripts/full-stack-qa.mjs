@@ -289,7 +289,7 @@ try {
     page.getByRole("heading", { name: "Local QA training" }),
   ).toBeVisible();
   await expect(
-    page.getByRole("link", { name: "Register", exact: true }),
+    page.getByRole("link", { name: "Open", exact: true }),
   ).toHaveAttribute("href", "https://example.org/local-qa-only");
   expect((await anon.post("/api/training/admin", { data: {} })).status()).toBe(
     401,
