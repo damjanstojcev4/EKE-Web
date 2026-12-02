@@ -2052,3 +2052,110 @@ html {
     font-size: calc(23px - var(--mobile-paragraph-reduction, 0px)) !important;
   }
 }
+
+.hero-intro-mobile {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  body:has(.hero) .header {
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100px;
+    padding: 36px 26px 0;
+    border-radius: 0;
+    background: #fff;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  body:has(.hero) .header .logo {
+    transform: scale(.65);
+  }
+  body:has(.hero) .header .menu-toggle {
+    top: 68px;
+    right: 26px;
+    width: 43px;
+    gap: 7px;
+  }
+  body:has(.hero) .header .menu-toggle span {
+    width: 43px;
+    height: 4px;
+  }
+  body:has(.hero) .header .menu-toggle span + span {
+    width: 25px;
+  }
+  .hero {
+    --hero-figure-size: 160px;
+    --hero-figure-top: 120px;
+    margin-top: 100px;
+    min-height: 0;
+    padding: 297px 10px 125px;
+    background: #fff;
+  }
+  .hero-photo,
+  .hero-mask {
+    height: 383px;
+  }
+  .hero-photo img {
+    object-position: 6% center;
+  }
+  .hero-mask-large {
+    mask-position: calc(50% + 62px) var(--hero-figure-top);
+  }
+  .hero-mask-small {
+    mask-position: calc(50% + 152px) calc(var(--hero-figure-top) + 7px);
+    background: #2d6475;
+  }
+  .hero-body {
+    padding: 24px 30px 46px;
+    background: #212c5d;
+  }
+  .hero-title-animated {
+    font-size: clamp(25px, 8.205vw, 40px) !important;
+    line-height: 1.25 !important;
+    min-height: 3.75em;
+    letter-spacing: -.35px;
+    font-variation-settings: "wght" 700;
+  }
+  .hero-intro > .content-block {
+    display: none;
+  }
+  .hero-intro-mobile {
+    display: block;
+  }
+  .hero-intro {
+    margin-top: 14px;
+  }
+  .hero-intro-mobile {
+    color: #fff;
+    font-family: var(--font-google-flex), sans-serif;
+    font-size: 15px;
+    line-height: 20px;
+    font-weight: 200;
+    font-variation-settings: "wght" 200;
+  }
+  .hero-intro .actions {
+    flex-direction: column;
+    align-items: center;
+    margin-top: 44px;
+    gap: 14px !important;
+  }
+  .hero-intro .button {
+    width: 243px;
+    max-width: 100%;
+    padding: 8px 17px;
+    border-radius: 5px;
+    font-size: 14px !important;
+  }
+  .hero-intro .arrow-button {
+    width: 26px;
+    height: 20px;
+  }
+  .hero-intro .arrow-button img {
+    transform: translate(-50%, -50%) rotate(90deg) scale(.75);
+  }
+  .hero > .stripe {
+    display: none;
+  }
+}

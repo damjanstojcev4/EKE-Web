@@ -627,9 +627,18 @@
     left: -100px;
   }
   .pathGrid {
-    margin: 0 24px;
-    grid-template-columns: 1fr;
-    gap: 70px;
+    margin: 0;
+    padding: 0 24px 40px;
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: min(82vw, 360px);
+    gap: 20px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 24px;
+  }
+  .path {
+    scroll-snap-align: start;
   }
   .pathPhoto {
     height: 265px;

@@ -541,6 +541,8 @@
 }
 
 .documentAction button {
+  width: 100%;
+  justify-content: center;
   cursor: not-allowed;
 }
 
@@ -922,6 +924,10 @@
   .documents article>p {
     font-size: calc(18px - var(--mobile-paragraph-reduction, 0px));
     line-height: 1.5;
+  }
+
+  .documentAction {
+    width: 100%;
   }
 
   .documentAction>span {

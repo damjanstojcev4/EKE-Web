@@ -22,6 +22,13 @@ export default function HeroSection() {
         <HeroHeadline />
         <div className="hero-intro">
           <ContentBlock block={siteContent.heroIntro} />
+          <p className="hero-intro-mobile">
+            For more than 14 years, EKE Bitola has been creating opportunities for
+            lifelong learning through non-formal education. Working with partners
+            across Europe, we empower people of all ages to build vital
+            competencies, broaden their horizons and take an active role in their
+            personal, professional and civic development.
+          </p>
           <div className="actions">
             <Button light outline href={"/projects"}>
               Explore Our Projects
