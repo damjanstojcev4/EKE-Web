@@ -162,7 +162,7 @@ button:not(:disabled):not([aria-disabled="true"]):is(:hover, :active, :focus-vis
   display: flex;
   align-items: center;
   padding: calc(18 * var(--u)) calc(30 * var(--u));
-  background: rgb(255 255 255 / 10%);
+  background: rgb(255 255 255 / 75%);
   backdrop-filter: blur(calc(150 * var(--u)));
   border-radius: calc(16 * var(--u));
 }
@@ -1114,7 +1114,7 @@ button:not(:disabled):not([aria-disabled="true"]):is(:hover, :active, :focus-vis
     height: 60px;
     border-radius: 8px;
     padding: 8px 14px;
-    background: rgb(255 255 255 / 65%);
+    background: rgb(255 255 255 / 85%);
     -webkit-backdrop-filter: blur(20px);
     backdrop-filter: blur(20px);
   }
@@ -1934,6 +1934,21 @@ html {
   text-transform: uppercase;
 }
 .menu-feature h2 { margin: 0 0 16px; }
+.menu-feature:is(:hover, :focus-visible) h2,
+.menu-contact:is(:hover, :focus-visible) {
+  color: var(--light-blue);
+}
+.menu-feature[aria-current="page"] h2::after,
+.menu-contact[aria-current="page"]::after {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-inline-start: 0.3em;
+  vertical-align: middle;
+  border-radius: 2px;
+  background: var(--light-blue);
+}
 .menu-feature p { margin: 0; font-size: calc(20px - var(--mobile-paragraph-reduction, 0px)); line-height: 1.6; }
 .menu-aside { align-self: end; text-align: right; }
 .menu-contact { display: inline-block; margin-bottom: 24px; }

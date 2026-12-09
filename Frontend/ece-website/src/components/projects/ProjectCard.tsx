@@ -10,12 +10,12 @@ export default function ProjectCard({
   return (
     <article
       className={[
-        "relative grid rounded-[8px] [grid-template-columns:minmax(0,_420fr)_minmax(0,_417fr)_minmax(0,_596fr)] items-stretch pb-[calc(56*var(--u))] mb-[calc(56*var(--u))] [&::after]:[content:''] [&::after]:absolute [&::after]:bottom-0 [&::after]:left-[calc(184*var(--u))] [&::after]:right-0 [&::after]:[border-bottom:1px_solid_#212c5d40] [&_>_*]:min-w-0",
+        "relative grid rounded-l-[24px] rounded-r-none [grid-template-columns:minmax(0,_420fr)_minmax(0,_417fr)_minmax(0,_596fr)] items-stretch pb-[calc(56*var(--u))] mb-[calc(56*var(--u))] [&::after]:[content:''] [&::after]:absolute [&::after]:bottom-0 [&::after]:left-[calc(184*var(--u))] [&::after]:right-0 [&::after]:[border-bottom:1px_solid_#212c5d40] [&_>_*]:min-w-0",
         "[@media(max-width:1100px)]:[grid-template-columns:30%_25%_45%] [@media(max-width:1100px)]:pb-[50px] [@media(max-width:1100px)]:[&::after]:bottom-[25px] [@media(max-width:1100px)]:[&::after]:left-[15%]",
         "[@media(max-width:700px)]:block [@media(max-width:700px)]:pb-[45px] [@media(max-width:700px)]:mb-[30px] [@media(max-width:700px)]:[&::after]:bottom-0 [@media(max-width:700px)]:[&::after]:left-0",
       ].join(" ")}
     >
-      <div className="rounded-[8px] overflow-hidden [aspect-ratio:420/287] [align-self:start] [background:#212c5d08]">
+      <div className="rounded-l-[24px] rounded-r-none overflow-hidden [aspect-ratio:420/287] [align-self:start] [background:#212c5d08]">
         {image && (
           <img
             className="w-full h-full [aspect-ratio:420/287] object-cover [@media(max-width:1100px)]:w-full [@media(max-width:1100px)]:h-full"

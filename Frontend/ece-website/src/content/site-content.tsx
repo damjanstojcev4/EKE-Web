@@ -274,7 +274,7 @@ export const siteContent = {
       "[word-break:break-word] font-bold leading-[0] not-italic text-[calc(36*var(--u)-2px)] text-[color:var(--dark-blue,#212c5d)] whitespace-pre-wrap",
     content: (
       <>
-        <span className="block leading-[calc(44*var(--u))] mb-0">{`Youth Education`}</span>
+        <span className="block leading-[calc(44*var(--u))] mb-0">Youth<br />Education</span>
       </>
     ),
   },
@@ -291,7 +291,7 @@ export const siteContent = {
   prisonHeading: {
     className:
       "[word-break:break-word] font-bold leading-[calc(44*var(--u))] not-italic text-[calc(36*var(--u)-2px)] text-[color:var(--dark-blue,#212c5d)]",
-    content: <>{`Adult Education`}</>,
+    content: <>Adult<br />Education</>,
   },
   heroHeading: {
     className:

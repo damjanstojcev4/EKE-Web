@@ -90,7 +90,7 @@ export default function Header() {
             <img src="/assets/menu-close.svg" alt="" width={28} height={28} />
           </button>
           <div className="menu-features">
-            <Link href="/news" className="menu-feature" onClick={close}>
+            <Link href="/news" className="menu-feature" onClick={close} aria-current={isCurrentPage("/news") ? "page" : undefined}>
               <img src="/assets/menu-news.png" alt="" />
               <div>
                 <h2>News</h2>
@@ -101,7 +101,7 @@ export default function Header() {
                 </p>
               </div>
             </Link>
-            <Link href="/training" className="menu-feature" onClick={close}>
+            <Link href="/training" className="menu-feature" onClick={close} aria-current={isCurrentPage("/training") ? "page" : undefined}>
               <img src="/assets/menu-training.png" alt="" />
               <div>
                 <h2>Training</h2>
@@ -122,11 +122,10 @@ export default function Header() {
             ))}
           </nav>
           <div className="menu-aside">
-            <Link className="menu-contact" href="/contact" onClick={close}>
+            <Link className="menu-contact" href="/contact" onClick={close} aria-current={isCurrentPage("/contact") ? "page" : undefined}>
               Contact
             </Link>
             <div className="menu-social">
-              <strong>Social</strong>
               <div className="menu-social-icons">
                 <a className="menu-facebook" href="https://www.facebook.com/EKEBitola" aria-label="EKE on Facebook">
                   <img src="/assets/basil-facebook-solid.svg" alt="" />
