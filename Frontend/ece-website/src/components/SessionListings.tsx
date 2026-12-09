@@ -7,8 +7,6 @@ import {
   sessionLifecycle,
   type SessionRecord,
 } from "@/lib/api/sessions";
-import training from "@/components/training/training.module.css";
-import o from "@/app/opportunities/page.module.css";
 export default function SessionListings({
   module,
 }: {
@@ -40,7 +38,7 @@ export default function SessionListings({
               "[@media(max-width:1100px)]:[padding:65px_40px]",
               "[@media(max-width:700px)]:[padding:45px_24px]",
             ].join(" ")
-          : o.grid
+          : "grid grid-cols-2 gap-x-[calc(20_*_var(--u))] gap-y-[calc(60_*_var(--u))] [@media(max-width:1100px)]:grid-cols-[1fr] [@media(max-width:1100px)]:gap-6"
       }
     >
       {data.map((s) => {
@@ -61,17 +59,18 @@ export default function SessionListings({
         const action =
           state === "OPEN" && url ? (
             <a
-              className={"site-button session-action " + (
-                module === "training"
-                  ? training.openAction
-                  : o.applicationLink)
+              className={
+                "site-button session-action " +
+                (module === "training"
+                  ? "inline-flex items-center justify-center min-w-[clamp(84px,7.1vw,136px)] min-h-[clamp(44px,3.95vw,76px)] px-[1em] py-[.5em] rounded-[clamp(5px,.42vw,8px)] bg-brand-navy text-brand-turquoise! text-[length:clamp(14px,1.15vw,22px)] font-bold leading-[1.25] uppercase"
+                  : "absolute right-[calc(23_*_var(--u))] bottom-[calc(25_*_var(--u))] flex items-center justify-center gap-[calc(16_*_var(--u))] h-[calc(76_*_var(--u))] p-[0_calc(24_*_var(--u))] rounded-[calc(8_*_var(--u))] text-[length:calc(22_*_var(--u))] font-bold uppercase whitespace-nowrap w-[calc(166_*_var(--u))] bg-brand-navy text-brand-turquoise! border-none [@media(max-width:1100px)]:right-5 [@media(max-width:1100px)]:bottom-5 [@media(max-width:1100px)]:h-12.5 [@media(max-width:1100px)]:text-[length:16px] [@media(max-width:1100px)]:p-[0_15px] [@media(max-width:1100px)]:gap-2.5 [@media(max-width:1100px)]:rounded-[6px] [@media(max-width:1100px)]:w-30.5 [@media(max-width:700px)]:bottom-5 [@media(max-width:700px)]:right-5.5")
               }
               href={url}
             >
               {module === "training" ? "Open" : "Apply"}
               {module === "opportunities" && (
                 <img
-                  className={o.applyArrow}
+                  className="w-[calc(35_*_var(--u))] h-[calc(27_*_var(--u))] shrink-0 [@media(max-width:1100px)]:w-6.5 [@media(max-width:1100px)]:h-5"
                   src="/assets/opportunities-page/arrow-apply.svg"
                   width="35"
                   height="27"
@@ -85,42 +84,121 @@ export default function SessionListings({
               className={
                 module === "training"
                   ? trainingActionClass + " cursor-default"
-                  : o.closed
+                  : "absolute right-[calc(23_*_var(--u))] bottom-[calc(25_*_var(--u))] flex items-center justify-center gap-[calc(16_*_var(--u))] h-[calc(76_*_var(--u))] p-[0_calc(24_*_var(--u))] rounded-[calc(8_*_var(--u))] text-[length:calc(22_*_var(--u))] font-bold uppercase whitespace-nowrap min-w-[calc(136_*_var(--u))] px-[calc(22_*_var(--u))] text-[#db0e0e] [border:var(--u)_solid_#db0e0e] bg-transparent cursor-default [@media(max-width:1100px)]:right-5 [@media(max-width:1100px)]:bottom-5 [@media(max-width:1100px)]:h-12.5 [@media(max-width:1100px)]:text-[length:16px] [@media(max-width:1100px)]:p-[0_15px] [@media(max-width:1100px)]:gap-2.5 [@media(max-width:1100px)]:rounded-[6px] [@media(max-width:1100px)]:min-w-25 [@media(max-width:1100px)]:px-[15px] [@media(max-width:700px)]:bottom-5 [@media(max-width:700px)]:right-5.5"
               }
             >
               {state === "OPEN" ? "Link not supplied" : state}
             </span>
           );
         return module === "opportunities" ? (
-          <article key={s.id} className={o.call}>
-            <div className={o.count}>
-              <strong>{days ?? label}</strong>
-              {days !== null && <span>days left</span>}
+          <article
+            key={s.id}
+            className={[
+              "relative grid grid-cols-[calc(205_*_var(--u))_1fr] grid-rows-[auto_auto_auto] gap-x-[calc(24_*_var(--u))]",
+              "min-h-[calc(245_*_var(--u))] p-[calc(25_*_var(--u))_calc(30_*_var(--u))_calc(126_*_var(--u))] rounded-[calc(16_*_var(--u))]",
+              "bg-brand-blue",
+              "[@media(max-width:1100px)]:h-auto [@media(max-width:1100px)]:grid-cols-[180px_1fr]",
+              "[@media(max-width:1100px)]:grid-rows-[minmax(100px,_auto)_auto_auto] [@media(max-width:1100px)]:p-[24px_24px_90px]",
+              "[@media(max-width:1100px)]:gap-x-6 [@media(max-width:1100px)]:rounded-[16px]",
+              "[@media(max-width:700px)]:h-auto [@media(max-width:700px)]:min-h-85 [@media(max-width:700px)]:p-[22px_22px_90px]",
+              "[@media(max-width:700px)]:grid-cols-[1fr] [@media(max-width:700px)]:grid-rows-[auto] [@media(max-width:700px)]:gap-4.5",
+            ].join(" ")}
+          >
+            <div
+              className={[
+                "[border-right:var(--u)_solid_var(--dark-blue)] pt-[calc(14_*_var(--u))] min-h-[calc(88_*_var(--u))]",
+                "[@media(max-width:1100px)]:h-20 [@media(max-width:1100px)]:pt-2.5",
+                "[@media(max-width:700px)]:border-0 [@media(max-width:700px)]:h-auto [@media(max-width:700px)]:p-0",
+              ].join(" ")}
+            >
+              <strong
+                className={[
+                  "block text-[length:calc(38_*_var(--u))] leading-[calc(40_*_var(--u))] font-bold",
+                  "[@media(max-width:1100px)]:text-[length:32px] [@media(max-width:1100px)]:leading-[36px]",
+                  "[@media(max-width:700px)]:text-[length:28px] [@media(max-width:700px)]:leading-[32px]",
+                ].join(" ")}
+              >
+                {days ?? label}
+              </strong>
+              {days !== null && (
+                <span
+                  className={[
+                    "text-[length:calc(24_*_var(--u))] leading-[calc(28_*_var(--u))]",
+                    "[@media(max-width:1100px)]:text-[length:20px] [@media(max-width:1100px)]:leading-[26px]",
+                  ].join(" ")}
+                >
+                  days left
+                </span>
+              )}
               {deadline && (
-                <time dateTime={deadline}>
+                <time
+                  className="block text-[length:14px] leading-[1.4]"
+                  dateTime={deadline}
+                >
                   {new Date(deadline).toLocaleDateString("en-GB", {
                     timeZone: "Europe/Skopje",
                   })}
                 </time>
               )}
             </div>
-            <h3>{s.title}</h3>
-            {s.category && <p className={o.category}>{s.category}</p>}
-            {s.description && (
-              <p className={o.callDescription}>{s.description}</p>
+            <h3
+              className={[
+                "text-[length:calc(28_*_var(--u)_-_2px)] leading-[calc(32_*_var(--u))] font-bold text-white whitespace-pre-line",
+                "pt-[calc(13_*_var(--u))]",
+                "[@media(max-width:1100px)]:text-[length:22px] [@media(max-width:1100px)]:leading-[28px] [@media(max-width:1100px)]:pt-2",
+                "[@media(max-width:700px)]:row-[1] [@media(max-width:700px)]:text-[length:21px] [@media(max-width:700px)]:leading-[28px]",
+                "[@media(max-width:700px)]:p-0 [@media(max-width:700px)]:whitespace-normal",
+              ].join(" ")}
+            >
+              {s.title}
+            </h3>
+            {s.category && (
+              <p
+                className={[
+                  "mt-[calc(19_*_var(--u))]! [border-top:var(--u)_solid_var(--dark-blue)] w-[calc(174_*_var(--u))] pt-[calc(16_*_var(--u))]",
+                  "whitespace-pre-line text-[length:calc(calc(20_*_var(--u))_-_var(--mobile-paragraph-reduction,_0px))]",
+                  "leading-[calc(24_*_var(--u))] font-bold",
+                  "[@media(min-width:701px)]:col-[1] [@media(min-width:701px)]:row-[2]",
+                  "[@media(max-width:1100px)]:w-40 [@media(max-width:1100px)]:mt-2.5! [@media(max-width:1100px)]:pt-[15px]",
+                  "[@media(max-width:1100px)]:text-[length:calc(17px_-_var(--mobile-paragraph-reduction,_0px))]",
+                  "[@media(max-width:1100px)]:leading-[22px]",
+                  "[@media(max-width:700px)]:m-0! [@media(max-width:700px)]:pt-3.5 [@media(max-width:700px)]:w-full",
+                  "[@media(max-width:700px)]:text-[length:calc(16px_-_var(--mobile-paragraph-reduction,_0px))]",
+                  "[@media(max-width:700px)]:leading-[20px] [@media(max-width:700px)]:whitespace-normal",
+                ].join(" ")}
+              >
+                {s.category}
+              </p>
             )}
-            <ul>
+            {s.description && (
+              <p className="col-span-full row-[3] wrap-anywhere [@media(max-width:700px)]:row-auto">
+                {s.description}
+              </p>
+            )}
+            <ul
+              className={[
+                "m-[calc(13_*_var(--u))_0_0] p-0 [list-style:square] text-[length:calc(20_*_var(--u))] leading-[calc(28_*_var(--u))]",
+                "font-bold",
+                "[@media(min-width:701px)]:col-[2] [@media(min-width:701px)]:row-[2]",
+                "[@media(max-width:1100px)]:mt-1 [@media(max-width:1100px)]:text-[length:17px] [@media(max-width:1100px)]:leading-[24px]",
+                "[@media(max-width:700px)]:m-[0_0_0_18px] [@media(max-width:700px)]:text-[length:16px]",
+              ].join(" ")}
+            >
               {s.minimumAge != null && (
-                <li>
+                <li className="pl-0 marker:text-[length:calc(25_*_var(--u))] [@media(max-width:1100px)]:marker:text-[length:20px]">
                   Ages {s.minimumAge}
                   {s.maximumAge != null ? `–${s.maximumAge}` : "+"}
                 </li>
               )}
               {(s.location || s.country) && (
-                <li>{[s.location, s.country].filter(Boolean).join(", ")}</li>
+                <li className="pl-0 marker:text-[length:calc(25_*_var(--u))] [@media(max-width:1100px)]:marker:text-[length:20px]">
+                  {[s.location, s.country].filter(Boolean).join(", ")}
+                </li>
               )}
               {(s.startDate || s.endDate) && (
-                <li>{[s.startDate, s.endDate].filter(Boolean).join(" – ")}</li>
+                <li className="pl-0 marker:text-[length:calc(25_*_var(--u))] [@media(max-width:1100px)]:marker:text-[length:20px]">
+                  {[s.startDate, s.endDate].filter(Boolean).join(" – ")}
+                </li>
               )}
             </ul>
             {action}

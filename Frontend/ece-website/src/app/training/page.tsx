@@ -19,9 +19,9 @@ function ThemeBanner({
   image?: string;
 }) {
   return (
-    <div className={styles.themeBanner} aria-hidden="true">
-      <img className={styles.themePhoto} src={asset(image)} alt="" width={215} height={149} />
-      <img className={styles.themeGlass} src={asset(illustration)} alt="" width={413} height={194} />
+    <div className={`${styles.themeBanner} grid grid-cols-[60fr_5.76fr_34.24fr] items-center w-[min(100%,calc(628*var(--u)))] aspect-[628/194] [@media(max-width:1100px)]:w-full`} aria-hidden="true">
+      <img className="row-start-1 col-[2/4] w-full h-[76.8%] object-cover rounded-r-[calc(24*var(--u))]" src={asset(image)} alt="" width={215} height={149} />
+      <img className="row-start-1 col-[1/3] z-1 size-full object-cover mask-[linear-gradient(to_right,black_91%,transparent)]" src={asset(illustration)} alt="" width={413} height={194} />
     </div>
   );
 }
