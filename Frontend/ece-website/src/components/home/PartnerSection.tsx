@@ -12,7 +12,7 @@ export default function PartnerSection() {
         </div>
         <ContentBlock block={siteContent.partnerIntro} />
         <div className="partner-button" style={{ position: "relative", zIndex: 1 }}>
-          <Button light href="/contact">
+          <Button light compact href="/contact">
             Contact us
           </Button>
         </div>

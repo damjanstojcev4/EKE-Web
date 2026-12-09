@@ -439,7 +439,7 @@ export default function TrainingPage() {
               "[@media(max-width:1100px)]:[margin:30px_0_0]!",
             ].join(" ")}
           >
-            <Button light href="/contact">
+            <Button light compact href="/contact">
               Contact us
             </Button>
           </div>

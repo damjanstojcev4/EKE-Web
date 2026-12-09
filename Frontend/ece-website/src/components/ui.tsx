@@ -24,12 +24,14 @@ export function Button({
   light = false,
   outline = false,
   download = false,
+  compact = false,
 }: {
   children: ReactNode;
   href: string;
   light?: boolean;
   outline?: boolean;
   download?: boolean;
+  compact?: boolean;
 }) {
   const file = download
     ? "vector10.svg"
@@ -52,7 +54,7 @@ export function Button({
       className={[
         "button inline-flex items-center gap-[calc(16*var(--u))] py-[calc(10*var(--u))] px-[calc(24*var(--u))] min-h-[calc(76*var(--u))] whitespace-nowrap border-[length:calc(1*var(--u))] border-solid rounded-[calc(8*var(--u))] text-[length:calc(22*var(--u))] font-bold leading-[calc(53.859*var(--u))] uppercase",
         variant,
-        href === "/contact" ? "contact-cta" : "",
+        compact ? "contact-cta" : "",
         // Important text utilities preserve the unlayered global anchor reset.
         "[&:not(:disabled):not([aria-disabled=true]):is(:hover,:active,:focus-visible)]:bg-brand-blue [&:not(:disabled):not([aria-disabled=true]):is(:hover,:active,:focus-visible)]:border-brand-blue [&:not(:disabled):not([aria-disabled=true]):is(:hover,:active,:focus-visible)]:text-brand-navy!",
         "[@media(max-width:700px)]:text-[16px] [@media(max-width:700px)]:min-h-[56px] [@media(max-width:700px)]:leading-[30px] [@media(max-width:700px)]:py-[10px] [@media(max-width:700px)]:px-[18px] [@media(max-width:700px)]:gap-[12px] [@media(max-width:700px)]:max-w-full [@media(max-width:700px)]:whitespace-normal [@media(max-width:700px)]:text-left",
