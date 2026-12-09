@@ -7,6 +7,7 @@ import {
   sessionLifecycle,
   type SessionRecord,
 } from "@/lib/api/sessions";
+import training from "@/components/training/training.module.css";
 import o from "@/app/opportunities/page.module.css";
 export default function SessionListings({
   module,
@@ -62,7 +63,7 @@ export default function SessionListings({
             <a
               className={"site-button session-action " + (
                 module === "training"
-                  ? trainingActionClass
+                  ? training.openAction
                   : o.applicationLink)
               }
               href={url}

@@ -56,10 +56,10 @@ export default function ExpertiseSection() {
       </div>
       <div className="actions expertise-actions">
         <Button light outline href={"/projects"}>
-          See related projects
+          Related projects
         </Button>
         <Button light href="/training">
-          Discover training opportunities
+          Training Opportunities
         </Button>
       </div>
     </section>

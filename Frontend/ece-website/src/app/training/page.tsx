@@ -19,37 +19,9 @@ function ThemeBanner({
   image?: string;
 }) {
   return (
-    <div
-      className={[
-        "flex items-center w-[calc(628*var(--u))] h-[calc(194*var(--u))]",
-        "[@media(max-width:1100px)]:w-[100%] [@media(max-width:1100px)]:h-[auto]",
-      ].join(" ")}
-      aria-hidden="true"
-    >
-      <div
-        className={[
-          "relative w-[calc(413*var(--u))] h-[calc(194*var(--u))] shrink-0",
-          "[@media(max-width:1100px)]:w-[65.76%] [@media(max-width:1100px)]:h-[auto] [@media(max-width:1100px)]:aspect-[413/194]",
-        ].join(" ")}
-      >
-        <img
-          className="relative w-full h-full object-cover object-top"
-          src={asset(illustration)}
-          alt=""
-          width={413}
-          height={194}
-        />
-      </div>
-      <img
-        className={[
-          "w-[calc(215*var(--u))] h-[calc(149*var(--u))] object-cover rounded-[0_calc(24*var(--u))_calc(24*var(--u))_0]",
-          "[@media(max-width:1100px)]:w-[34.24%] [@media(max-width:1100px)]:h-[auto] [@media(max-width:1100px)]:aspect-[215/149] [@media(max-width:1100px)]:rounded-[0_18px_18px_0]",
-        ].join(" ")}
-        src={asset(image)}
-        alt=""
-        width={215}
-        height={149}
-      />
+    <div className={styles.themeBanner} aria-hidden="true">
+      <img className={styles.themePhoto} src={asset(image)} alt="" width={215} height={149} />
+      <img className={styles.themeGlass} src={asset(illustration)} alt="" width={413} height={194} />
     </div>
   );
 }
@@ -193,7 +165,7 @@ export default function TrainingPage() {
               />
               <p
                 className={[
-                  "relative [margin:calc(-36*var(--u))_0_0_calc(-24*var(--u))]! w-[calc(460*var(--u))] [padding:calc(22*var(--u))_calc(50*var(--u))] [background:linear-gradient(#d0d6d6ee,_#f1f1f1ee)] text-[length:calc(calc(22*var(--u))_-_var(--mobile-paragraph-reduction,0px))] leading-[calc(28*var(--u))] font-bold uppercase",
+                  "relative [margin:calc(-36*var(--u))_0_0_calc(-24*var(--u))]! w-[calc(460*var(--u))] [padding:calc(22*var(--u))_calc(50*var(--u))] backdrop-blur-[10px] [background:linear-gradient(#d0d6d699,_#f1f1f1dd)] text-[length:calc(calc(22*var(--u))_-_var(--mobile-paragraph-reduction,0px))] leading-[calc(28*var(--u))] font-bold uppercase",
                   "[@media(max-width:1100px)]:[margin:-30px_0_0_-16px]! [@media(max-width:1100px)]:w-[fit-content] [@media(max-width:1100px)]:max-w-[100%] [@media(max-width:1100px)]:text-[length:calc(15px_-_var(--mobile-paragraph-reduction,0px))] [@media(max-width:1100px)]:leading-[22px] [@media(max-width:1100px)]:[padding:16px_25px]",
                 ].join(" ")}
               >Approach</p>
@@ -264,7 +236,7 @@ export default function TrainingPage() {
               />
               <p
                 className={[
-                  "relative [margin:calc(-36*var(--u))_0_0_calc(-24*var(--u))]! w-[calc(460*var(--u))] [padding:calc(22*var(--u))_calc(50*var(--u))] [background:linear-gradient(#d0d6d6ee,_#f1f1f1ee)] text-[length:calc(calc(22*var(--u))_-_var(--mobile-paragraph-reduction,0px))] leading-[calc(28*var(--u))] font-bold uppercase",
+                  "relative [margin:calc(-36*var(--u))_0_0_calc(-24*var(--u))]! w-[calc(460*var(--u))] [padding:calc(22*var(--u))_calc(50*var(--u))] backdrop-blur-[10px] [background:linear-gradient(#d0d6d699,_#f1f1f1dd)] text-[length:calc(calc(22*var(--u))_-_var(--mobile-paragraph-reduction,0px))] leading-[calc(28*var(--u))] font-bold uppercase",
                   "[@media(max-width:1100px)]:[margin:-30px_0_0_-16px]! [@media(max-width:1100px)]:w-[fit-content] [@media(max-width:1100px)]:max-w-[100%] [@media(max-width:1100px)]:text-[length:calc(15px_-_var(--mobile-paragraph-reduction,0px))] [@media(max-width:1100px)]:leading-[22px] [@media(max-width:1100px)]:[padding:16px_25px]",
                 ].join(" ")}
               >Non-Formal Education</p>

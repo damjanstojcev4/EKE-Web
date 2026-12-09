@@ -68,9 +68,9 @@ export default function NewsSection() {
         )}
         <div className="actions">
           <Button outline href="/news">
-            View all news and resources
+            News & resources
           </Button>
-          <Button href="/opportunities">See upcoming opportunities</Button>
+          <Button href="/opportunities">Opportunities</Button>
         </div>
       </div>
     </section>

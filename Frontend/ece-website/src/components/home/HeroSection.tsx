@@ -31,7 +31,7 @@ export default function HeroSection() {
           </p>
           <div className="actions">
             <Button light outline href={"/projects"}>
-              Explore Our Projects
+              Explore our projects
             </Button>
             <Button light href={"/about"}>
               Discover our story

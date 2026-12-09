@@ -19,7 +19,7 @@ const flex = localFont({
 export const metadata: Metadata = {
   ...pageMetadata("home"),
   metadataBase: getSiteConfig().base,
-  icons: { icon: "/assets/eke-logo-symbol.svg" },
+  icons: { icon: "/assets/eke-favicon.png" },
 };
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
