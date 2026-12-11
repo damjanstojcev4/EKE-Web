@@ -162,7 +162,7 @@ button:not(:disabled):not([aria-disabled="true"]):is(:hover, :active, :focus-vis
   display: flex;
   align-items: center;
   padding: calc(18 * var(--u)) calc(30 * var(--u));
-  background: rgb(255 255 255 / 75%);
+  background: rgb(255 255 255 / 10%);
   backdrop-filter: blur(calc(150 * var(--u)));
   border-radius: calc(16 * var(--u));
 }
