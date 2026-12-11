@@ -9,6 +9,7 @@ test("enquiry validates fields and documentation before sending", async ({ page 
     return route.fulfill({ status: 200, json: { message: "Workflow was started" } });
   });
   await page.goto("/contact/");
+  await expect(page.getByRole("status")).toBeEmpty();
   const submit = page.getByRole("button", { name: "Submit", exact: true });
   await submit.click();
   await expect(page.locator("#first_name")).toBeFocused();
@@ -35,7 +36,7 @@ test("enquiry validates fields and documentation before sending", async ({ page 
   expect(requests).toBe(0);
   await upload.setInputFiles({ name: "limit.pdf", mimeType: "application/pdf", buffer: Buffer.alloc(5 * 1024 * 1024) });
   await submit.click();
-  await expect(page.getByRole("status")).toContainText("sent successfully");
+  await expect(page.getByRole("status")).toHaveText("Message Sent!");
   await expect(page.getByRole("status")).toBeFocused();
   expect(requests).toBe(1);
 });
@@ -65,7 +66,7 @@ test("enquiry preserves opportunity selection and prevents duplicate submissions
   await form.evaluate((element) => (element as HTMLFormElement).requestSubmit());
   await expect.poll(() => requests).toBe(1);
   release();
-  await expect(page.getByRole("status")).toContainText("sent successfully");
+  await expect(page.getByRole("status")).toHaveText("Message Sent!");
   await expect(form).toHaveAttribute("aria-busy", "false");
   expect(requests).toBe(1);
   expect(payload).toContain('name="partner_opportunity"\r\n\r\nopportunities');
@@ -101,7 +102,7 @@ test("enquiry sends multipart fields and documentation to production n8n", async
   await page.getByLabel("Your Message").fill("Hello World");
   await page.getByLabel("Upload file").setInputFiles({ name: "document.pdf", mimeType: "application/pdf", buffer: Buffer.from("%PDF-1.4 test") });
   await page.getByRole("button", { name: "Submit", exact: true }).click();
-  await expect(page.getByRole("status")).toContainText("sent successfully");
+  await expect(page.getByRole("status")).toHaveText("Message Sent!");
   expect(contentType).toContain("multipart/form-data; boundary=");
   for (const [key, value] of Object.entries({ first_name: "Damian", last_name: "Stojchev", email: "damian@example.com", phone: "076 242 992", country: "Macedonia", subject: "Test enquiry", partner_opportunity: "partner", message: "Hello World" })) {
     expect(payload).toContain(`name="${key}"\r\n\r\n${value}`);
