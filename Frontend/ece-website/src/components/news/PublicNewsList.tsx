@@ -1,8 +1,7 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
-import { useApi } from "@/lib/api/use-api";
-import { externalUrl, mediaUrl, type Page } from "@/lib/api/client";
+import { apiRequest, externalUrl, mediaUrl, type Page } from "@/lib/api/client";
 import {
   categoryLabel,
   displayDate,
@@ -24,21 +23,45 @@ const copyText =
 const readMore =
   "flex items-center gap-[calc(30*var(--u))] uppercase text-[length:calc(20*var(--u))] font-bold mt-auto! self-end min-h-[44px] [@media(min-width:769px)_and_(max-width:1100px)]:text-[14px] [@media(max-width:768px)]:text-[16px] [@media(max-width:768px)]:gap-[20px] [@media(max-width:768px)]:pt-[20px]";
 export default function PublicNewsList() {
-  const [page, setPage] = useState(0);
-  const { data, error } = useApi<Page<PublicNews>>(
-    `/news/public?page=${page}&size=12`,
-  );
+  const [articles, setArticles] = useState<PublicNews[]>([]);
+  const [error, setError] = useState<string>();
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    let active = true;
+    async function loadNews() {
+      const items = new Map<PublicNews["id"], PublicNews>();
+      for (let page = 0; active; page++) {
+        const data = await apiRequest<Page<PublicNews>>(
+          `/news/public?page=${page}&size=12`,
+        );
+        if (!active) return;
+        for (const article of data.content) items.set(article.id, article);
+        setArticles([...items.values()]);
+        setLoading(false);
+        if (!data.content.length || page + 1 >= data.totalPages) break;
+      }
+    }
+    loadNews().catch((err) => {
+      if (active) {
+        setError(err.message);
+        setLoading(false);
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+
   return (
     <section className="relative" aria-label="Latest news and open calls">
-      {error ? (
-        <p role="alert">{error}</p>
-      ) : !data ? (
+      {loading ? (
         <p role="status">Loading news…</p>
       ) : (
         <>
-          {!data.content.length && <p>No published news yet.</p>}
+          {!error && !articles.length && <p>No published news yet.</p>}
           <div className="mt-[calc(51*var(--u))]! mr-[calc(80*var(--u))]! mb-0! ml-[calc(77*var(--u))]! [@media(max-width:768px)]:mx-[24px]! [@media(max-width:768px)]:mt-0!">
-            {data.content.map((article, index) => {
+            {articles.map((article, index) => {
               const href = newsHref(article.slug);
               const image = mediaUrl(article.imageUrl);
               const isFeature =
@@ -98,7 +121,7 @@ export default function PublicNewsList() {
                       </p>
                     )}
                     <h2
-                      className={`text-[length:calc(40*var(--u)-2px)] leading-[1.25] font-bold mb-[calc(26*var(--u))]! [@media(max-width:768px)]:text-[26px] [@media(max-width:768px)]:leading-[1.2] [@media(max-width:768px)]:my-[22px]! [@media(max-width:768px)]:max-w-none ${isFeature ? "mt-[calc(30*var(--u))]!" : "mt-[calc(25*var(--u))]!"} ${index === 0 ? "max-w-[calc(760*var(--u))]" : !isFeature && index === 1 ? "max-w-[calc(650*var(--u))]" : ""} ${!isFeature && index === data.content.length - 1 ? "[@media(min-width:1101px)]:max-w-[calc(800*var(--u))]" : ""}`}
+                      className={`text-[length:calc(40*var(--u)-2px)] leading-[1.25] font-bold mb-[calc(26*var(--u))]! [@media(max-width:768px)]:text-[26px] [@media(max-width:768px)]:leading-[1.2] [@media(max-width:768px)]:my-[22px]! [@media(max-width:768px)]:max-w-none ${isFeature ? "mt-[calc(30*var(--u))]!" : "mt-[calc(25*var(--u))]!"} ${index === 0 ? "max-w-[calc(760*var(--u))]" : !isFeature && index === 1 ? "max-w-[calc(650*var(--u))]" : ""} ${!isFeature && index === articles.length - 1 ? "[@media(min-width:1101px)]:max-w-[calc(800*var(--u))]" : ""}`}
                     >
                       {href ? (
                         <Link
@@ -140,28 +163,7 @@ export default function PublicNewsList() {
               );
             })}
           </div>
-          <nav
-            className="flex justify-center gap-[calc(4*var(--u))] mt-[calc(62*var(--u))]! [@media(max-width:768px)]:mt-[28px]! [@media(max-width:768px)]:gap-0"
-            aria-label="News pages"
-          >
-            <button
-              className="grid place-items-center w-[calc(32*var(--u))] h-[calc(32*var(--u))] [@media(max-width:768px)]:w-[44px] [@media(max-width:768px)]:h-[44px]"
-              disabled={page === 0}
-              onClick={() => setPage(page - 1)}
-            >
-              Previous
-            </button>
-            <span>
-              {data.totalElements ? page + 1 : 0} / {data.totalPages}
-            </span>
-            <button
-              className="grid place-items-center w-[calc(32*var(--u))] h-[calc(32*var(--u))] [@media(max-width:768px)]:w-[44px] [@media(max-width:768px)]:h-[44px]"
-              disabled={page + 1 >= data.totalPages}
-              onClick={() => setPage(page + 1)}
-            >
-              Next
-            </button>
-          </nav>
+          {error && <p role="alert">{error}</p>}
         </>
       )}
     </section>
