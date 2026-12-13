@@ -25,26 +25,11 @@ const readMore =
   "flex items-center gap-[calc(30*var(--u))] uppercase text-[length:calc(20*var(--u))] font-bold mt-auto! self-end min-h-[44px] [@media(min-width:769px)_and_(max-width:1100px)]:text-[14px] [@media(max-width:768px)]:text-[16px] [@media(max-width:768px)]:gap-[20px] [@media(max-width:768px)]:pt-[20px]";
 export default function PublicNewsList() {
   const [page, setPage] = useState(0);
-  const [category, setCategory] = useState("");
   const { data, error } = useApi<Page<PublicNews>>(
-    `/news/public?page=${page}&size=12${category ? `&category=${category}` : ""}`,
+    `/news/public?page=${page}&size=12`,
   );
   return (
     <section className="relative" aria-label="Latest news and open calls">
-      <label>
-        Category{" "}
-        <select
-          value={category}
-          onChange={(e) => {
-            setCategory(e.target.value);
-            setPage(0);
-          }}
-        >
-          <option value="">All news</option>
-          <option value="LATEST_NEWS">Latest news</option>
-          <option value="OPEN_CALL">Open calls</option>
-        </select>
-      </label>
       {error ? (
         <p role="alert">{error}</p>
       ) : !data ? (
