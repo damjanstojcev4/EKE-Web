@@ -17,14 +17,18 @@ const article = {
   imageUrl: null,
   contentJson: '[{"type":"heading","text":"Article details"}]',
 };
-test("public news uses real pagination contracts, generated routes and unavailable states", async ({
+test("public news loads pages automatically and handles generated routes and unavailable states", async ({
   page,
 }) => {
-  await page.route("**/api/news/public?**", (route) =>
-    route.fulfill({
-      json: { content: [article], totalPages: 2, totalElements: 13, number: 0 },
-    }),
-  );
+  const newer = { ...article, id: 2, slug: "newer", title: "Newer story" };
+  await page.route("**/api/news/public?**", (route) => {
+    const params = new URL(route.request().url()).searchParams;
+    const number = Number(params.get("page"));
+    const content = number === 0 ? [newer] : number === 1 ? [article] : [];
+    return route.fulfill({
+      json: { content, totalPages: 2, totalElements: 2, number },
+    });
+  });
   await page.route("**/api/news/slug/unavailable", (route) =>
     route.fulfill({ json: article }),
   );
@@ -32,10 +36,12 @@ test("public news uses real pagination contracts, generated routes and unavailab
   await expect(
     page.getByRole("heading", { name: article.title }),
   ).toBeVisible();
-  const next = page.waitForRequest((r) => r.url().includes("page=1"));
-  await page.getByRole("button", { name: "Next", exact: true }).click();
-  await next;
-  await page.getByRole("link", { name: "Read more", exact: true }).click();
+  const main = page.getByRole("main");
+  await expect(main.getByRole("heading", { name: newer.title })).toBeVisible();
+  await expect(main.getByLabel("Category")).toHaveCount(0);
+  await expect(main.getByRole("button", { name: /^(Next|Previous)$/ })).toHaveCount(0);
+  await main.getByRole("article").filter({ hasText: article.title })
+    .getByRole("link", { name: "Read more", exact: true }).click();
   await expect(
     page.getByRole("heading", { name: "Article details" }),
   ).toBeVisible();
