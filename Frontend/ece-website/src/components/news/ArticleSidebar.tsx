@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
 import { Arrow } from "@/components/ui";
 import { newsHref, type PublicNews } from "@/lib/api/news";
 import { mediaUrl } from "@/lib/api/client";
@@ -18,16 +17,13 @@ export default function ArticleSidebar({
 }: {
   articles: PublicNews[];
 }) {
-  const [expanded, setExpanded] = useState(false);
   return (
-    <aside className={sidebar} aria-label="More news">
+    <aside className={sidebar} aria-label="More news" data-text-reveal="off">
       <div
         id="sidebar-news"
-        className={
-          expanded ? "" : "overflow-hidden [&>article:last-child]:mb-0 [&>article:last-child]:pb-0 [&>article:last-child]:after:hidden [&>article:last-child>p]:mask-b-from-30%"
-        }
+        className="overflow-hidden [&>article:last-child]:mb-0 [&>article:last-child]:pb-0 [&>article:last-child]:after:hidden"
       >
-        {(expanded ? articles : articles.slice(0, 4)).map((article) => (
+        {articles.map((article) => (
           <article className={sidebarCard} key={article.id}>
             {mediaUrl(article.imageUrl) && (
               <Link
@@ -53,30 +49,12 @@ export default function ArticleSidebar({
                 {article.title}
               </Link>
             </h2>
-            <p
-              className={`${sidebarSummary} ${expanded ? "block" : "line-clamp-3"}`}
-            >
+            <p className={`${sidebarSummary} line-clamp-3`}>
               {article.shortDescription}
             </p>
           </article>
         ))}
       </div>
-      {articles.length > 0 && (
-        <button
-          className="flex my-0 mx-auto items-center justify-center w-[44px] h-[44px] [border:0] bg-transparent"
-          type="button"
-          aria-expanded={expanded}
-          aria-controls="sidebar-news"
-          aria-label={
-            expanded ? "Collapse news summaries" : "Show full news summaries"
-          }
-          onClick={() => setExpanded(!expanded)}
-        >
-          <span className={expanded ? "rotate-180" : ""}>
-            <Arrow file="vector12.svg" down />
-          </span>
-        </button>
-      )}
     </aside>
   );
 }

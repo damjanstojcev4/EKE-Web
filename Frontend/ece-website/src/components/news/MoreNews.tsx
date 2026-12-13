@@ -40,10 +40,8 @@ export default function MoreNews({ article }: { article: PublicNews }) {
   const recent = articles.filter((row) => row.id !== article.id);
   const ids = new Set(article.relatedIds?.split(","));
   const selected = recent.filter((row) => ids.has(String(row.id)));
-  const related = selected.length ? selected : recent.slice(0, 4);
-  const others = selected.length
-    ? recent.filter((row) => !ids.has(String(row.id)))
-    : recent.slice(related.length);
+  const related = (selected.length ? selected : recent).slice(0, 3);
+  const others = recent.filter((row) => !related.includes(row));
   return (
     <>
       {related.length > 0 && <ArticleSidebar articles={related} />}
