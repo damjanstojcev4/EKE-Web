@@ -1,6 +1,6 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { useState, useSyncExternalStore } from "react";
 
 const subscribe = (onChange: () => void) => {
   window.addEventListener("popstate", onChange);
@@ -20,11 +20,13 @@ export default function ArticleShare({
   title: string;
   image: string;
 }) {
+  const [notice, setNotice] = useState("");
   const url = useSyncExternalStore(subscribe, getUrl, getServerUrl);
 
   const encodedUrl = encodeURIComponent(url);
   const encodedTitle = encodeURIComponent(title);
-  const media = url ? encodeURIComponent(new URL(image, url).href) : "";
+  const media =
+    url && image ? encodeURIComponent(new URL(image, url).href) : "";
   const links = [
     {
       name: "Facebook",
@@ -85,6 +87,38 @@ export default function ArticleShare({
           />
         </a>
       ))}
+      <button
+        type="button"
+        aria-label="Copy article link"
+        disabled={!url}
+        className="grid size-[max(24px,calc(28*var(--u)))] place-items-center border-0 bg-transparent p-0 max-md:size-9"
+        onClick={async () => {
+          try {
+            await navigator.clipboard.writeText(url);
+            setNotice("Link copied");
+          } catch {
+            setNotice("Copy the address from your browser.");
+          }
+        }}
+      >
+        <svg
+          className="size-full max-md:size-6"
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+        >
+          <circle cx="12" cy="12" r="12" fill="currentColor" />
+          <path
+            d="M10 14l4-4m-4-1 2-2a3.5 3.5 0 0 1 5 5l-2 2m-1 1-2 2a3.5 3.5 0 0 1-5-5l2-2"
+            stroke="white"
+            fill="none"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+          />
+        </svg>
+      </button>
+      <span role="status" className="sr-only">
+        {notice}
+      </span>
     </nav>
   );
 }

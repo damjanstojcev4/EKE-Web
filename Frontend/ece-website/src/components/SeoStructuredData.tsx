@@ -8,7 +8,7 @@ import {
   type SeoPage,
 } from "@/lib/seo";
 import type { Project } from "@/types/project";
-import type { NewsArticle } from "@/types/news";
+import { newsImage, type NewsSeo } from "@/lib/news-seo";
 
 function JsonLd({ value }: { value: unknown }) {
   return (
@@ -118,9 +118,9 @@ export function ProjectStructuredData({ project }: { project: Project }) {
   );
 }
 
-export function NewsStructuredData({ article }: { article: NewsArticle }) {
+export function NewsStructuredData({ article }: { article: NewsSeo }) {
   const url = canonicalUrl(`/news/${article.slug}`);
-  if (!url || !article.details) return null;
+  if (!url) return null;
   return (
     <>
       <BreadcrumbStructuredData
@@ -137,10 +137,7 @@ export function NewsStructuredData({ article }: { article: NewsArticle }) {
           headline: plainText(article.title),
           description: summarize(article.summary),
           datePublished: article.publishedAt,
-          image: socialImage(
-            article.imagePlaceholder ? undefined : article.details.heroImage,
-            seoPages.news.image,
-          ),
+          image: newsImage(article),
           publisher: { "@id": `${canonicalUrl("/")}#organization` },
         }}
       />

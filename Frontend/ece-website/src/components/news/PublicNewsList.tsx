@@ -59,18 +59,30 @@ export default function PublicNewsList() {
               const isFeature =
                 index === 0 ||
                 ["FEATURED", "BIG_STORY"].includes(article.placement || "");
+              const cover = image && (
+                <img
+                  className={
+                    index === 0
+                      ? "w-[calc(1177*var(--u))] h-[calc(507*var(--u))] object-cover rounded-t-[calc(25*var(--u))] [@media(max-width:768px)]:w-full [@media(max-width:768px)]:h-auto [@media(max-width:768px)]:aspect-[1177/507] [@media(max-width:768px)]:rounded-t-[18px]"
+                      : "w-full h-[calc(330*var(--u))] object-cover rounded-t-[calc(24*var(--u))] [@media(max-width:768px)]:h-auto [@media(max-width:768px)]:aspect-[766/330] [@media(max-width:768px)]:rounded-t-[18px]"
+                  }
+                  src={image}
+                  alt={article.imageAlt || ""}
+                />
+              );
               return (
                 <article className={isFeature ? feature : row} key={article.id}>
-                  {image && (
-                    <img
-                      className={
-                        index === 0
-                          ? "w-[calc(1177*var(--u))] h-[calc(507*var(--u))] object-cover rounded-t-[calc(25*var(--u))] [@media(max-width:768px)]:w-full [@media(max-width:768px)]:h-auto [@media(max-width:768px)]:aspect-[1177/507] [@media(max-width:768px)]:rounded-t-[18px]"
-                          : "w-full h-[calc(330*var(--u))] object-cover rounded-t-[calc(24*var(--u))] [@media(max-width:768px)]:h-auto [@media(max-width:768px)]:aspect-[766/330] [@media(max-width:768px)]:rounded-t-[18px]"
-                      }
-                      src={image}
-                      alt={article.imageAlt || ""}
-                    />
+                  {cover && href && isFeature ? (
+                    <Link
+                      href={href}
+                      tabIndex={-1}
+                      aria-hidden="true"
+                      className="block w-fit"
+                    >
+                      {cover}
+                    </Link>
+                  ) : (
+                    cover
                   )}
                   <div
                     className={`flex flex-col items-start ${isFeature ? featureCopy : rowCopy}`}
@@ -104,7 +116,12 @@ export default function PublicNewsList() {
                       className={`text-[length:calc(40*var(--u)-2px)] leading-[1.25] font-bold mb-[calc(26*var(--u))]! [@media(max-width:768px)]:text-[26px] [@media(max-width:768px)]:leading-[1.2] [@media(max-width:768px)]:my-[22px]! [@media(max-width:768px)]:max-w-none ${isFeature ? "mt-[calc(30*var(--u))]!" : "mt-[calc(25*var(--u))]!"} ${index === 0 ? "max-w-[calc(760*var(--u))]" : !isFeature && index === 1 ? "max-w-[calc(650*var(--u))]" : ""} ${!isFeature && index === data.content.length - 1 ? "[@media(min-width:1101px)]:max-w-[calc(800*var(--u))]" : ""}`}
                     >
                       {href ? (
-                        <Link href={href}>{article.title}</Link>
+                        <Link
+                          className="after:absolute after:inset-0"
+                          href={href}
+                        >
+                          {article.title}
+                        </Link>
                       ) : (
                         article.title
                       )}
@@ -114,7 +131,10 @@ export default function PublicNewsList() {
                       {article.emphasis && <strong>{article.emphasis}</strong>}
                     </p>
                     {externalUrl(article.mediaUrl) && (
-                      <a href={externalUrl(article.mediaUrl)}>
+                      <a
+                        className="relative"
+                        href={externalUrl(article.mediaUrl)}
+                      >
                         {article.mediaKind === "AUDIO"
                           ? "Listen to audio"
                           : "Watch video"}
@@ -122,15 +142,13 @@ export default function PublicNewsList() {
                     )}
                     {href ? (
                       <Link
-                        className={`${readMore} ${isFeature ? "pt-[calc(28*var(--u))]" : "pt-[calc(12*var(--u))]"}`}
+                        className={`relative ${readMore} ${isFeature ? "pt-[calc(28*var(--u))]" : "pt-[calc(12*var(--u))]"}`}
                         href={href}
                       >
                         Read more
                       </Link>
                     ) : (
-                      <p className={copyText}>
-                        Article page awaiting the next site update.
-                      </p>
+                      <p className={copyText}>Article unavailable.</p>
                     )}
                   </div>
                 </article>

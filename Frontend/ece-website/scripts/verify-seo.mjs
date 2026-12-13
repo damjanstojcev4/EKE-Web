@@ -3,7 +3,7 @@ import { readFile, readdir, stat } from "node:fs/promises";
 import path from "node:path";
 import { seoPages, titleWithSite } from "../src/lib/seo.ts";
 import { projects } from "../src/data/projects.mock.ts";
-import { newsArticles } from "../src/data/news.mock.ts";
+import newsArticles from "../src/content/news-seo.json" with { type: "json" };
 import { summarize } from "../src/lib/seo.ts";
 
 const root = path.resolve("out");
@@ -112,14 +112,7 @@ async function check(file) {
   }
   if (article) {
     assert.equal(title, titleWithSite(article.title));
-    assert.equal(
-      description,
-      summarize(
-        article.summary ||
-          article.details?.introduction.map((run) => run.text).join("") ||
-          "",
-      ),
-    );
+    assert.equal(description, summarize(article.summary));
     const published = tags.filter(
       (tag) => tag.property === "article:published_time",
     );
@@ -133,6 +126,16 @@ async function check(file) {
   )) {
     const url = new URL(image.content);
     assert.equal(url.origin, base);
+    if (article && /^\/api\/uploads\/news\/[^/]+$/.test(url.pathname)) {
+      assert.ok(
+        [article.heroUrl, article.imageUrl].some(
+          (path) =>
+            path &&
+            decodeURIComponent(path) === decodeURIComponent(url.pathname),
+        ),
+      );
+      continue;
+    }
     const imageFile = path.join(root, decodeURIComponent(url.pathname));
     assert.ok((await stat(imageFile)).size > 0, `${route}: image exists`);
   }
