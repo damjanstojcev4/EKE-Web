@@ -257,7 +257,7 @@ class NewsApiTests {
         addNews("One microsecond later", true, boundary.plusNanos(1000).toString());
         addNews("No timestamp", true, null);
         addNews(null, null, null);
-        assertThat(newsRepository.findTop3ByPublishedTrueAndPublishedAtLessThanEqualOrderByPublishedAtDescIdDesc(boundary))
+        assertThat(newsRepository.findHomepageArticles(boundary, org.springframework.data.domain.PageRequest.of(0, 3)))
                 .extracting(News::getId).containsExactly(eligible.getId());
         assertThat(newsRepository.findPublicNews(boundary)).extracting(News::getId).containsExactly(eligible.getId());
     }

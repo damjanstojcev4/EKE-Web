@@ -166,6 +166,9 @@ public class NewsController {
         if (!Boolean.TRUE.equals(news.getPublished())) {
             return;
         }
+        if ("MEDIA".equals(news.getPlacement()) && (blank(news.getMediaKind()) || blank(news.getMediaUrl()))) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Choose Audio or Video and enter a media URL before publishing");
+        }
         if (blank(news.getTitle()) || blank(news.getShortDescription())
                 || news.getCategory() == null || news.getPublishedAt() == null) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST,

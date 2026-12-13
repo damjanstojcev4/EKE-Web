@@ -96,13 +96,18 @@ test("news links survive refresh and adapt to the viewport", async ({
         fullPage: true,
       });
   }
-  await page.getByRole("button", { name: "Other news page 2" }).click();
+  await expect(
+    page.getByRole("button", { name: /Other news page/ }),
+  ).toHaveCount(0);
+  await expect(
+    page.getByRole("region", { name: "Other news" }).getByRole("link"),
+  ).toHaveCount(9);
   await page
     .getByRole("region", { name: "Other news" })
     .getByRole("link")
     .first()
     .click();
-  await expect(page.locator("main h1")).toHaveText(rows[8].title);
+  await expect(page.locator("main h1")).toHaveText(rows[5].title);
   await page.goto(new URL("?slug=offline", page.url()).href);
   await expect(page.locator("main [role=alert]")).toContainText("try again");
   await page.goto(new URL("?slug=not-published", page.url()).href);

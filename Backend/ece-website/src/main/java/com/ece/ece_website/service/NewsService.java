@@ -26,7 +26,7 @@ public class NewsService {
     }
 
     public List<News> findHomepageNews() {
-        return newsRepository.findTop3ByPublishedTrueAndPublishedAtLessThanEqualOrderByPublishedAtDescIdDesc(Instant.now());
+        return newsRepository.findHomepageArticles(Instant.now(), org.springframework.data.domain.PageRequest.of(0, 3));
     }
 
     public boolean canReadImage(String filename, Authentication authentication) {

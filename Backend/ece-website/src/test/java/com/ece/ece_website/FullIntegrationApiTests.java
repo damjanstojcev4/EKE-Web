@@ -27,6 +27,27 @@ class FullIntegrationApiTests {
  @Autowired TrainingSessionRepository training;
  @BeforeEach void reset() { opportunities.deleteAll(); training.deleteAll(); news.deleteAll(); projects.deleteAll(); }
 
+ @Test void mediaRequiresDestinationAndKindAndDoesNotDisplaceHomepageArticles() throws Exception {
+  for (String[] fields : new String[][] {{"AUDIO", ""}, {"", "https://example.org/audio"}, {"VIDEO", "javascript:invalid"}}) {
+   mvc.perform(multipart("/news").with(user("editor").authorities(()->"ADMIN"))
+    .param("title","Recording").param("shortDescription","Summary").param("instagramUrl","")
+    .param("category","LATEST_NEWS").param("published","true").param("publishedAt","2026-01-01T00:00:00Z")
+    .param("placement","MEDIA").param("mediaKind",fields[0]).param("mediaUrl",fields[1]))
+    .andExpect(status().isBadRequest());
+  }
+  for (String placement : new String[] {"LATEST", "MEDIA", "BIG_STORY"}) {
+   mvc.perform(multipart("/news").with(user("editor").authorities(()->"ADMIN"))
+    .param("title",placement).param("shortDescription","Summary").param("instagramUrl","")
+    .param("category","LATEST_NEWS").param("published","true").param("publishedAt","2026-01-01T00:00:00Z")
+    .param("placement",placement).param("mediaKind","VIDEO").param("mediaUrl","https://example.org/watch"))
+    .andExpect(status().isOk());
+  }
+  mvc.perform(get("/news/homepage")).andExpect(jsonPath("$.length()").value(1))
+   .andExpect(jsonPath("$[0].title").value("LATEST"));
+  mvc.perform(get("/news/public")).andExpect(jsonPath("$.totalElements").value(3))
+   .andExpect(jsonPath("$.content[0].title").value("BIG_STORY"));
+ }
+
  @Test void newsDetailsValidateBlocksSlugsAndPublicPagination() throws Exception {
   String response=mvc.perform(multipart("/news").with(user("editor").authorities(()->"ADMIN"))
    .param("title","Test article").param("slug","test-article").param("shortDescription","Verified summary").param("instagramUrl","")

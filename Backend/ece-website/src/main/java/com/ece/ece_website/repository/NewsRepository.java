@@ -17,7 +17,10 @@ public interface NewsRepository extends JpaRepository<News, Long> {
 
     List<News> findAllByOrderByCreatedAtDesc();
 
-    List<News> findTop3ByPublishedTrueAndPublishedAtLessThanEqualOrderByPublishedAtDescIdDesc(Instant now);
+    @Query("select n from News n where " + PUBLIC_VISIBILITY +
+            " and (n.placement is null or n.placement not in ('MEDIA', 'BIG_STORY'))" +
+            " order by n.publishedAt desc, n.id desc")
+    List<News> findHomepageArticles(Instant now, org.springframework.data.domain.Pageable pageable);
 
     @Query("select n from News n where " + PUBLIC_VISIBILITY + " order by n.publishedAt desc, n.id desc")
     List<News> findPublicNews(Instant now);
