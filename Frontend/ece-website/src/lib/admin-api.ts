@@ -5,7 +5,7 @@ export class ApiError extends Error {
   }
 }
 
-export type AdminIdentity = { username: string; role: string };
+export type AdminIdentity = { id: number; username: string; role: 'ADMIN' | 'SUPER_ADMIN'; temporaryPassword: boolean };
 
 function failure(status: number): string {
   if (status === 401) return "Your session has expired. Please sign in again.";
@@ -25,7 +25,7 @@ async function request(path: string, init: RequestInit): Promise<Response> {
   }
   if (!response.ok) {
     let message = failure(response.status);
-    if (response.status === 400) {
+    if (response.status === 400 || response.status === 409) {
       const details = await response.json().catch(() => null);
       if (typeof details?.message === "string") message = details.message;
     }
@@ -60,7 +60,7 @@ export async function apiRequest<T>(path: string, init: RequestInit = {}): Promi
 
 export async function getCurrentAdmin(): Promise<AdminIdentity> {
   const identity = await apiRequest<AdminIdentity>("/auth/me");
-  if (!identity || identity.role !== "ADMIN" || typeof identity.username !== "string") {
+  if (!identity || (identity.role !== "ADMIN" && identity.role !== "SUPER_ADMIN") || typeof identity.username !== "string") {
     throw new ApiError(403, "An administrator account is required.");
   }
   return identity;

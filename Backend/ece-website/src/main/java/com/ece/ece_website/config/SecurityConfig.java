@@ -16,6 +16,7 @@ import org.springframework.security.web.csrf.CsrfTokenRequestAttributeHandler;
 
 @Configuration
 @EnableWebSecurity
+@org.springframework.boot.autoconfigure.condition.ConditionalOnWebApplication
 @RequiredArgsConstructor
 public class SecurityConfig {
 
@@ -25,6 +26,7 @@ public class SecurityConfig {
         @Bean
         public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
                 http
+                                .logout(logout -> logout.disable())
                                 .cors(cors -> cors.configurationSource(corsConfigurationSource()))
                                 .csrf(csrf -> csrf.csrfTokenRepository(new CookieCsrfTokenRepository())
                                         .csrfTokenRequestHandler(new CsrfTokenRequestAttributeHandler())
@@ -32,6 +34,7 @@ public class SecurityConfig {
                                         .requireCsrfProtectionMatcher(request -> {
                                                 if (
                                                     java.util.Set.of("GET", "HEAD", "OPTIONS").contains(request.getMethod())) return false;
+                                                if ("/auth/authenticate".equals(request.getServletPath())) return true;
                                                 var cookies = request.getCookies();
                                                 return cookies != null && java.util.Arrays.stream(cookies)
                                                         .anyMatch(cookie -> "cookie-auth".equals(cookie.getName()));
@@ -41,9 +44,11 @@ public class SecurityConfig {
                                                 .requestMatchers(
                                                                 org.springframework.web.cors.CorsUtils::isPreFlightRequest)
                                                 .permitAll()
-                                                .requestMatchers("/auth/register").hasAuthority(Role.ADMIN.name())
-                                                .requestMatchers("/auth/me").hasAuthority(Role.ADMIN.name())
-                                                .requestMatchers("/auth/**").permitAll()
+                                                .requestMatchers(HttpMethod.GET, "/auth/csrf").permitAll()
+                                                .requestMatchers(HttpMethod.POST, "/auth/authenticate", "/auth/logout").permitAll()
+                                                .requestMatchers("/auth/me", "/auth/password").hasAnyAuthority("ADMIN", "CHANGE_PASSWORD")
+                                                .requestMatchers("/auth/admins/**").hasAuthority("SUPER_ADMIN")
+                                                .requestMatchers("/auth/**").denyAll()
                                                 .requestMatchers("/error").permitAll()
                                                 .requestMatchers("/opportunities/admin/**", "/training/admin/**").hasAuthority(Role.ADMIN.name())
                                                 .requestMatchers(HttpMethod.GET, "/opportunities/public", "/opportunities/slug/**", "/training/sessions", "/training/slug/**").permitAll()
@@ -57,8 +62,8 @@ public class SecurityConfig {
                                                 .requestMatchers(HttpMethod.HEAD, "/uploads/news/**").permitAll()
                                                 .requestMatchers("/h2-console/**").denyAll()
                                                 .requestMatchers("/test/public").permitAll()
-                                                .requestMatchers("/test/secure").authenticated()
-                                                .anyRequest().authenticated())
+                                                .requestMatchers("/test/secure").hasAuthority("ADMIN")
+                                                .anyRequest().hasAuthority("ADMIN"))
                                 .sessionManagement(session -> session
                                                 .sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                                 .exceptionHandling(errors -> errors.authenticationEntryPoint((request, response, exception) -> response.sendError(401)))
@@ -71,7 +76,7 @@ public class SecurityConfig {
         @Bean
         public org.springframework.web.cors.CorsConfigurationSource corsConfigurationSource() {
                 org.springframework.web.cors.CorsConfiguration configuration = new org.springframework.web.cors.CorsConfiguration();
-                configuration.setAllowedOrigins(java.util.List.of("http://localhost:5173"));
+                configuration.setAllowedOrigins(java.util.List.of());
                 configuration.setAllowedMethods(java.util.List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
                 configuration.setAllowedHeaders(java.util.List.of("Authorization", "Content-Type", "X-Requested-With",
                                 "Accept", "Origin", "Access-Control-Request-Method", "Access-Control-Request-Headers"));

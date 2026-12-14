@@ -1,3 +1,4 @@
+import { bootstrap, changeInitialPassword } from "./admin-qa.mjs";
 // Disposable local integration test. Never accepts a remote API or persistent database.
 import { chromium, expect, request } from '@playwright/test';
 import { spawn } from 'node:child_process';
@@ -23,17 +24,17 @@ const frontendPort = await freePort();
 const username = 'local-editor';
 const password = randomBytes(24).toString('hex');
 const origin = `http://127.0.0.1:${frontendPort}`;
-const backend = spawn('java', ['-jar', jar], {
-  cwd: scratch, windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'],
-  env: {
+const env = {
     ...process.env, SERVER_ADDRESS: '127.0.0.1', SERVER_PORT: String(backendPort),
-    SPRING_DATASOURCE_URL: 'jdbc:h2:mem:news_qa;DB_CLOSE_DELAY=-1',
+    SPRING_DATASOURCE_URL: `jdbc:h2:file:${path.join(scratch,"local").replaceAll("\\","/")}`,
     SPRING_DATASOURCE_USERNAME: 'sa', SPRING_DATASOURCE_PASSWORD: '',
-    SPRING_JPA_HIBERNATE_DDL_AUTO: 'create-drop', SPRING_H2_CONSOLE_ENABLED: 'false',
+    SPRING_JPA_HIBERNATE_DDL_AUTO: 'validate', SPRING_H2_CONSOLE_ENABLED: 'false',
     SPRING_MAIL_HOST: '127.0.0.1', SPRING_MAIL_PORT: '9', MAIL_PASSWORD: 'local-only',
     APP_JWT_SECRET: randomBytes(48).toString('base64'), APP_AUTH_COOKIE_SECURE: 'false',
-    APP_BOOTSTRAP_ADMIN_USERNAME: username, APP_BOOTSTRAP_ADMIN_PASSWORD: password,
-  },
+};
+bootstrap(jar, scratch, env, username, password);
+const backend = spawn('java', ['-jar', jar], {
+  cwd: scratch, windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'], env
 });
 // Drain without printing configuration, tokens or credentials.
 backend.stdout.resume(); backend.stderr.resume();
@@ -62,6 +63,7 @@ try {
   await page.getByLabel('Password', { exact: true }).fill(password);
   await page.getByRole('button', { name: 'Sign in', exact: true }).click();
   await expect(page).toHaveURL(/\/admin\//);
+  await changeInitialPassword(page, username, password);
   await page.getByRole('button', { name: 'Add news', exact: true }).click();
   await page.getByLabel('Title *', { exact: true }).fill('Local integration article');
   await page.getByLabel('Summary / excerpt').fill('Disposable local article summary');

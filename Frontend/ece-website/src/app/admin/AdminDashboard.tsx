@@ -14,6 +14,8 @@ import { ApiError, apiRequest, getCurrentAdmin, logout } from "@/lib/admin-api";
 import { formatGrantInput, grantForApi, grantFromApi } from "@/lib/project-format";
 import ProjectLogos from "./ProjectLogos";
 import ProjectMultiSelect, { selectedValues } from "./ProjectMultiSelect";
+import { AdminUsers, PasswordChange } from "./AdminUsers";
+import type { AdminIdentity } from "@/lib/admin-api";
 import SessionAdmin from "./SessionAdmin";
 import s from "./admin.module.css";
 import {
@@ -24,7 +26,7 @@ import {
   type Publication,
 } from "@/lib/news-publication";
 
-type Section = "projects" | "news" | "opportunities" | "training";
+type Section = "projects" | "news" | "opportunities" | "training" | "users" | "password";
 type Entry = {
   background: string;
   objectives: string;
@@ -221,7 +223,7 @@ function Icon({ name }: { name: string }) {
 
 export default function AdminDashboard() {
   const router = useRouter();
-  const [admin, setAdmin] = useState<{ username: string; role: string } | null>(
+  const [admin, setAdmin] = useState<AdminIdentity | null>(
     null,
   );
   const [access, setAccess] = useState<
@@ -299,7 +301,7 @@ export default function AdminDashboard() {
       const user = await getCurrentAdmin();
       setAdmin(user);
       setAccess("ready");
-      await loadContent();
+      if (!user.temporaryPassword) await loadContent();
     } catch (cause) {
       if (!(
         cause instanceof ApiError &&
@@ -629,7 +631,7 @@ export default function AdminDashboard() {
         ? "News"
         : section === "opportunities"
           ? "Opportunities"
-          : "Training";
+          : section === "users" ? "Administrators" : section === "password" ? "Password" : "Training";
 
   if (access !== "ready")
     return (
@@ -676,6 +678,14 @@ export default function AdminDashboard() {
       </main>
     );
 
+  if (admin?.temporaryPassword) return <main className={s.shell}>
+    <div className={s.main}>
+      <PasswordChange onError={handleError} />
+      {error && <p role="alert" className={s.error}>{error}</p>}
+      <button className={s.secondary} onClick={signOut}>Sign out</button>
+    </div>
+  </main>;
+
   return (
     <div className={s.shell} data-text-reveal="off">
       <a className={s.skip} href="#admin-content">
@@ -711,6 +721,8 @@ export default function AdminDashboard() {
               </button>
             ),
           )}
+          {admin?.role === "SUPER_ADMIN" && <button disabled={busy} className={section === "users" ? s.active : ""} onClick={() => navigate("users")}>Administrators</button>}
+          <button disabled={busy} className={section === "password" ? s.active : ""} onClick={() => navigate("password")}>Change password</button>
         </nav>
         <div className={s.sidebarBottom}>
           <div className={s.previewCard}>
@@ -724,7 +736,7 @@ export default function AdminDashboard() {
             <span>EK</span>
             <div>
               {admin?.username}
-              <small>Administrator</small>
+              <small>{admin?.role === "SUPER_ADMIN" ? "Super Admin" : "Administrator"}</small>
             </div>
           </div>
         </div>
@@ -744,7 +756,10 @@ export default function AdminDashboard() {
           </button>
         </header>
         <main id="admin-content" className={s.main}>
-          {section === "opportunities" || section === "training" ? (
+          {section === "users" && admin?.role === "SUPER_ADMIN" ? (
+            <AdminUsers actor={admin} onError={handleError} />
+          ) : section === "password" ? <PasswordChange onError={handleError} /> :
+          section === "opportunities" || section === "training" ? (
             <SessionAdmin
               key={section}
               module={section}

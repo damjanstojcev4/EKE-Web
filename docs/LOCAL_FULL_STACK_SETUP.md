@@ -43,8 +43,6 @@ as the working directory. Configure these **process-local** variables:
 | SPRING_H2_CONSOLE_ENABLED | `false` |
 | APP_JWT_SECRET | Base64 of at least 32 cryptographically random bytes; keep stable across local restarts |
 | APP_AUTH_COOKIE_SECURE | `false` for loopback HTTP only |
-| APP_BOOTSTRAP_ADMIN_USERNAME | Your chosen trusted local administrator |
-| APP_BOOTSTRAP_ADMIN_PASSWORD | Unique local password, 12–72 characters |
 | MAIL_PASSWORD | Local placeholder required by existing configuration; do not invoke messages POST |
 
 Generate the signing key directly into a process environment variable, never into
@@ -56,9 +54,8 @@ $keyBytes = [byte[]]::new(48)
 $env:APP_JWT_SECRET = [Convert]::ToBase64String($keyBytes)
 ```
 
-Bootstrap runs only when no ADMIN exists. Remove bootstrap credentials from the
-process environment after provisioning. It never replaces or repairs an existing
-account. Keep the JWT key private; do not document or print it.
+Run the offline command once before starting the server. See [administrator access](ADMIN_ACCESS.md).
+Switch to validate immediately after initializing a fresh database. Keep the JWT key private.
 
 From the frontend directory, set `API_PROXY_TARGET=http://127.0.0.1:18081` and run
 `npm run dev`, or `npm start` after a build. Open `http://127.0.0.1:3100/login/`.

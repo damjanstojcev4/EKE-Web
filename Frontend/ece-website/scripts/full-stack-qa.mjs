@@ -1,3 +1,4 @@
+import { bootstrap, changeInitialPassword } from "./admin-qa.mjs";
 // Opt-in local-only end-to-end check. Fresh file H2, random credentials, no remote targets.
 import { chromium, expect, request } from "@playwright/test";
 import { spawn } from "node:child_process";
@@ -37,8 +38,6 @@ const env = {
   MAIL_PASSWORD: "local-only",
   APP_JWT_SECRET: randomBytes(48).toString("base64"),
   APP_AUTH_COOKIE_SECURE: "false",
-  APP_BOOTSTRAP_ADMIN_USERNAME: username,
-  APP_BOOTSTRAP_ADMIN_PASSWORD: password,
 };
 function startBackend(mode) {
   const p = spawn("java", ["-jar", jar], {
@@ -51,7 +50,8 @@ function startBackend(mode) {
   p.stderr.resume();
   return p;
 }
-let backend = startBackend("create");
+bootstrap(jar, scratch, env, username, password);
+let backend = startBackend("validate");
 const server = spawn(process.execPath, ["scripts/serve.mjs"], {
   cwd: frontend,
   windowsHide: true,
@@ -100,6 +100,24 @@ try {
   await page.getByLabel("Password", { exact: true }).fill(password);
   await page.getByRole("button", { name: "Sign in", exact: true }).click();
   await expect(page).toHaveURL(/\/admin\//);
+  await changeInitialPassword(page, username, password);
+  await page.getByRole("button", { name:"Administrators", exact:true }).click();
+  await page.getByRole("button", {name:"Add administrator"}).click();
+  await page.locator('[name=username]').fill("qa-editor");
+  await page.locator('[name=password]').fill(randomBytes(24).toString("hex"));
+  const saveAccount = () => page.getByRole("button",{name:"Save changes"}).click();
+  await saveAccount();
+  await expect(page.getByText("qa-editor",{exact:true})).toBeVisible();
+  await page.getByRole("button",{name:"Edit",exact:true}).click();
+  await page.locator('[name=role]').selectOption("SUPER_ADMIN");
+  await page.locator('[name=active]').selectOption("false");
+  await saveAccount();
+  await expect(page.getByText("Inactive",{exact:true})).toBeVisible();
+  await page.getByRole("button",{name:"Reset password"}).click();
+  await page.locator('[name=password]').fill(randomBytes(24).toString("hex"));
+  await saveAccount();
+  await expect(page.getByText("Saved changes for qa-editor.")).toBeVisible();
+  await page.getByRole("navigation",{name:"Admin navigation"}).getByRole("button",{name:/News/}).click();
   async function write(url, options = {}) {
     const csrf = await (
       await context.request.get(`${origin}/api/auth/csrf`)

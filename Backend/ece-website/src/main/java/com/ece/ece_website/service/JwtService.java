@@ -6,7 +6,7 @@ import io.jsonwebtoken.SignatureAlgorithm;
 import io.jsonwebtoken.io.Decoders;
 import io.jsonwebtoken.security.Keys;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.security.core.userdetails.UserDetails;
+import com.ece.ece_website.entity.Admin;
 import org.springframework.stereotype.Service;
 import java.security.Key;
 import java.util.Date;
@@ -34,19 +34,22 @@ public class JwtService {
         return claimsResolver.apply(extractAllClaims(token));
     }
 
-    public String generateToken(UserDetails userDetails) {
+    public String generateToken(Admin userDetails) {
         return generateToken(new HashMap<>(), userDetails);
     }
 
-    public String generateToken(Map<String, Object> claims, UserDetails userDetails) {
+    public String generateToken(Map<String, Object> claims, Admin userDetails) {
         return Jwts.builder().setClaims(claims).setSubject(userDetails.getUsername())
+            .claim("uid", userDetails.getId()).claim("version", userDetails.getVersion())
             .setIssuedAt(new Date()).setExpiration(new Date(System.currentTimeMillis() + 4 * 60 * 60 * 1000L))
             .signWith(signingKey, SignatureAlgorithm.HS256).compact();
     }
 
-    public boolean isTokenValid(String token, UserDetails userDetails) {
+    public boolean isTokenValid(String token, Admin userDetails) {
         Claims claims = extractAllClaims(token);
-        return claims.getSubject().equals(userDetails.getUsername()) && claims.getExpiration().after(new Date());
+        return userDetails.isEnabled() && userDetails.getId().equals(claims.get("uid", Integer.class))
+            && Long.valueOf(userDetails.getVersion()).equals(claims.get("version", Long.class))
+            && claims.getExpiration() != null && claims.getSubject().equals(userDetails.getUsername()) && claims.getExpiration().after(new Date());
     }
 
     private Claims extractAllClaims(String token) {
