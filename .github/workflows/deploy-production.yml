@@ -1,8 +1,14 @@
-name: Deploy production (inactive until cutover)
+name: Deploy production
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
-# At the reviewed cutover, add push: branches: [main] and replace the
-# literal false below. Retire legacy frontend.yaml/backend.yaml FIRST.
+    inputs:
+      components:
+        description: Components to release
+        type: choice
+        options: [combined, frontend, backend]
+        default: combined
 permissions:
   contents: read
 concurrency:
@@ -10,35 +16,48 @@ concurrency:
   cancel-in-progress: false
 jobs:
   checks:
-    if: ${{ false }}
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || github.event_name == 'push' && vars.PRODUCTION_AUTO_DEPLOY_ENABLED == 'true')
     uses: ./.github/workflows/ci.yml
     with:
       publish: true
-      existing_site_url: ${{ vars.PRODUCTION_EXISTING_SITE_URL }}
+      existing_site_url: https://ekebitola.org
+      seo_environment: production
   deploy:
     needs: checks
-    if: github.ref == 'refs/heads/main' && vars.PRODUCTION_PIPELINE_ENABLED == 'true'
+    # Keep this literal interlock until separately authorized after the cutover review.
+    if: ${{ false && github.ref == 'refs/heads/main' && vars.PRODUCTION_PIPELINE_ENABLED == 'true' && (github.event_name == 'workflow_dispatch' || github.event_name == 'push' && vars.PRODUCTION_AUTO_DEPLOY_ENABLED == 'true') }}
     environment: production
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    env:
-      DEPLOY_ENV: production
-      DEPLOY_HOST: ${{ secrets.PRODUCTION_HOST }}
-      DEPLOY_USER: ${{ secrets.PRODUCTION_USER }}
-      DEPLOY_SSH_KEY: ${{ secrets.PRODUCTION_SSH_KEY }}
-      DEPLOY_KNOWN_HOSTS: ${{ secrets.PRODUCTION_KNOWN_HOSTS }}
-      FRONTEND_URL: ${{ vars.PRODUCTION_FRONTEND_URL }}
-      BACKEND_ENABLED: ${{ vars.PRODUCTION_BACKEND_ENABLED }}
-      INFRA_READY: ${{ vars.PRODUCTION_INFRA_READY }}
     steps:
       - uses: actions/checkout@v4
+      - name: Reject stale main revisions and historical runs
+        shell: bash
+        run: |
+          test "$GITHUB_RUN_ATTEMPT" = 1
+          main=$(git ls-remote --exit-code origin refs/heads/main)
+          test "$main" = "$GITHUB_SHA"$'\trefs/heads/main'
       - uses: actions/download-artifact@v4
+        if: inputs.components != 'backend'
         with:
           name: frontend
           path: frontend-artifact
       - uses: actions/download-artifact@v4
+        if: inputs.components != 'frontend'
         with:
           name: backend
           path: backend-artifact
       - name: Deploy approved releases with health checks
+        env:
+          DEPLOY_ENV: production
+          DEPLOY_HOST: ${{ secrets.PRODUCTION_HOST }}
+          DEPLOY_USER: ${{ secrets.PRODUCTION_USER }}
+          DEPLOY_SSH_KEY: ${{ secrets.PRODUCTION_SSH_KEY }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.PRODUCTION_KNOWN_HOSTS }}
+          FRONTEND_URL: https://ekebitola.org
+          PIPELINE_ENABLED: ${{ vars.PRODUCTION_PIPELINE_ENABLED }}
+          PRODUCTION_AUTO_DEPLOY_ENABLED: ${{ vars.PRODUCTION_AUTO_DEPLOY_ENABLED }}
+          PRODUCTION_COMPONENTS: ${{ inputs.components || 'combined' }}
+          BACKEND_ENABLED: ${{ vars.PRODUCTION_BACKEND_ENABLED }}
+          INFRA_READY: ${{ vars.PRODUCTION_INFRA_READY }}
         run: bash deploy/release.sh frontend-artifact backend-artifact

@@ -195,6 +195,10 @@ async function walk(dir) {
 
 // Establish the build's indexing mode before walking other pages.
 await check(path.join(root, "index.html"));
+if (process.env.SEO_ENVIRONMENT === "production") {
+  assert.equal(production, true, "production homepage must be indexable");
+  assert.equal(base, new URL(process.env.PRODUCTION_SITE_URL).origin);
+}
 count = 0;
 await walk(root);
 const robots = await readFile(path.join(root, "robots.txt"), "utf8");

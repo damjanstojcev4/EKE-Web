@@ -15,7 +15,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   checks:
-    if: github.ref == 'refs/heads/staging'
+    if: github.ref == 'refs/heads/staging' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     uses: ./.github/workflows/ci.yml
     with:
       publish: true
@@ -26,25 +26,32 @@ jobs:
     environment: staging
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    env:
-      DEPLOY_ENV: staging
-      DEPLOY_HOST: ${{ secrets.STAGING_HOST }}
-      DEPLOY_USER: ${{ secrets.STAGING_USER }}
-      DEPLOY_SSH_KEY: ${{ secrets.STAGING_SSH_KEY }}
-      DEPLOY_KNOWN_HOSTS: ${{ secrets.STAGING_KNOWN_HOSTS }}
-      FRONTEND_URL: ${{ vars.STAGING_FRONTEND_URL }}
-      BACKEND_ENABLED: ${{ vars.STAGING_BACKEND_ENABLED }}
-      BACKEND_REQUESTED: ${{ github.event_name == 'workflow_dispatch' && inputs.deploy_backend }}
-      INFRA_READY: ${{ vars.STAGING_INFRA_READY }}
     steps:
       - uses: actions/checkout@v4
+      - name: Require a fresh run for the current staging tip
+        shell: bash
+        run: |
+          test "$GITHUB_RUN_ATTEMPT" = 1
+          staging=$(git ls-remote --exit-code origin refs/heads/staging)
+          test "$staging" = "$GITHUB_SHA"$'\trefs/heads/staging'
       - uses: actions/download-artifact@v4
         with:
           name: frontend
           path: frontend-artifact
       - uses: actions/download-artifact@v4
+        if: github.event_name == 'push' || inputs.deploy_backend
         with:
           name: backend
           path: backend-artifact
       - name: Deploy isolated releases with health checks
+        env:
+          DEPLOY_ENV: staging
+          DEPLOY_HOST: ${{ secrets.STAGING_HOST }}
+          DEPLOY_USER: ${{ secrets.STAGING_USER }}
+          DEPLOY_SSH_KEY: ${{ secrets.STAGING_SSH_KEY }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.STAGING_KNOWN_HOSTS }}
+          FRONTEND_URL: ${{ vars.STAGING_FRONTEND_URL }}
+          BACKEND_ENABLED: ${{ vars.STAGING_BACKEND_ENABLED }}
+          BACKEND_REQUESTED: ${{ inputs.deploy_backend }}
+          INFRA_READY: ${{ vars.STAGING_INFRA_READY }}
         run: bash deploy/release.sh frontend-artifact backend-artifact

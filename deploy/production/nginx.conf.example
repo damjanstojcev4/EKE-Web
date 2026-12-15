@@ -1,0 +1,26 @@
+# Merge into the existing canonical TLS vhost only at the approved cutover.
+# Preserve its certificate, ACME, TLS policy and existing approved redirects.
+server {
+    listen 80;
+    listen [::]:80;
+    server_name ekebitola.org www.ekebitola.org;
+    return 301 https://ekebitola.org$request_uri;
+}
+server {
+    listen 443 ssl;
+    listen [::]:443 ssl;
+    server_name www.ekebitola.org;
+    ssl_certificate /etc/letsencrypt/live/ekebitola.org/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/ekebitola.org/privkey.pem;
+    return 301 https://ekebitola.org$request_uri;
+}
+server {
+    listen 443 ssl;
+    listen [::]:443 ssl;
+    server_name ekebitola.org;
+    ssl_certificate /etc/letsencrypt/live/ekebitola.org/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/ekebitola.org/privkey.pem;
+    root /srv/eke-production/current;
+    index index.html;
+    include /etc/nginx/snippets/eke-production-application.conf;
+}
