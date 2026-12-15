@@ -2,33 +2,25 @@
 
 ## Branches and review
 
-Feature branch → PR → staging → client approval → PR → main → production.
+Feature or fix branch → PR → staging deployment → testing and client approval →
+PR from `staging` to `main` → automatic production deployment after cutover.
 
-Keep feat/nextjs-migration and historical branches. staging starts from the reviewed
-migration including updated WebP images and content cleanup. The CI/CD foundation
-is developed on chore/eke-cicd-pipeline. Do not merge into main during setup.
-
-Future work starts from an up-to-date staging branch in a clean worktree. Do not
-switch the original checkout while it contains local work. After this foundation
-is merged and CI is green:
+Start future changes from an up-to-date staging branch in a clean worktree.
 
 ```sh
 git fetch origin
 git worktree add -b feat/backend-improvements ../eke-backend-improvements origin/staging
 ```
 
-Open backend PRs against staging. No backend feature branch is created by this setup.
+Open feature and fix PRs against `staging`.
 
 ## Workflows
 
 | File | Trigger | Behavior |
 | --- | --- | --- |
 | ci.yml | PR targeting staging/main; reusable call | Node 22 lint/typecheck/static build; Java 17 Maven verify with in-memory H2 |
-| nextjs-staging.yml | migration branch push | Checks only; no deployment |
-| deploy-staging.yml | staging push or manual run on staging | Checks always; backend requires activation gates and an explicit manual input |
-| deploy-production.yml | manual only | Literal-disabled checks make deployment unreachable until reviewed cutover |
-| frontend.yaml | main frontend push/PR/manual | Existing Vite production deployment; unchanged |
-| backend.yaml | main backend push/PR/manual | Existing backend production deployment; unchanged |
+| deploy-staging.yml | staging push or manual run on staging | Pushes select combined evaluation after CI. Manual recovery can select frontend only. Backend restart requires changed deployed source. |
+| deploy-production.yml | main push after cutover or manual run on main | Main push evaluation requires the automatic gate. The literal interlock currently disables deployment. |
 
 PR CI has read-only repository permission, no deployment environment/secrets and no
 deployment jobs. Maven tests use an isolated in-memory database and unreachable mail
@@ -38,53 +30,18 @@ cancel-in-progress false; a remote flock also prevents overlapping activation.
 GitHub may replace an older pending run with a newer one: only validated releases
 activate, and backend comparison is against the last deployed source tree.
 
-The legacy frontend copies dist/ to /usr/share/nginx/html and removes its old
-contents. Next.js uses out/. On a shared VPS, confirm the effective backend workflow
-on main is manual-only and scoped to eke-production-backend.service. Leave its
-state alone and exclude older workflow reruns that used global Java termination.
+The final handoff covers the GitHub checklist, legacy retirement, approval gates
+and controlled cutover. [Final CI/CD handoff](FINAL_CICD_HANDOFF.md)
 
 ## GitHub configuration (operator setup required)
 
-Create environments named staging and production. Restrict staging deployments
-to staging and production deployments to main. Require a production reviewer and
-prevent self-approval where your GitHub plan supports it. Keep environment secrets
-out of repository files. Enable branch protection/rulesets on staging and main:
-
-- Require PRs and at least one review; main additionally requires recorded client approval.
-- Require CI checks named Frontend checks, Backend checks and Deployment safety checks from the PR CI run
-  (select the actual emitted check names in GitHub after the first run).
-- Require current branch checks, resolved conversations, and block force pushes/deletion.
-- Keep feature branches after merging when history must remain available.
-
-Use the following repository variables (job gates/build inputs must be available
-before the environment job starts):
-
-| Variable | Initial value |
-| --- | --- |
-| STAGING_PIPELINE_ENABLED | false |
-| PRODUCTION_PIPELINE_ENABLED | false |
-| STAGING_EXISTING_SITE_URL | reviewed legacy-site URL, or empty if fallback links are intentionally omitted |
-| PRODUCTION_EXISTING_SITE_URL | reviewed URL after cutover |
-
-Environment-scoped secrets (prefix STAGING in staging, PRODUCTION in production):
-PREFIX_HOST, PREFIX_USER, PREFIX_SSH_KEY, PREFIX_KNOWN_HOSTS.
-Use a dedicated non-root account and a separate SSH key for each environment.
-KNOWN_HOSTS must be verified out-of-band; never trust a blind ssh-keyscan.
-
-Environment variables:
-PREFIX_INFRA_READY=false until reviewed;
-PREFIX_FRONTEND_URL=https://the-confirmed-host (origin only, no trailing slash);
-PREFIX_BACKEND_ENABLED=false until the isolated service, database and application
-security are ready. Existing STAGING_DEPLOY_ENABLED is ignored.
-
-GitHub settings have not been configured by these files.
-See [GitHub environments](https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments)
-and [reusable workflows](https://docs.github.com/en/actions/how-tos/reuse-automations/reuse-workflows).
+Configure both protected branches and their deployment environments from the
+authoritative checklist. [GitHub configuration checklist](FINAL_CICD_HANDOFF.md#github-configuration-checklist)
 
 ## Staging infrastructure
 
-No server or DNS changes are performed by repository setup. Confirm host, domain,
-TLS, access controls and resource capacity first. preview.eke.mk is only a proposal.
+The current staging origin is `https://preview.ekebitola.org`. Verify its TLS,
+access controls and capacity before making an infrastructure change.
 
 Provision /srv/eke-staging/{incoming,releases} and /srv/eke-staging-backend/{releases,data,uploads}
 as real directories, not symlinks. The deploy user must have no production write
@@ -120,12 +77,12 @@ successfully with the same release marker.
    [migration runbook](../deploy/staging/migrations/README.md). Use synthetic or
    existing staging data. Keep application startup on `ddl-auto=validate`.
 5. Follow [the staging public proxy checks](#staging-public-proxy-checks).
-6. In GitHub, verify the staging environment and pinned SSH host key, set
-   `STAGING_FRONTEND_URL` to the staging HTTPS origin, and confirm
-   `STAGING_INFRA_READY=true` and `STAGING_PIPELINE_ENABLED=true` after review.
-   Only with separate approval set `STAGING_BACKEND_ENABLED=true` and manually
-   run **Deploy staging** on `staging` with **Activate the staging backend**
-   selected. Staging pushes continue to deploy the frontend independently.
+6. In GitHub, verify the staging environment and pinned SSH host key and set
+   `STAGING_FRONTEND_URL` to the staging HTTPS origin. Enable the staging gates
+   after reviewing infrastructure and schema readiness. A fresh manual
+   **Deploy staging** run on `staging` can select **Activate the staging backend**.
+   Subsequent pushes automatically consider backend changes and advance the frontend
+   when checks and readiness pass.
 7. Verify `systemctl status eke-staging-backend.service` and `ss -ltnp 'sport = :18081'`.
    Require HTTP 200 at `http://127.0.0.1:18081/api/projects/` and from
    `/api/projects/` and `/api/news/homepage` on the staging HTTPS origin. In the
@@ -297,24 +254,20 @@ sudo -n -l -U eke-staging -- /usr/bin/systemctl daemon-reload
 
 ### Staging public proxy checks
 
-Use the route allowlist from `deploy/staging/nginx.conf.example` in the staging
-HTTPS vhost. Preserve `/api/` and forward to loopback port 18081. Allow GET/HEAD
-at Nginx for the project list, title, recent and UUID lookups, the homepage news
-feed, and single-file reads from `uploads/news`, `uploads/images` and `uploads/pdf`.
-Spring decides whether to serve a HEAD request and checks news image visibility.
-Keep uploads behind Spring and keep `/api/auth`, `/api/admin`, `/api/messages`,
-other news routes, and the H2 console out of the proxy. The app still has a default
-admin bootstrap, hardcoded JWT signing material and anonymous message routes.
-Check the effective staging vhost for broader API proxy rules and run `nginx -t`
-before an approved reload. Any staging access control must allow the VPS health
-requests to the explicitly allowed paths.
+Reuse the reviewed staging HTTPS vhost and its route allowlist in
+`deploy/staging/eke-staging-api-routes.conf`. The loopback upstream is port 18081.
+The allowlist covers named public reads, same-origin authentication, authorized
+admin actions and the contact relay. Spring enforces authentication, CSRF and
+publication of media. Keep uploads behind Spring and direct H2 Console,
+registration and legacy message endpoints outside the proxy. Check the effective
+vhost before an approved reload. Staging access control must allow VPS readiness
+requests for the published routes.
 
 After separately approved activation, verify HTTP 200 on `GET /api/projects/`
 and `GET /api/news/homepage` and test a known public upload and an unpublished
-news image. Verify the vhost returns 404 on `/api/auth/authenticate`, `/api/admin`,
-`/api/messages`, `/api/news` and `/api/h2-console/`. Read-method access logs and
-the effective `limit_except GET` configuration can verify the write boundary
-without submitting a mutation to the staging application.
+news image. Verify blocked routes such as `/api/auth/register`, `/api/messages`
+and `/api/h2-console/` return 404 and check authentication and route methods
+against the reviewed allowlist.
 
 ## Releases and rollback
 
@@ -342,24 +295,7 @@ manual and must protect current, the previous release and database backups.
 
 ## Controlled production cutover (not authorized by setup)
 
-1. Obtain client approval of staging and a reviewed main PR. Back up current
-   frontend, backend, database and uploads; rehearse restoration.
-2. With explicit production approval, retire legacy frontend.yaml/backend.yaml
-   deployment triggers BEFORE merging Next.js into main. Do not let the legacy
-   Vite deployment or killall workflow run during cutover.
-3. Provision independent /srv/eke-production/{incoming,releases} and
-   /srv/eke-production-backend/{releases,data,uploads}, dedicated service port 18082,
-   production secrets/runtime configuration and exact-unit sudo permissions.
-   Existing ~/eke data/uploads and database migration require a reviewed plan.
-4. Review routing/TLS and first cutover separately. Existing production backend
-   may stay in place while PRODUCTION_BACKEND_ENABLED=false; confirm API routing.
-   New scripts never write /usr/share/nginx/html or ~/eke.
-5. In the approved workflow change remove literal false on production checks,
-   replace it with a main + PRODUCTION_PIPELINE_ENABLED guard and add push main.
-   Keep environment reviewer approval, environment readiness and branch checks.
-6. Activate gates and perform the controlled first release; verify public pages,
-   APIs, auth, contact mail, uploads, database and rollback. Only then permit
-   routine approved staging→main merges to deploy automatically.
-
-Automatic production deployment is intentionally unavailable until this cutover.
-No settings, server services, DNS, production data or running site were changed.
+Follow the [first production cutover checklist](FINAL_CICD_HANDOFF.md#first-production-cutover-checklist). The
+legacy and managed units share a name. Install the managed unit only after the
+approved stop of the legacy process. Keep the deployment interlock in place until
+separate enablement approval and use a fresh manual dispatch for release.
