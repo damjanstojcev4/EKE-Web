@@ -77,14 +77,30 @@ public class AdminService {
                 .orElseThrow(() -> new ResponseStatusException(UNAUTHORIZED));
     }
 
-    public View manage(Admin principal, Integer id, Details details, String password) {
-        var accounts = repository.lockAccounts();
+    private Admin managementActor(List<Admin> accounts, Admin principal, Integer id) {
         var actor = current(accounts, principal);
         if (actor.getRole() != Role.SUPER_ADMIN || actor.isTemporaryPassword() || actor.getId().equals(id))
             throw new ResponseStatusException(FORBIDDEN);
-        Admin target = id == null ? null : accounts.stream()
-            .filter(a -> id.equals(a.getId()) && a.getRole() != Role.USER).findFirst()
+        return actor;
+    }
+
+    private Admin managedAccount(List<Admin> accounts, int id) {
+        return accounts.stream()
+            .filter(a -> id == a.getId() && a.getRole() != Role.USER).findFirst()
             .orElseThrow(() -> new ResponseStatusException(NOT_FOUND));
+    }
+
+    public void delete(Admin principal, int id) {
+        var accounts = repository.lockAccounts();
+        var actor = managementActor(accounts, principal, id);
+        repository.delete(managedAccount(accounts, id));
+        log.info("Admin actor={} deleted account id={}", actor.getId(), id);
+    }
+
+    public View manage(Admin principal, Integer id, Details details, String password) {
+        var accounts = repository.lockAccounts();
+        var actor = managementActor(accounts, principal, id);
+        Admin target = id == null ? null : managedAccount(accounts, id);
         if (details != null) {
             validateName(details.username());
             if (details.role() == null || details.role() == Role.USER || details.active() == null)

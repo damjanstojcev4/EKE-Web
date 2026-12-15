@@ -104,10 +104,77 @@ try {
   await page.getByRole("button", { name:"Administrators", exact:true }).click();
   await page.getByRole("button", {name:"Add administrator"}).click();
   await page.locator('[name=username]').fill("qa-editor");
-  await page.locator('[name=password]').fill(randomBytes(24).toString("hex"));
+  const editorPassword = randomBytes(24).toString("hex");
+  await page.locator('[name=password]').fill(editorPassword);
   const saveAccount = () => page.getByRole("button",{name:"Save changes"}).click();
   await saveAccount();
   await expect(page.getByText("qa-editor",{exact:true})).toBeVisible();
+  const image = {
+    name: "local.png",
+    mimeType: "image/png",
+    buffer: await readFile("public/assets/projects-page/Rectangle 66.png"),
+  };
+  const pdf = {
+    name: "local.pdf",
+    mimeType: "application/pdf",
+    buffer: Buffer.from("%PDF-1.4\n%%EOF"),
+  };
+  const editorContext = await browser.newContext({ timezoneId: "Europe/Skopje" });
+  try {
+    const editorPage = await editorContext.newPage();
+    await editorPage.goto(`${origin}/admin/`);
+    await editorPage.waitForURL(/\/login\//);
+    await editorPage.getByLabel("Username", { exact: true }).fill("qa-editor");
+    await editorPage.getByLabel("Password", { exact: true }).fill(editorPassword);
+    await editorPage.getByRole("button", { name: "Sign in", exact: true }).click();
+    await editorPage.waitForURL(/\/admin\//);
+    await changeInitialPassword(editorPage, "qa-editor", editorPassword);
+    await expect(editorPage.getByRole("navigation", { name: "Admin navigation" })).toBeVisible();
+    await expect(editorPage.getByRole("button", { name: "Administrators", exact: true })).toHaveCount(0);
+    for (const path of ["/news", "/projects/", "/opportunities/admin", "/training/admin"]) {
+      expect((await editorContext.request.get(`${origin}/api${path}`)).status()).toBe(200);
+    }
+    expect((await editorContext.request.get(`${origin}/api/auth/admins`)).status()).toBe(403);
+    const opportunities = `${origin}/api/opportunities/admin`;
+    async function editorWrite(path, method, options) {
+      const csrf = await (await editorContext.request.get(`${origin}/api/auth/csrf`)).json();
+      return editorContext.request.fetch(path, {
+        method,
+        ...options,
+        headers: { [csrf.headerName]: csrf.token },
+      });
+    }
+    const draft = {
+      title: "Temporary editor draft",
+      slug: "temporary-editor-draft",
+      published: false,
+    };
+    const validDraft = { ...draft, availability: "CLOSED" };
+    const created = await editorWrite(opportunities, "POST", { data: validDraft });
+    expect(created.status()).toBe(200);
+    const { id } = await created.json();
+    const updated = await editorWrite(`${opportunities}/${id}`, "PUT", {
+      data: { ...validDraft, title: "Updated temporary editor draft" },
+    });
+    expect(updated.status()).toBe(200);
+    expect((await updated.json()).title).toBe("Updated temporary editor draft");
+    expect((await anon.get("/api/opportunities/slug/temporary-editor-draft")).status()).toBe(404);
+    expect((await editorWrite(`${opportunities}/${id}`, "DELETE")).status()).toBe(204);
+    const incomplete = await editorWrite(opportunities, "POST", { data: draft });
+    expect(incomplete.status()).toBe(400);
+    for (const file of [image, pdf]) {
+      const uploaded = await editorWrite(`${origin}/api/projects/media`, "POST", {
+        multipart: { file },
+      });
+      expect(uploaded.status()).toBe(200);
+      const { url } = await uploaded.json();
+      const download = await anon.get(url);
+      expect(download.status()).toBe(200);
+      expect(await download.body()).toEqual(file.buffer);
+    }
+  } finally {
+    await editorContext.close();
+  }
   await page.getByRole("button",{name:"Edit",exact:true}).click();
   await page.locator('[name=role]').selectOption("SUPER_ADMIN");
   await page.locator('[name=active]').selectOption("false");
@@ -130,11 +197,6 @@ try {
       throw Error(`${url} returned ${r.status()}: ${await r.text()}`);
     return r.status() === 204 ? null : r.json();
   }
-  const image = {
-    name: "local.png",
-    mimeType: "image/png",
-    buffer: await readFile("public/assets/projects-page/Rectangle 66.png"),
-  };
   // Actual editor -> database -> private media/publication -> public pages.
   await page.getByRole("button", { name: "Add news", exact: true }).click();
   await page.getByLabel("Title *", { exact: true }).fill("Local QA article");
@@ -203,7 +265,6 @@ try {
   await page.getByLabel("Objectives *", { exact: true }).fill("Persisted objectives");
   await page.getByLabel("Implementation *", { exact: true }).fill("Persisted implementation");
   await page.locator("label").filter({ hasText: /^Summary Photo/ }).locator('input[type="file"]').setInputFiles(image);
-  const pdf = { name: "local.pdf", mimeType: "application/pdf", buffer: Buffer.from("%PDF-1.4\n%%EOF") };
   await page.getByLabel(/Project document/).setInputFiles(pdf);
   const supporting = await write("/projects/media", { method: "POST", multipart: { file: pdf } });
   const partnerImage = await write("/projects/media", { method: "POST", multipart: { file: image } });

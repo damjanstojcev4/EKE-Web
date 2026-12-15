@@ -7,6 +7,7 @@ import com.ece.ece_website.service.AdminService;
 import com.ece.ece_website.service.JwtService;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import jakarta.servlet.http.Cookie;
+import org.springframework.http.HttpMethod;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -91,6 +92,31 @@ class AdminAccessTests {
         read("/training/admin",root).andExpect(status().isOk());
     }
 
+    @Test void onlyConfirmedSuperAdminsCanDeleteOtherAdministratorAccounts() throws Exception {
+        var editor = account("editor", Role.ADMIN, secret);
+        var user = account("user", Role.USER, secret);
+        var temporary = accounts.save(Admin.builder().username("temporary")
+            .role(Role.SUPER_ADMIN).password(encoder.encode(secret)).temporaryPassword(true).build());
+        var editorSession = session("editor", secret);
+        var temporarySession = new Cookie("cookie-auth", jwt.generateToken(temporary));
+        String path = users + "/" + editor.getId();
+        String self = users + "/" + owner.getId();
+        String nonAdmin = users + "/" + user.getId();
+
+        mvc.perform(delete(path).servletPath(path).cookie(root)).andExpect(status().isForbidden());
+        mvc.perform(delete(path).servletPath(path).cookie(editorSession).with(csrf())).andExpect(status().isForbidden());
+        mvc.perform(delete(path).servletPath(path).cookie(temporarySession).with(csrf())).andExpect(status().isForbidden());
+        mvc.perform(delete(self).servletPath(self).cookie(root).with(csrf())).andExpect(status().isForbidden());
+        mvc.perform(delete(nonAdmin).servletPath(nonAdmin).cookie(root).with(csrf())).andExpect(status().isNotFound());
+
+        mvc.perform(delete(path).servletPath(path).cookie(root).with(csrf())).andExpect(status().isNoContent());
+        assertThat(accounts.existsById(editor.getId())).isFalse();
+        assertThat(accounts.existsById(user.getId())).isTrue();
+        read("/auth/me", editorSession).andExpect(status().isUnauthorized());
+        authenticate("editor", secret).andExpect(status().isUnauthorized());
+        read(users, root).andExpect(status().isOk());
+    }
+
     @Test void lifecycleRevokesOldSessionsAndRequiresRotation() throws Exception {
         var details = details("editor",Role.ADMIN,true);
         write(users,root,Map.of("details",details,"password","short")).andExpect(status().isBadRequest());
@@ -127,6 +153,66 @@ class AdminAccessTests {
             .contentType("application/json").content(json.writeValueAsBytes(Map.of("username",name,"password",secret))))
             .andExpect(status().isOk()).andExpect(cookie().httpOnly("cookie-auth",true))
             .andExpect(content().string(""));
+    }
+
+    @Test void validatesLoginRequestBody() throws Exception {
+        for (String body : java.util.List.of("", "{", "null", "[]")) {
+            mvc.perform(post(login).servletPath(login).with(csrf()).contentType("application/json").content(body))
+                .andExpect(status().isBadRequest()).andExpect(cookie().doesNotExist("cookie-auth"));
+        }
+        for (String body : java.util.List.of("{}", "{\"username\":\"owner@example.org\"}",
+                "{\"username\":\" \",\"password\":\" \"}")) {
+            mvc.perform(post(login).servletPath(login).with(csrf()).contentType("application/json").content(body))
+                .andExpect(status().isUnauthorized()).andExpect(cookie().doesNotExist("cookie-auth"));
+        }
+        authenticate(name, UUID.randomUUID().toString()).andExpect(status().isUnauthorized());
+    }
+
+    @Test void gatesEveryProtectedRoute(@org.springframework.beans.factory.annotation.Value("${app.security.jwt-secret}") String key) throws Exception {
+        var editor = account("editor", Role.ADMIN, secret);
+        var regular = session("editor", secret);
+        var signingKey = io.jsonwebtoken.security.Keys.hmacShaKeyFor(java.util.Base64.getDecoder().decode(key));
+        String expired = io.jsonwebtoken.Jwts.builder().setSubject(name)
+            .claim("uid", owner.getId()).claim("version", owner.getVersion())
+            .setExpiration(new java.util.Date(System.currentTimeMillis() - 60000)).signWith(signingKey).compact();
+
+        record Route(HttpMethod method, String path, boolean management) {}
+        var routes = java.util.List.of(
+            new Route(HttpMethod.GET, "/auth/me", false),
+            new Route(HttpMethod.POST, "/auth/password", false),
+            new Route(HttpMethod.GET, users, true),
+            new Route(HttpMethod.POST, users, true),
+            new Route(HttpMethod.PUT, users + "/" + editor.getId(), true),
+            new Route(HttpMethod.POST, users + "/" + editor.getId() + "/password", true),
+            new Route(HttpMethod.POST, "/news", false),
+            new Route(HttpMethod.PUT, "/news/1", false),
+            new Route(HttpMethod.DELETE, "/news/1", false),
+            new Route(HttpMethod.POST, "/projects", false),
+            new Route(HttpMethod.PUT, "/projects/00000000-0000-0000-0000-000000000001", false),
+            new Route(HttpMethod.DELETE, "/projects/00000000-0000-0000-0000-000000000001", false),
+            new Route(HttpMethod.POST, "/projects/media", false),
+            new Route(HttpMethod.GET, "/opportunities/admin", false),
+            new Route(HttpMethod.POST, "/opportunities/admin", false),
+            new Route(HttpMethod.PUT, "/opportunities/admin/1", false),
+            new Route(HttpMethod.DELETE, "/opportunities/admin/1", false),
+            new Route(HttpMethod.GET, "/training/admin", false),
+            new Route(HttpMethod.POST, "/training/admin", false),
+            new Route(HttpMethod.PUT, "/training/admin/1", false),
+            new Route(HttpMethod.DELETE, "/training/admin/1", false)
+        );
+        for (var route : routes) {
+            var method = route.method();
+            var path = route.path();
+            mvc.perform(request(method, path).servletPath(path)).andExpect(status().isUnauthorized());
+            for (String token : java.util.List.of("invalid", expired)) {
+                mvc.perform(request(method, path).servletPath(path).header("Authorization", "Bearer " + token))
+                    .andExpect(status().isUnauthorized());
+            }
+            if (route.management()) {
+                mvc.perform(request(method, path).servletPath(path).cookie(regular).with(csrf()))
+                    .andExpect(status().isForbidden());
+            }
+        }
     }
 
     @Test void logoutRevokesCookieAndBearer() throws Exception {

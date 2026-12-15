@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useId, useState, type FormEvent } from "react";
 import { ApiError, apiRequest, type AdminIdentity } from "@/lib/admin-api";
 import s from "./admin.module.css";
 
@@ -36,23 +36,49 @@ function useSubmission(onError: Props["onError"]) {
   return { busy, error, setError, run };
 }
 
-function NewPassword({ temporary = false }) {
+function NewPassword({ temporary = false, creatingAdmin = false }) {
+  const id = useId();
+  const [visible, setVisible] = useState(false);
+
   return (
-    <label className={s.full}>
-      {temporary ? "Temporary password" : "New password"}
-      <input
-        type="password"
-        name="password"
-        required
-        minLength={15}
-        autoComplete="new-password"
-      />
-      <span className={s.fieldHint}>
-        Use 15 or more characters, up to 72 UTF-8 bytes.{" "}
-        {temporary &&
-          "Share privately. The recipient must change it at first sign-in."}
+    <div className={s.full + " " + s.passwordField}>
+      <label htmlFor={id}>{temporary ? "Temporary password" : "New password"}</label>
+      <div className={s.passwordInput}>
+        <input
+          id={id}
+          type={visible ? "text" : "password"}
+          name="password"
+          required
+          minLength={15}
+          autoComplete="new-password"
+          aria-describedby={id + "-hint"}
+        />
+        {creatingAdmin && (
+          <button
+            type="button"
+            className={s.passwordToggle}
+            aria-label={visible ? "Hide password" : "Show password"}
+            aria-controls={id}
+            onClick={() => setVisible((current) => !current)}
+          >
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"
+              strokeLinejoin="round" aria-hidden="true">
+              <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z" />
+              <circle cx="12" cy="12" r="3" />
+              {visible && <path d="m3 3 18 18" />}
+            </svg>
+          </button>
+        )}
+      </div>
+      <span id={id + "-hint"} className={s.fieldHint}>
+        {creatingAdmin
+          ? "Use at least 15 characters. The new admin will change this password when they first sign in."
+          : "Use 15 or more characters, up to 72 UTF-8 bytes."}
+        {temporary && !creatingAdmin &&
+          " Share privately. The recipient must change it at first sign-in."}
       </span>
-    </label>
+    </div>
   );
 }
 
@@ -148,6 +174,16 @@ export function AdminUsers({
   }, [onError, setError]);
 
   const target = editing?.user;
+  function deleteAccount(user: Account) {
+    if (!window.confirm(`Permanently delete ${user.username}? This will end their sessions.`)) return;
+    setNotice("");
+    void run(async () => {
+      await apiRequest<void>(endpoint + "/" + user.id, { method: "DELETE" });
+      setUsers((current) => current?.filter((account) => account.id !== user.id));
+      setNotice("Deleted account for " + user.username + ".");
+    });
+  }
+
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = new FormData(event.currentTarget);
@@ -187,7 +223,7 @@ export function AdminUsers({
         </div>
         {!editing && (
           <button
-            disabled={!users}
+            disabled={!users || busy}
             className={s.primary}
             onClick={() => {
               setNotice("");
@@ -251,7 +287,9 @@ export function AdminUsers({
                 </label>
               </>
             )}
-            {editing.mode !== "edit" && <NewPassword temporary />}
+            {editing.mode !== "edit" && (
+              <NewPassword temporary creatingAdmin={editing.mode === "create"} />
+            )}
           </fieldset>
           <div className={s.formFooter}>
             <button className={s.primary} disabled={busy}>
@@ -295,6 +333,7 @@ export function AdminUsers({
               {actor.id !== user.id && (
                 <div className={s.rowActions}>
                   <button
+                    disabled={busy}
                     onClick={() => {
                       setNotice("");
                       setEditing({ mode: "edit", user });
@@ -303,12 +342,22 @@ export function AdminUsers({
                     Edit
                   </button>
                   <button
+                    disabled={busy}
                     onClick={() => {
                       setNotice("");
                       setEditing({ mode: "reset", user });
                     }}
                   >
                     Reset password
+                  </button>
+                  <button
+                    type="button"
+                    className={s.delete}
+                    disabled={busy}
+                    aria-label={`Delete account for ${user.username}`}
+                    onClick={() => deleteAccount(user)}
+                  >
+                    Delete
                   </button>
                 </div>
               )}

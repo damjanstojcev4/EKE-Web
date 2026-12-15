@@ -57,6 +57,32 @@ class ProjectApiTests {
         fields.put("status","Upcoming"); mvc.perform(form(uuid,fields)).andExpect(status().isBadRequest());
         mvc.perform(delete("/projects/"+uuid).with(user("editor").authorities(()->"ADMIN"))).andExpect(status().isNoContent());
     }
+
+    @Test void legacyReadsHandleMissingAndAmbiguousTitles() throws Exception {
+        var first = save(null, required());
+        mvc.perform(get("/projects/{title}", "QA project"))
+            .andExpect(status().isOk()).andExpect(jsonPath("$.uuid").value(first.path("uuid").asText()));
+        mvc.perform(get("/projects/{title}", "Unknown project")).andExpect(status().isNotFound());
+        var second = save(null, required());
+        mvc.perform(get("/projects/{title}", "QA project")).andExpect(status().isConflict());
+        mvc.perform(get("/projects/get/{uuid}", second.path("uuid").asText())).andExpect(status().isOk());
+        mvc.perform(get("/projects/get/{uuid}", "invalid")).andExpect(status().isBadRequest());
+        mvc.perform(get("/projects/get/{uuid}", UUID.randomUUID())).andExpect(status().isNotFound());
+    }
+
+    @Test void recentProjectsReturnsThreeNewest() throws Exception {
+        for (int day = 1; day <= 4; day++) {
+            var fields = required();
+            fields.put("title", "Project " + day);
+            var saved = save(null, fields);
+            var project = projects.findByUuid(UUID.fromString(saved.path("uuid").asText())).orElseThrow();
+            project.setDate(java.time.LocalDateTime.of(2026, 11, day, 12, 0));
+            projects.saveAndFlush(project);
+        }
+        mvc.perform(get("/projects/recent"))
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$[*].title").value(org.hamcrest.Matchers.contains("Project 4", "Project 3", "Project 2")));
+    }
     @ParameterizedTest @ValueSource(strings={"title","startDate","description","background","objectives","implementation"})
     void requiredFieldsRejectMissingAndWhitespaceOnCreateAndUpdate(String field) throws Exception {
         String uuid=save(null,required()).path("uuid").asText();

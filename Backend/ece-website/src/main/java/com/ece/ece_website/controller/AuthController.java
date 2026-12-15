@@ -8,6 +8,7 @@ import com.ece.ece_website.service.AdminService;
 import com.ece.ece_website.service.AdminService.View;
 import com.ece.ece_website.service.AdminService.Details;
 import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.web.bind.annotation.RequestHeader;
@@ -95,6 +96,12 @@ public class AuthController {
     @PutMapping("/admins/{id}")
     public View update(@AuthenticationPrincipal Admin actor, @PathVariable int id, @RequestBody Details details) {
         return admins.manage(actor, id, details, null);
+    }
+
+    @DeleteMapping("/admins/{id}")
+    public ResponseEntity<Void> delete(@AuthenticationPrincipal Admin actor, @PathVariable int id) {
+        admins.delete(actor, id);
+        return ResponseEntity.noContent().build();
     }
 
     @PostMapping("/admins/{id}/password")
