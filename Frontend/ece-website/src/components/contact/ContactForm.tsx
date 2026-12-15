@@ -1,4 +1,6 @@
 "use client";
+import { buttonSizes } from "@/components/ui";
+import { twMerge } from "tailwind-merge";
 import { useRef, useState, type FormEvent } from "react";
 
 const successMessage = "Message Sent!";
@@ -154,7 +156,7 @@ export default function ContactForm() {
             </div>
             {errors[field.name] && (
               <p
-                className="[color:#ffbdbd] text-[length:calc(max(12px,_calc(16*var(--u)))_-_var(--mobile-paragraph-reduction,0px))] mt-[6px]!"
+                className="[color:#ffbdbd] text-[length:calc(max(12px,_calc(16*var(--u)))_-_var(--mobile-paragraph-reduction,0px))] mt-[6px]"
                 id={`${field.name}-error`}
               >
                 {errors[field.name]}
@@ -221,7 +223,7 @@ export default function ContactForm() {
           )}
           {errors.documentation && (
             <p
-              className="[color:#ffbdbd] text-[length:calc(max(12px,_calc(16*var(--u)))_-_var(--mobile-paragraph-reduction,0px))] mt-[6px]!"
+              className="[color:#ffbdbd] text-[length:calc(max(12px,_calc(16*var(--u)))_-_var(--mobile-paragraph-reduction,0px))] mt-[6px]"
               id="documentation-error"
             >
               {errors.documentation}
@@ -245,7 +247,12 @@ export default function ContactForm() {
         <button
           type="submit"
           disabled={sending}
-          className="site-button contact-cta [&:is(:hover,:active,:focus-visible)]:bg-brand-blue [&:is(:hover,:active,:focus-visible)]:text-brand-navy! [&:is(:hover,:active,:focus-visible)]:[border-color:var(--color-brand-blue)] bg-surface text-brand-navy [border:0] rounded-[calc(5*var(--u))] [padding:calc(10*var(--u))_calc(25*var(--u))] text-[length:calc(18*var(--u))]! leading-[1.35]! font-bold! uppercase [@media(max-width:1100px)]:text-[length:14px]! [@media(max-width:1100px)]:min-h-[44px] [@media(max-width:768px)]:[padding:10px_22px] [@media(max-width:768px)]:rounded-[5px]"
+          className={twMerge(
+            buttonSizes.compact,
+            "[&:is(:hover,:active,:focus-visible)]:bg-brand-blue [&:is(:hover,:active,:focus-visible)]:text-brand-navy!",
+            "bg-surface text-brand-navy border-0 rounded-[calc(5*var(--u))] text-[length:calc(18*var(--u))] leading-[1.35]",
+            "font-bold uppercase [@media(max-width:1100px)]:text-[14px] [@media(max-width:768px)]:rounded-[5px]",
+          )}
         >
           {sending && <span aria-hidden="true" className="mr-2 inline-block size-3 rounded-full border-2 border-current border-r-transparent motion-safe:animate-spin" />}
           {sending ? "Sending…" : "Submit"}
@@ -255,7 +262,7 @@ export default function ContactForm() {
         ref={status}
         role="status"
         tabIndex={-1}
-        className={`focus-visible:[outline:2px_solid_var(--color-brand-turquoise)] focus-visible:[outline-offset:4px] ${notice === successMessage ? "text-green-400" : "text-brand-turquoise"} text-[length:calc(max(12px,_calc(18*var(--u)))_-_var(--mobile-paragraph-reduction,0px))] leading-[1.4] [&:not(:empty)]:mt-[16px]! [@media(max-width:768px)]:text-[length:calc(13px_-_var(--mobile-paragraph-reduction,0px))]`}
+        className={twMerge(notice === successMessage ? "text-green-400" : "text-brand-turquoise", "focus-visible:[outline:2px_solid_var(--color-brand-turquoise)] focus-visible:[outline-offset:4px] text-[length:calc(max(12px,_calc(18*var(--u)))_-_var(--mobile-paragraph-reduction,0px))] leading-[1.4] [&:not(:empty)]:mt-[16px] [@media(max-width:768px)]:text-[length:calc(13px_-_var(--mobile-paragraph-reduction,0px))]")}
       >
         {notice}
       </p>

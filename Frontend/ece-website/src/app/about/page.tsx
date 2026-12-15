@@ -1,9 +1,10 @@
+import { twMerge } from "tailwind-merge";
 import { pageMetadata } from "@/lib/seo";
 import { BreadcrumbStructuredData } from "@/components/SeoStructuredData";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import PartnerSection from "@/components/home/PartnerSection";
-import { Arrow, Stripe } from "@/components/ui";
+import { Arrow, Stripe, buttonSizes } from "@/components/ui";
 import {
   pillars,
   values,
@@ -55,8 +56,8 @@ export default function About() {
           </p>
           <h1
             className="relative text-brand-blue text-[calc(110*var(--u)_-_2px)] leading-[calc(120*var(--u))] font-bold
-            mt-[calc(15*var(--u))]! ml-[calc(-5*var(--u))]! [@media(width<=700px)]:text-[44px]
-            [@media(width<=700px)]:leading-[1.08] [@media(width<=700px)]:mt-6!"
+            mt-[calc(15*var(--u))] ml-[calc(-5*var(--u))] [@media(width<=700px)]:text-[44px]
+            [@media(width<=700px)]:leading-[1.08] [@media(width<=700px)]:mt-6"
             id="about-heading"
           >
             Inspiring Locally, Impacting
@@ -67,7 +68,7 @@ export default function About() {
             w-[calc(910*var(--u))] text-white text-[calc(24*var(--u)_-_var(--mobile-paragraph-reduction,0px))]
             leading-[calc(32*var(--u))] [@media(width<=700px)]:static [@media(width<=700px)]:w-auto
             [@media(width<=700px)]:text-[calc(20px_-_var(--mobile-paragraph-reduction,0px))]
-            [@media(width<=700px)]:leading-[1.5] [@media(width<=700px)]:mt-7!"
+            [@media(width<=700px)]:leading-[1.5] [@media(width<=700px)]:mt-7"
           >
             European Cultural Epicenter (EKE) Bitola is a vision-led non-profit
             organization from N. Macedonia. Established in 2012 by Youth in
@@ -106,7 +107,7 @@ export default function About() {
                   </h2>
                   <p
                     className="text-[calc(20*var(--u)_-_var(--mobile-paragraph-reduction,0px))] leading-[calc(24*var(--u))]
-                    mt-[calc(4*var(--u))]!
+                    mt-[calc(4*var(--u))]
                     [@media(width<=700px)]:text-[calc(18px_-_var(--mobile-paragraph-reduction,0px))]
                     [@media(width<=700px)]:leading-[1.4]"
                   >
@@ -130,9 +131,9 @@ export default function About() {
             Mission &amp; Vision
           </p>
           <h2
-            className="text-[calc(100*var(--u)_-_2px)] leading-[calc(120*var(--u))] text-brand-blue mt-[calc(18*var(--u))]!
+            className="text-[calc(100*var(--u)_-_2px)] leading-[calc(120*var(--u))] text-brand-blue mt-[calc(18*var(--u))]
             font-bold [@media(width<=700px)]:text-[44px] [@media(width<=700px)]:leading-[1.1]
-            [@media(width<=700px)]:mt-6!"
+            [@media(width<=700px)]:mt-6"
             id="mission-heading"
           >
             What Guides Our Work
@@ -181,8 +182,8 @@ export default function About() {
           aria-labelledby="values-heading"
         >
           <h2
-            className="text-[calc(60*var(--u)_-_2px)] leading-[calc(72*var(--u))] font-bold ml-[calc(304*var(--u))]!
-            mb-[calc(74*var(--u))]! [@media(width<=700px)]:[margin:0_0_35px]! [@media(width<=700px)]:text-[40px]
+            className="text-[calc(60*var(--u)_-_2px)] leading-[calc(72*var(--u))] font-bold ml-[calc(304*var(--u))]
+            mb-[calc(74*var(--u))] [@media(width<=700px)]:[margin:0_0_35px] [@media(width<=700px)]:text-[40px]
             [@media(width<=700px)]:leading-[1.2]"
             id="values-heading"
           >
@@ -237,9 +238,9 @@ export default function About() {
                 </h3>
                 <p
                   className="text-[calc(18*var(--u)_-_var(--mobile-paragraph-reduction,0px))] leading-[calc(32*var(--u))]
-                  mt-[calc(32*var(--u))]!
+                  mt-[calc(32*var(--u))]
                   [@media(width<=700px)]:text-[calc(18px_-_var(--mobile-paragraph-reduction,0px))]
-                  [@media(width<=700px)]:leading-[1.6] [@media(width<=700px)]:mt-5!"
+                  [@media(width<=700px)]:leading-[1.6] [@media(width<=700px)]:mt-5"
                 >
                   {v.text}
                 </p>
@@ -271,8 +272,8 @@ export default function About() {
           </p>
           <h2
             className="uppercase text-[calc(100*var(--u)_-_2px)] leading-[calc(100*var(--u))] font-bold
-            mt-[calc(23*var(--u))]! [@media(width<=700px)]:text-[37px] [@media(width<=700px)]:leading-[1.3]
-            [@media(width<=700px)]:mt-6!"
+            mt-[calc(23*var(--u))] [@media(width<=700px)]:text-[37px] [@media(width<=700px)]:leading-[1.3]
+            [@media(width<=700px)]:mt-6"
             id="team-heading"
           >
             <span
@@ -284,10 +285,10 @@ export default function About() {
           </h2>
           <p
             className="w-[calc(1690*var(--u))] text-[calc(40*var(--u)_-_var(--mobile-paragraph-reduction,0px))]
-            leading-[calc(50*var(--u))] indent-[calc(298*var(--u))] mt-[calc(55*var(--u))]!
+            leading-[calc(50*var(--u))] indent-[calc(298*var(--u))] mt-[calc(55*var(--u))]
             [@media(width<=700px)]:w-auto
             [@media(width<=700px)]:text-[calc(24px_-_var(--mobile-paragraph-reduction,0px))]
-            [@media(width<=700px)]:leading-[1.5] [@media(width<=700px)]:indent-0 [@media(width<=700px)]:mt-7.5!"
+            [@media(width<=700px)]:leading-[1.5] [@media(width<=700px)]:indent-0 [@media(width<=700px)]:mt-7.5"
           >
             Our work is driven by a passionate network of{" "}
             <strong>educators, coordinators, and visionaries</strong> united for
@@ -330,32 +331,32 @@ export default function About() {
                 <div>
                   <h3
                     className="text-[calc(24*var(--u)_-_2px)] leading-[calc(32*var(--u))] uppercase font-bold
-                    mt-[calc(49*var(--u))]! pb-[calc(19*var(--u))] [border-bottom:calc(1*var(--u))_solid_#212c5d40]
-                    [@media(width<=700px)]:mt-6! [@media(width<=700px)]:pb-3 [@media(width<=700px)]:text-[22px]
+                    mt-[calc(49*var(--u))] pb-[calc(19*var(--u))] [border-bottom:calc(1*var(--u))_solid_#212c5d40]
+                    [@media(width<=700px)]:mt-6 [@media(width<=700px)]:pb-3 [@media(width<=700px)]:text-[22px]
                     [@media(width<=700px)]:leading-[1.4]"
                   >
                     {m.name}
                   </h3>
                   <p
                     className="text-[calc(22*var(--u)_-_var(--mobile-paragraph-reduction,0px))] leading-[calc(28*var(--u))]
-                    font-medium mt-[calc(11*var(--u))]! whitespace-normal [@media(width<=700px)]:whitespace-normal
+                    font-medium mt-[calc(11*var(--u))] whitespace-normal [@media(width<=700px)]:whitespace-normal
                     [@media(width<=700px)]:text-[calc(20px_-_var(--mobile-paragraph-reduction,0px))]
-                    [@media(width<=700px)]:leading-[1.4] [@media(width<=700px)]:mt-3!"
+                    [@media(width<=700px)]:leading-[1.4] [@media(width<=700px)]:mt-3"
                   >
                     {m.role}
                   </p>
                   <p
                     className="w-[calc(450*var(--u))] text-[calc(18*var(--u)_-_var(--mobile-paragraph-reduction,0px))]
-                    leading-[calc(24*var(--u))] mt-[calc(99*var(--u))]!
+                    leading-[calc(24*var(--u))] mt-[calc(99*var(--u))]
                     [@media(width>700px)]:group-[:nth-child(n+2)]:w-[calc(435*var(--u))]
-                    [@media(width>700px)]:group-nth-2:mt-[calc(77*var(--u))]!
-                    [@media(width>700px)]:group-[:nth-child(n+3)]:mt-[calc(74*var(--u))]!
-                    [@media(width>700px)]:group-[:nth-child(n+5)]:mt-[calc(48*var(--u))]!
+                    [@media(width>700px)]:group-nth-2:mt-[calc(77*var(--u))]
+                    [@media(width>700px)]:group-[:nth-child(n+3)]:mt-[calc(74*var(--u))]
+                    [@media(width>700px)]:group-[:nth-child(n+5)]:mt-[calc(48*var(--u))]
                     [@media(width>700px)]:group-[:last-child:nth-child(odd)]:w-[calc(630*var(--u))]
-                    [@media(width>700px)]:group-[:last-child:nth-child(odd)]:mt-[calc(56*var(--u))]!
+                    [@media(width>700px)]:group-[:last-child:nth-child(odd)]:mt-[calc(56*var(--u))]
                     [@media(width<=700px)]:w-auto
                     [@media(width<=700px)]:text-[calc(18px_-_var(--mobile-paragraph-reduction,0px))]
-                    [@media(width<=700px)]:leading-[1.6] [@media(width<=700px)]:mt-6!"
+                    [@media(width<=700px)]:leading-[1.6] [@media(width<=700px)]:mt-6"
                   >
                     {m.bio}
                   </p>
@@ -365,20 +366,10 @@ export default function About() {
           </div>
         </section>
         <section
-          className="relative h-[calc(1587*var(--u))] [&>.stripe:first-child]:ml-[calc(55*var(--u))]
-          [&>.stripe:first-child]:w-[calc(1761*var(--u))] [&>.stripe:last-child]:absolute
-          [&>.stripe:last-child]:bottom-[calc(33*var(--u))] [&>.stripe:last-child]:left-[calc(81*var(--u))]
-          [&>.stripe:last-child]:w-[calc(1758*var(--u))] [@media(width<=700px)]:h-auto
-          [@media(width<=700px)]:pb-12.5 [@media(width<=700px)]:[&>.stripe:first-child]:[margin:0_24px]
-          [@media(width<=700px)]:[&>.stripe:first-child]:w-[calc(100%_-_48px)]
-          [@media(width<=700px)]:[&>.stripe:first-child]:h-[15px]
-          [@media(width<=700px)]:[&>.stripe:last-child]:bottom-0
-          [@media(width<=700px)]:[&>.stripe:last-child]:left-6
-          [@media(width<=700px)]:[&>.stripe:last-child]:w-[calc(100%_-_48px)]
-          [@media(width<=700px)]:[&>.stripe:last-child]:h-[15px]"
+          className="relative h-[calc(1587*var(--u))] [@media(width<=700px)]:h-auto [@media(width<=700px)]:pb-12.5"
           aria-labelledby="network-heading"
         >
-          <Stripe />
+          <Stripe className="ml-[calc(55*var(--u))] w-[calc(1761*var(--u))] [@media(max-width:700px)]:mx-6 [@media(max-width:700px)]:w-[calc(100%-48px)] [@media(max-width:700px)]:h-[15px]" />
           <div className="relative">
             <img
               className="w-full h-[calc(682*var(--u))] [@media(width<=700px)]:h-75 [@media(width<=700px)]:object-cover"
@@ -396,9 +387,9 @@ export default function About() {
             >
               <p
                 className="text-[calc(22*var(--u)_-_var(--mobile-paragraph-reduction,0px))] leading-[calc(32*var(--u))]
-                font-bold uppercase text-brand-blue mb-[calc(15*var(--u))]!
+                font-bold uppercase text-brand-blue mb-[calc(15*var(--u))]
                 [@media(width<=700px)]:text-[calc(18px_-_var(--mobile-paragraph-reduction,0px))]
-                [@media(width<=700px)]:leading-[1.4] [@media(width<=700px)]:mb-4!"
+                [@media(width<=700px)]:leading-[1.4] [@media(width<=700px)]:mb-4"
               >
                 Our extended network
               </p>
@@ -467,7 +458,7 @@ export default function About() {
               </p>
             </div>
           </div>
-          <Stripe />
+          <Stripe className="absolute bottom-[calc(33*var(--u))] left-[calc(81*var(--u))] w-[calc(1758*var(--u))] [@media(max-width:700px)]:bottom-0 [@media(max-width:700px)]:left-6 [@media(max-width:700px)]:w-[calc(100%-48px)] [@media(max-width:700px)]:h-[15px]" />
         </section>
         <section
           className="relative isolate h-[calc(1338*var(--u))] bg-brand-blue
@@ -485,9 +476,9 @@ export default function About() {
           />
           <p
             className="text-[calc(22*var(--u)_-_var(--mobile-paragraph-reduction,0px))] leading-[calc(32*var(--u))]
-            font-bold uppercase text-white ml-[calc(8*var(--u))]!
+            font-bold uppercase text-white ml-[calc(8*var(--u))]
             [@media(width<=700px)]:text-[calc(18px_-_var(--mobile-paragraph-reduction,0px))]
-            [@media(width<=700px)]:leading-[1.4] [@media(width<=700px)]:m-0!"
+            [@media(width<=700px)]:leading-[1.4] [@media(width<=700px)]:m-0"
           >
             How we work and stay accountable
           </p>
@@ -547,7 +538,11 @@ export default function About() {
                 <div className="group relative [@media(width<=700px)]:w-full">
                   <button
                     type="button"
-                    className="button w-full! justify-center! cursor-not-allowed!"
+                    className={twMerge(
+                      buttonSizes.standard,
+                      "w-full [@media(max-width:700px)]:w-full justify-center cursor-not-allowed border-[length:calc(1*var(--u))]",
+                      "border-solid border-brand-navy bg-brand-navy text-surface rounded-[calc(8*var(--u))] uppercase font-bold",
+                    )}
                     aria-disabled="true"
                     aria-label={`${d.title} — download unavailable`}
                     aria-describedby="document-status"
@@ -577,10 +572,10 @@ export default function About() {
           </p>
         </section>
         <div
-          className="pt-[calc(34*var(--u))] [&_.partner>.stripe]:m-0! [&_.partner>.stripe]:w-full!
+          className="pt-[calc(34*var(--u))]
           [@media(width<=700px)]:pt-6"
         >
-          <PartnerSection />
+          <PartnerSection stripeClassName="w-full ml-0" />
         </div>
       </main>
       <Footer />

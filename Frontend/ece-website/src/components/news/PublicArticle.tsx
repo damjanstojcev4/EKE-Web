@@ -118,12 +118,12 @@ function Article({ slug }: { slug: string }) {
               </div>
               <ArticleShare title={article.title || ""} image={hero || ""} />
             </div>
-            <h1 className="text-[length:calc(100*var(--u))] leading-none font-bold mt-[calc(36*var(--u))]! max-w-[calc(970*var(--u))] [@media(max-width:768px)]:text-[length:calc(clamp(34px,6.5vw,54px)-2px)] [@media(max-width:768px)]:leading-[1.05] [@media(max-width:768px)]:mt-[24px]! [@media(max-width:768px)]:max-w-none">
+            <h1 className="text-[length:calc(100*var(--u))] leading-none font-bold mt-[calc(36*var(--u))] max-w-[calc(970*var(--u))] [@media(max-width:768px)]:text-[length:calc(clamp(34px,6.5vw,54px)-2px)] [@media(max-width:768px)]:leading-[1.05] [@media(max-width:768px)]:mt-[24px] [@media(max-width:768px)]:max-w-none">
               {article.title}
             </h1>
           </header>
           {intro && (
-            <p className="text-[length:calc(calc(28*var(--u))_-_var(--mobile-paragraph-reduction,0px))] leading-[calc(36*var(--u))] mt-[calc(50*var(--u))]! mr-[calc(222*var(--u))]! ml-[calc(54*var(--u))]! [@media(min-width:769px)_and_(max-width:1100px)]:text-[length:calc(20px_-_var(--mobile-paragraph-reduction,0px))] [@media(min-width:769px)_and_(max-width:1100px)]:leading-[1.4] [@media(min-width:769px)_and_(max-width:1100px)]:mr-[45px]! [@media(max-width:768px)]:mt-[22px]! [@media(max-width:768px)]:mx-0! [@media(max-width:768px)]:text-[length:calc(21px_-_var(--mobile-paragraph-reduction,0px))] [@media(max-width:768px)]:leading-[1.4]">
+            <p className="text-[length:calc(calc(28*var(--u))_-_var(--mobile-paragraph-reduction,0px))] leading-[calc(36*var(--u))] mt-[calc(50*var(--u))] mr-[calc(222*var(--u))] ml-[calc(54*var(--u))] [@media(min-width:769px)_and_(max-width:1100px)]:text-[length:calc(20px_-_var(--mobile-paragraph-reduction,0px))] [@media(min-width:769px)_and_(max-width:1100px)]:leading-[1.4] [@media(min-width:769px)_and_(max-width:1100px)]:mr-[45px] [@media(max-width:768px)]:mt-[22px] [@media(max-width:768px)]:mx-0 [@media(max-width:768px)]:text-[length:calc(21px_-_var(--mobile-paragraph-reduction,0px))] [@media(max-width:768px)]:leading-[1.4]">
               {highlight ? intro.slice(0, -emphasis.length) : intro}
               {emphasis && (highlight || !article.introduction) && (
                 <>

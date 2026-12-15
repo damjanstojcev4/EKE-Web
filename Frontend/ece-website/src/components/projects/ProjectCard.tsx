@@ -34,7 +34,7 @@ export default function ProjectCard({
           <p className="[font-family:var(--font-google-flex)] text-[length:calc(calc(20*var(--u))_-_var(--mobile-paragraph-reduction,0px))] leading-[calc(24*var(--u))] font-semibold uppercase [@media(max-width:1100px)]:text-[length:calc(14px_-_var(--mobile-paragraph-reduction,0px))] [@media(max-width:1100px)]:leading-[1.5] [@media(max-width:700px)]:text-[length:calc(16px_-_var(--mobile-paragraph-reduction,0px))]">
             {p.status === "ON_GOING" ? "Ongoing" : "Past"}
           </p>
-          <p className="text-[length:calc(calc(16*var(--u))_-_var(--mobile-paragraph-reduction,0px))] leading-[calc(24*var(--u))] mt-[calc(4*var(--u))]! [overflow-wrap:anywhere] [@media(max-width:1100px)]:text-[length:calc(11px_-_var(--mobile-paragraph-reduction,0px))] [@media(max-width:1100px)]:leading-[1.5] [@media(max-width:1100px)]:whitespace-normal [@media(max-width:700px)]:text-[length:calc(14px_-_var(--mobile-paragraph-reduction,0px))] [@media(max-width:700px)]:mt-[3px]!">
+          <p className="text-[length:calc(calc(16*var(--u))_-_var(--mobile-paragraph-reduction,0px))] leading-[calc(24*var(--u))] mt-[calc(4*var(--u))] [overflow-wrap:anywhere] [@media(max-width:1100px)]:text-[length:calc(11px_-_var(--mobile-paragraph-reduction,0px))] [@media(max-width:1100px)]:leading-[1.5] [@media(max-width:1100px)]:whitespace-normal [@media(max-width:700px)]:text-[length:calc(14px_-_var(--mobile-paragraph-reduction,0px))] [@media(max-width:700px)]:mt-[3px]">
             {[p.startDate, p.endDate].filter(Boolean).join(" – ")}
           </p>
         </div>
@@ -45,7 +45,7 @@ export default function ProjectCard({
         </p>
         {href ? (
           <a
-            className="flex items-center gap-[calc(18*var(--u))] [border:0] bg-transparent text-brand-navy! hover:text-brand-blue! focus-visible:text-brand-blue! transition-colors uppercase font-bold text-[length:calc(20*var(--u))] leading-[calc(30*var(--u))] [padding:0] self-end [@media(max-width:1100px)]:text-[14px] [@media(max-width:1100px)]:leading-[24px] [@media(max-width:700px)]:text-[16px]"
+            className="flex items-center gap-[calc(18*var(--u))] [border:0] bg-transparent text-brand-navy hover:text-brand-blue focus-visible:text-brand-blue transition-colors uppercase font-bold text-[length:calc(20*var(--u))] leading-[calc(30*var(--u))] [padding:0] self-end [@media(max-width:1100px)]:text-[14px] [@media(max-width:1100px)]:leading-[24px] [@media(max-width:700px)]:text-[16px]"
             href={href}
           >
             Project Details

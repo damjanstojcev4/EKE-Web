@@ -3,7 +3,7 @@ import { formatGrant } from "@/lib/project-format";
 import Link from "next/link";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
-import { Stripe } from "@/components/ui";
+import { Stripe, buttonSizes } from "@/components/ui";
 import ArticleContent from "@/components/news/ArticleContent";
 import { articleBlocks } from "@/lib/api/news";
 import { useEffect, useState } from "react";
@@ -53,11 +53,11 @@ export default function PublicProject({ slug }: { slug: string | null }) {
     <div className={`${styles.page} bg-surface-muted overflow-clip`}>
       <Header />
       <main id="main">
-        {p && <Link className="absolute top-[100px] left-[24px] z-10 underline" href="/projects/">Back to Projects</Link>}
+        {p && <Link className="absolute top-[100px] left-[24px] z-10" href="/projects/">Back to Projects</Link>}
         {error ? (
           <div
             className={
-              "min-h-[65vh] [padding:180px_24px_100px] [&_h1]:text-[38px] [&_p]:[margin:24px_0]! [&_a]:underline!"
+              "min-h-[65vh] [padding:180px_24px_100px] [&_h1]:text-[38px] [&_p]:[margin:24px_0] [&_a]:underline"
             }
           >
             <h1>{missing ? "Project not found" : "Project unavailable"}</h1>
@@ -89,9 +89,9 @@ export default function PublicProject({ slug }: { slug: string | null }) {
                 </p>
                 <h1
                   className={[
-                    "[margin:calc(5*var(--u))_0_0_calc(-4*var(--u))]! w-[calc(1410*var(--u))] text-[length:calc(110*var(--u)_-_2px)] leading-[calc(110*var(--u))] font-bold",
-                    "[@media(max-width:1100px)]:text-[length:calc(clamp(42px,_5.73vw,_70px)_-_2px)] [@media(max-width:1100px)]:leading-none [@media(max-width:1100px)]:w-[min(100%,850px)] [@media(max-width:1100px)]:[margin:20px_0_70px]!",
-                    "[@media(max-width:700px)]:text-[42px] [@media(max-width:700px)]:leading-[1.08] [@media(max-width:700px)]:mb-[48px]! [@media(max-width:700px)]:[overflow-wrap:anywhere]",
+                    "[margin:calc(5*var(--u))_0_0_calc(-4*var(--u))] w-[calc(1410*var(--u))] text-[length:calc(110*var(--u)_-_2px)] leading-[calc(110*var(--u))] font-bold",
+                    "[@media(max-width:1100px)]:text-[length:calc(clamp(42px,_5.73vw,_70px)_-_2px)] [@media(max-width:1100px)]:leading-none [@media(max-width:1100px)]:w-[min(100%,850px)] [@media(max-width:1100px)]:[margin:20px_0_70px]",
+                    "[@media(max-width:700px)]:text-[42px] [@media(max-width:700px)]:leading-[1.08] [@media(max-width:700px)]:mb-[48px] [@media(max-width:700px)]:[overflow-wrap:anywhere]",
                   ].join(" ")}
                 >
                   {p.title}
@@ -99,14 +99,11 @@ export default function PublicProject({ slug }: { slug: string | null }) {
               </div>
               <div
                 className={[
-                  styles.facts,
-                  [
-                    "relative text-[length:calc(24*var(--u))] leading-[calc(32*var(--u))] [&_dd]:font-bold [&_dd]:whitespace-pre-line",
-                    "[@media(max-width:1100px)]:relative [@media(max-width:1100px)]:inset-auto [@media(max-width:1100px)]:text-[17px] [@media(max-width:1100px)]:leading-[1.45]",
-                  ].join(" "),
+                  "relative text-[length:calc(24*var(--u))] leading-[calc(32*var(--u))] [&_dd]:font-bold [&_dd]:whitespace-pre-line",
+                  "[@media(max-width:1100px)]:relative [@media(max-width:1100px)]:inset-auto [@media(max-width:1100px)]:text-[17px] [@media(max-width:1100px)]:leading-[1.45]",
                 ].join(" ")}
               >
-                <Stripe />
+                <Stripe accentClassName="w-[calc(162*var(--u))] [@media(max-width:700px)]:w-[calc(162*var(--u))]" />
                 <dl
                   className={[
                     "grid [margin:calc(70*var(--u))_0_0] [grid-template-columns:222fr_320fr_407fr_320fr_490fr]",
@@ -220,7 +217,7 @@ export default function PublicProject({ slug }: { slug: string | null }) {
                   </div>
                 )}
                 <div>
-                  <h2 className="text-[length:calc(44*var(--u)_-_2px)] font-bold leading-[calc(42*var(--u))] mb-[calc(30*var(--u))]! [@media(max-width:1100px)]:text-[30px] [@media(max-width:1100px)]:leading-[1.2] [@media(max-width:1100px)]:mb-[20px]!">
+                  <h2 className="text-[length:calc(44*var(--u)_-_2px)] font-bold leading-[calc(42*var(--u))] mb-[calc(30*var(--u))] [@media(max-width:1100px)]:text-[30px] [@media(max-width:1100px)]:leading-[1.2] [@media(max-width:1100px)]:mb-[20px]">
                     Summary
                   </h2>
                   <p className="text-[length:calc(calc(24*var(--u))_-_var(--mobile-paragraph-reduction,0px))] leading-[calc(32*var(--u))] whitespace-pre-wrap [@media(max-width:1100px)]:text-[length:calc(18px_-_var(--mobile-paragraph-reduction,0px))] [@media(max-width:1100px)]:leading-[1.5]">
@@ -293,7 +290,7 @@ export default function PublicProject({ slug }: { slug: string | null }) {
               {(mediaUrl(p.pdfUrl) || references(p.resourcesJson).length > 0) && <section
                 className={[
                   "[border:1px_solid_var(--light-blue)] rounded-[calc(28*var(--u))] grid [grid-template-columns:calc(331*var(--u))_1fr] gap-[calc(41*var(--u))] [padding:calc(48*var(--u))_calc(40*var(--u))_calc(30*var(--u))_calc(45*var(--u))]",
-                  "[@media(min-width:1101px)]:[&>div:first-child>p]:mt-[calc(7*var(--u))]!",
+                  "[@media(min-width:1101px)]:[&>div:first-child>p]:mt-[calc(7*var(--u))]",
                   "[@media(max-width:1100px)]:p-[24px] [@media(max-width:1100px)]:rounded-[20px] [@media(max-width:1100px)]:[grid-template-columns:1fr_1.5fr] [@media(max-width:1100px)]:gap-[24px]",
                   "[@media(max-width:700px)]:[grid-template-columns:1fr]",
                 ].join(" ")}
@@ -308,9 +305,10 @@ export default function PublicProject({ slug }: { slug: string | null }) {
                   <a
                     className={[
                       "justify-self-start self-start focus-visible:outline-2 focus-visible:outline-offset-4",
-                      "site-button inline-flex items-center gap-[calc(18*var(--u))] mt-[calc(40*var(--u))] min-h-[calc(73*var(--u))] border border-solid border-white rounded-[calc(6*var(--u))] [padding:calc(12*var(--u))_calc(17*var(--u))] bg-transparent text-white! text-[length:calc(18*var(--u))] font-bold uppercase",
-                      "[&:not([aria-disabled=true]):is(:hover,:active,:focus-visible)]:bg-brand-blue [&:not([aria-disabled=true]):is(:hover,:active,:focus-visible)]:text-brand-navy! [&:not([aria-disabled=true]):is(:hover,:active,:focus-visible)]:border-brand-blue",
-                      "[@media(max-width:1100px)]:text-[16px] [@media(max-width:1100px)]:min-h-[52px] [@media(max-width:1100px)]:[padding:12px_16px] [@media(max-width:1100px)]:gap-[16px] [@media(max-width:1100px)]:mt-[24px]",
+                      buttonSizes.standard,
+                      "mt-[calc(40*var(--u))] border border-solid border-white rounded-[calc(6*var(--u))] bg-transparent text-white font-bold uppercase",
+                      "[&:not([aria-disabled=true]):is(:hover,:active,:focus-visible)]:bg-brand-blue [&:not([aria-disabled=true]):is(:hover,:active,:focus-visible)]:text-brand-navy [&:not([aria-disabled=true]):is(:hover,:active,:focus-visible)]:border-brand-blue",
+                      "[@media(max-width:1100px)]:mt-[24px]",
                     ].join(" ")}
                     href={mediaUrl(p.pdfUrl)}
                     download

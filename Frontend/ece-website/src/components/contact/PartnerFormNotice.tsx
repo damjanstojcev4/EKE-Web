@@ -1,4 +1,6 @@
 "use client";
+import { buttonSizes } from "@/components/ui";
+import { twMerge } from "tailwind-merge";
 import { useState } from "react";
 
 export default function PartnerFormNotice() {
@@ -7,7 +9,14 @@ export default function PartnerFormNotice() {
     <>
       <button
         type="button"
-        className="site-button flex items-center justify-center gap-[calc(18*var(--u))] min-h-[calc(64*var(--u))] [padding:calc(10*var(--u))] rounded-[calc(7*var(--u))] uppercase font-bold! whitespace-nowrap text-[length:calc(16*var(--u))]! [border:1px_solid_#ffffffb3] [background:transparent] text-surface [&:not([aria-disabled=true]):is(:hover,:active,:focus-visible)]:bg-brand-blue [&:not([aria-disabled=true]):is(:hover,:active,:focus-visible)]:text-brand-navy! [&:not([aria-disabled=true]):is(:hover,:active,:focus-visible)]:[border-color:var(--color-brand-blue)] [@media(max-width:1100px)]:whitespace-normal [@media(max-width:1100px)]:text-[length:12px]! [@media(max-width:1100px)]:min-h-[44px] [@media(max-width:768px)]:text-[length:14px]! [@media(max-width:768px)]:[padding:12px] [@media(max-width:768px)]:rounded-[6px]"
+        className={twMerge(
+          buttonSizes.standard,
+          "rounded-[calc(7*var(--u))] uppercase font-bold text-[length:calc(16*var(--u))] leading-[1.3] border",
+          "border-[#ffffffb3] bg-transparent text-surface [&:is(:hover,:active,:focus-visible)]:bg-brand-blue",
+          "[&:is(:hover,:active,:focus-visible)]:text-brand-navy! [&:is(:hover,:active,:focus-visible)]:border-brand-blue",
+          "[@media(max-width:1100px)]:text-[12px] [@media(max-width:768px)]:text-[14px]",
+          "[@media(max-width:768px)]:rounded-[6px]",
+        )}
         aria-describedby={visible ? "partner-form-notice" : undefined}
         onClick={() => setVisible(true)}
       >

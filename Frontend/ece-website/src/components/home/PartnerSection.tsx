@@ -1,10 +1,11 @@
+import { twMerge } from "tailwind-merge";
 import ContentBlock from "@/components/ContentBlock";
 import { siteContent } from "@/content/site-content";
 import { Button, Stripe } from "../ui";
-export default function PartnerSection() {
+export default function PartnerSection({ stripeClassName }: { stripeClassName?: string }) {
   return (
     <section className="partner" id="contact">
-      <Stripe />
+      <Stripe className={twMerge("h-[calc(22*var(--u))] w-[calc(1936*var(--u))] ml-[calc(2*var(--u))] [@media(max-width:700px)]:w-full [@media(max-width:700px)]:ml-0 [@media(max-width:700px)]:h-[15px]", stripeClassName)} accentClassName="w-[calc(473*var(--u))]" />
       <div className="partner-content">
         <div className="partner-heading">
           <ContentBlock block={siteContent.partnerLabel} />

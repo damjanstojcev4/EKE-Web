@@ -44,7 +44,7 @@ export default function ArticleSidebar({
                 </span>
               </Link>
             )}
-            <h2 className="text-[length:calc(30*var(--u)-2px)] leading-[calc(38*var(--u))] font-bold mt-[calc(30*var(--u))]! [@media(min-width:769px)_and_(max-width:1100px)]:text-[19px] [@media(min-width:769px)_and_(max-width:1100px)]:leading-[1.2] [@media(max-width:768px)]:text-[24px] [@media(max-width:768px)]:leading-[1.2] [@media(max-width:768px)]:mt-[22px]!">
+            <h2 className="text-[length:calc(30*var(--u)-2px)] leading-[calc(38*var(--u))] font-bold mt-[calc(30*var(--u))] [@media(min-width:769px)_and_(max-width:1100px)]:text-[19px] [@media(min-width:769px)_and_(max-width:1100px)]:leading-[1.2] [@media(max-width:768px)]:text-[24px] [@media(max-width:768px)]:leading-[1.2] [@media(max-width:768px)]:mt-[22px]">
               <Link href={newsHref(article.slug)!} prefetch={false}>
                 {article.title}
               </Link>

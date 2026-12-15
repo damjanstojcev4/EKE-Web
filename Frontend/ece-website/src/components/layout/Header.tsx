@@ -4,6 +4,26 @@ import { usePathname } from "next/navigation";
 import { Arrow } from "@/components/ui";
 import { useEffect, useRef, useState } from "react";
 import { nav } from "@/data/navigation";
+const labelClass = "relative inline-block group-[:is(:hover,:active,:focus-visible)]:text-brand-blue";
+const currentMarker = "before:absolute before:left-1/2 before:top-[calc(3*var(--u))] before:size-[calc(8*var(--u))] before:-translate-x-1/2 before:rounded-[calc(2*var(--u))] before:bg-brand-blue";
+
+function HomeLogo({ inMenu, onClick }: { inMenu?: boolean; onClick?: () => void }) {
+  return (
+    <Link
+      href="/#home"
+      aria-label="EKE home"
+      onClick={onClick}
+      className={`flex items-center gap-[calc(9.7*var(--u))] w-[calc(164*var(--u))] h-[calc(58*var(--u))] ${inMenu ? "menu-logo" : "[@media(max-width:700px)]:origin-left [@media(max-width:700px)]:scale-[.62]"}`}
+    >
+      <img className="w-[calc(62.14*var(--u))] h-[calc(57.45*var(--u))]" src="/assets/eke-logo-symbol.svg" alt="" />
+      <span className="relative w-[calc(92.12*var(--u))] h-[calc(58*var(--u))]">
+        <img className="absolute left-0 top-[calc(10.58*var(--u))] w-[calc(92.12*var(--u))] h-[calc(33.19*var(--u))]" src="/assets/eke-logo-wordmark.svg" alt="EKE" />
+        <img className="absolute left-[calc(22.94*var(--u))] top-[calc(49.23*var(--u))] w-[calc(46.23*var(--u))] h-[calc(8.77*var(--u))]" src="/assets/eke-logo-bitola.svg" alt="Bitola" />
+      </span>
+    </Link>
+  );
+}
+
 export default function Header() {
   const pathname = usePathname();
   const isCurrentPage = (href: string) => {
@@ -25,26 +45,35 @@ export default function Header() {
   };
   return (
     <>
-      <Link href="#main" className="skip-link">
+      <Link href="#main" className="fixed z-100 top-[calc(-100*var(--u))] left-[calc(24*var(--u))] bg-white p-[calc(15*var(--u))] focus:top-[calc(12*var(--u))]">
         Skip to content
       </Link>
-      <header className="header">
-        <Link href="/#home" className="logo" aria-label="EKE home">
-          <img src="/assets/eke-logo-symbol.svg" alt="" />
-          <span>
-            <img src="/assets/eke-logo-wordmark.svg" alt="EKE" />
-            <img src="/assets/eke-logo-bitola.svg" alt="Bitola" />
-          </span>
-        </Link>
-        <nav aria-label="Main navigation">
-          <Link href={"/about"} aria-current={isCurrentPage("/about") ? "page" : undefined}>
-            <span className="nav-label">About</span>
-          </Link>
-          <Link href={"/projects"} aria-current={isCurrentPage("/projects") ? "page" : undefined}>
-            <span className="nav-label">Projects</span>
-          </Link>
-          <Link className="nav-cta" href="/opportunities" aria-current={isCurrentPage("/opportunities") ? "page" : undefined}>
-            <span className="nav-label">Opportunities</span> <Arrow file="vector13.svg" kind="nav" />
+      <header className={[
+        "header fixed z-50 flex items-center top-[calc(27*var(--u))] left-[calc(50*var(--u))] w-[calc(1818*var(--u))] h-[calc(95*var(--u))]",
+        "rounded-[calc(16*var(--u))] bg-[rgb(255_255_255/10%)] backdrop-blur-[calc(150*var(--u))] px-[calc(30*var(--u))] py-[calc(18*var(--u))]",
+        "[@media(max-width:700px)]:top-4 [@media(max-width:700px)]:left-4 [@media(max-width:700px)]:w-[calc(100%-32px)] [@media(max-width:700px)]:h-15",
+        "[@media(max-width:700px)]:rounded-lg [@media(max-width:700px)]:bg-[rgb(255_255_255/85%)] [@media(max-width:700px)]:backdrop-blur-[20px] [@media(max-width:700px)]:px-3.5 [@media(max-width:700px)]:py-2",
+      ].join(" ")}>
+        <HomeLogo />
+        <nav aria-label="Main navigation" className={[
+          "absolute left-[calc(1196*var(--u))] top-1/2 -translate-y-1/2 flex items-center gap-[calc(26*var(--u))] [@media(max-width:700px)]:hidden",
+          "[font-family:var(--font-google-flex)] text-[length:calc(20*var(--u)-2px)] font-semibold uppercase leading-[calc(50*var(--u))]",
+        ].join(" ")}>
+          {(["About", "Projects"] as const).map((label) => {
+            const href = "/" + label.toLowerCase();
+            const current = isCurrentPage(href);
+            return (
+              <Link key={href} className={label === "Projects" ? "group min-[701px]:ml-[calc(10*var(--u))]" : "group"} href={href} aria-current={current ? "page" : undefined}>
+                <span className={current ? `${labelClass} ${currentMarker}` : labelClass}>{label}</span>
+              </Link>
+            );
+          })}
+          <Link
+            className="group flex items-center justify-between gap-[calc(16*var(--u))] bg-brand-navy text-white aria-[current=page]:text-brand-blue rounded-[calc(8*var(--u))] px-[calc(19*var(--u))] w-[calc(238*var(--u))] h-[calc(53*var(--u))] ml-[calc(4*var(--u))] min-[701px]:ml-[calc(10*var(--u))]"
+            href="/opportunities"
+            aria-current={isCurrentPage("/opportunities") ? "page" : undefined}
+          >
+            <span className={labelClass}>Opportunities</span> <Arrow file="vector13.svg" kind="nav" />
           </Link>
         </nav>
         <button
@@ -78,13 +107,7 @@ export default function Header() {
         }}
       >
         <div className="menu-inner">
-          <Link href="/#home" className="logo menu-logo" aria-label="EKE home" onClick={close}>
-            <img src="/assets/eke-logo-symbol.svg" alt="" />
-            <span>
-              <img src="/assets/eke-logo-wordmark.svg" alt="EKE" />
-              <img src="/assets/eke-logo-bitola.svg" alt="Bitola" />
-            </span>
-          </Link>
+          <HomeLogo inMenu onClick={close} />
           <button autoFocus className="menu-close" onClick={close} aria-label="Close navigation menu">
             <span>Close</span>{" "}
             <img src="/assets/menu-close.svg" alt="" width={28} height={28} />

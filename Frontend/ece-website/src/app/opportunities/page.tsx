@@ -14,7 +14,7 @@ export default function OpportunitiesPage() {
   return (
     <div
       className={[
-        "bg-surface-muted overflow-clip [&_.nav-cta]:text-brand-blue! [&_.footer]:h-[calc(629_*_var(--u))]!",
+        "bg-surface-muted overflow-clip [&_.footer]:h-[calc(629_*_var(--u))]!",
         "[@media(max-width:700px)]:[&_.footer]:h-auto!",
       ].join(" ")}
     >
@@ -61,9 +61,9 @@ export default function OpportunitiesPage() {
           </p>
           <h1
             className={[
-              "relative mt-[calc(18_*_var(--u))]! text-[length:calc(110_*_var(--u)_-_2px)] leading-[calc(120_*_var(--u))] font-bold",
+              "relative mt-[calc(18_*_var(--u))] text-[length:calc(110_*_var(--u)_-_2px)] leading-[calc(120_*_var(--u))] font-bold",
               "text-brand-blue",
-              "[@media(max-width:1100px)]:mt-5! [@media(max-width:1100px)]:text-[length:62px] [@media(max-width:1100px)]:leading-[1.05]",
+              "[@media(max-width:1100px)]:mt-5 [@media(max-width:1100px)]:text-[length:62px] [@media(max-width:1100px)]:leading-[1.05]",
               "[@media(max-width:700px)]:text-[length:44px] [@media(max-width:700px)]:wrap-anywhere",
             ].join(" ")}
             id="opportunities-title"
@@ -76,7 +76,7 @@ export default function OpportunitiesPage() {
             className={[
               "hero-copy absolute top-[calc(475_*_var(--u))] left-[calc(853_*_var(--u))] w-[calc(906_*_var(--u))]",
               "text-[length:calc(calc(24_*_var(--u))_-_var(--mobile-paragraph-reduction,_0px))] leading-[calc(32_*_var(--u))]",
-              "[@media(max-width:1100px)]:static [@media(max-width:1100px)]:w-auto [@media(max-width:1100px)]:mt-7.5!",
+              "[@media(max-width:1100px)]:static [@media(max-width:1100px)]:w-auto [@media(max-width:1100px)]:mt-7.5",
               "[@media(max-width:1100px)]:text-[length:calc(18px_-_var(--mobile-paragraph-reduction,_0px))]",
               "[@media(max-width:1100px)]:leading-[1.5]",
             ].join(" ")}
@@ -147,9 +147,9 @@ export default function OpportunitiesPage() {
             <p
               className={[
                 "text-brand-blue text-[length:calc(calc(24_*_var(--u))_-_var(--mobile-paragraph-reduction,_0px))]",
-                "leading-[calc(32_*_var(--u))] mb-[calc(20_*_var(--u))]!",
+                "leading-[calc(32_*_var(--u))] mb-[calc(20_*_var(--u))]",
                 "[@media(max-width:1100px)]:text-[length:calc(18px_-_var(--mobile-paragraph-reduction,_0px))]",
-                "[@media(max-width:1100px)]:leading-[26px] [@media(max-width:1100px)]:mb-5!",
+                "[@media(max-width:1100px)]:leading-[26px] [@media(max-width:1100px)]:mb-5",
               ].join(" ")}
             >
               Closing soonest first
@@ -194,8 +194,8 @@ export default function OpportunitiesPage() {
             </p>
             <h2
               className={[
-                "text-[length:calc(100_*_var(--u)_-_2px)] leading-[calc(100_*_var(--u))] font-bold text-brand-blue mt-[calc(34_*_var(--u))]!",
-                "[@media(max-width:1100px)]:text-[length:56px] [@media(max-width:1100px)]:leading-[1.05] [@media(max-width:1100px)]:mt-6!",
+                "text-[length:calc(100_*_var(--u)_-_2px)] leading-[calc(100_*_var(--u))] font-bold text-brand-blue mt-[calc(34_*_var(--u))]",
+                "[@media(max-width:1100px)]:text-[length:56px] [@media(max-width:1100px)]:leading-[1.05] [@media(max-width:1100px)]:mt-6",
                 "[@media(max-width:700px)]:text-[length:41px]",
               ].join(" ")}
               id="paths-title"
@@ -208,7 +208,7 @@ export default function OpportunitiesPage() {
               className={[
                 "absolute left-[calc(1019_*_var(--u))] top-[calc(185_*_var(--u))] w-[calc(820_*_var(--u))]",
                 "text-[length:calc(calc(24_*_var(--u))_-_var(--mobile-paragraph-reduction,_0px))] leading-[calc(32_*_var(--u))]",
-                "[@media(max-width:1100px)]:static [@media(max-width:1100px)]:w-auto [@media(max-width:1100px)]:mt-7.5!",
+                "[@media(max-width:1100px)]:static [@media(max-width:1100px)]:w-auto [@media(max-width:1100px)]:mt-7.5",
                 "[@media(max-width:1100px)]:text-[length:calc(18px_-_var(--mobile-paragraph-reduction,_0px))]",
                 "[@media(max-width:1100px)]:leading-[1.5]",
               ].join(" ")}

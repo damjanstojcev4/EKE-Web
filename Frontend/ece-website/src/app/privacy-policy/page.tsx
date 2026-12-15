@@ -8,19 +8,19 @@ export const metadata = pageMetadata("privacy");
 
 function OrganisationDetails() {
   return (
-    <ul className="mt-[calc(32*var(--u))]! [@media(max-width:1100px)]:mt-[24px]! mb-0 list-none pl-0">
+    <ul className="mt-[calc(32*var(--u))] [@media(max-width:1100px)]:mt-[24px] mb-0 list-none pl-0">
       <li className="relative before:absolute before:content-[''] before:w-[calc(14*var(--u))] before:h-[calc(14*var(--u))] before:left-[calc(-34*var(--u))] before:top-[calc(10*var(--u))] before:bg-brand-navy [@media(max-width:1100px)]:before:w-[9px] [@media(max-width:1100px)]:before:h-[9px] [@media(max-width:1100px)]:before:left-[-20px] [@media(max-width:1100px)]:before:top-[10px]">
         <strong>Organisation:</strong> EKE Bitola
       </li>
       <li className="relative before:absolute before:content-[''] before:w-[calc(14*var(--u))] before:h-[calc(14*var(--u))] before:left-[calc(-34*var(--u))] before:top-[calc(10*var(--u))] before:bg-brand-navy [@media(max-width:1100px)]:before:w-[9px] [@media(max-width:1100px)]:before:h-[9px] [@media(max-width:1100px)]:before:left-[-20px] [@media(max-width:1100px)]:before:top-[10px]">
         <strong>Website:</strong>{" "}
-        <a href="https://ekebitola.org/" className="hover:underline!">
+        <a href="https://ekebitola.org/" className="hover:underline">
           https://ekebitola.org/
         </a>
       </li>
       <li className="relative before:absolute before:content-[''] before:w-[calc(14*var(--u))] before:h-[calc(14*var(--u))] before:left-[calc(-34*var(--u))] before:top-[calc(10*var(--u))] before:bg-brand-navy [@media(max-width:1100px)]:before:w-[9px] [@media(max-width:1100px)]:before:h-[9px] [@media(max-width:1100px)]:before:left-[-20px] [@media(max-width:1100px)]:before:top-[10px]">
         <strong>Email:</strong>{" "}
-        <a href="mailto:info@ekebitola.org" className="hover:underline!">
+        <a href="mailto:info@ekebitola.org" className="hover:underline">
           info@ekebitola.org
         </a>
       </li>
@@ -69,7 +69,7 @@ export default function PrivacyPolicyPage() {
         id="main"
         className="pt-[calc(258*var(--u))] [@media(max-width:700px)]:pt-[145px]"
       >
-        <h1 className="ml-[calc(80*var(--u))]! text-[length:calc(110*var(--u)-2px)] leading-[calc(140*var(--u))] font-bold [@media(max-width:700px)]:text-[40px] [@media(max-width:700px)]:leading-[1.15] [@media(max-width:700px)]:mx-[24px]!">
+        <h1 className="ml-[calc(80*var(--u))] text-[length:calc(110*var(--u)-2px)] leading-[calc(140*var(--u))] font-bold [@media(max-width:700px)]:text-[40px] [@media(max-width:700px)]:leading-[1.15] [@media(max-width:700px)]:mx-[24px]">
           Privacy Policy
         </h1>
         <div
@@ -80,7 +80,7 @@ export default function PrivacyPolicyPage() {
           className="w-[calc(880*var(--u))] mt-[calc(121*var(--u))] ml-[calc(170*var(--u))] text-[length:calc(20*var(--u))] leading-[calc(32*var(--u))] [overflow-wrap:anywhere] [@media(max-width:1100px)]:w-[min(900px,calc(100%_-_112px))] [@media(max-width:1100px)]:mx-[56px] [@media(max-width:1100px)]:mt-[70px] [@media(max-width:1100px)]:text-[18px] [@media(max-width:1100px)]:leading-[1.6] [@media(max-width:700px)]:w-auto [@media(max-width:700px)]:mt-[48px] [@media(max-width:700px)]:mr-[24px] [@media(max-width:700px)]:ml-[40px] [@media(max-width:700px)]:text-[16px]"
           aria-label="Privacy Policy"
         >
-          <p className="relative before:absolute before:content-[''] before:w-[calc(14*var(--u))] before:h-[calc(14*var(--u))] before:left-[calc(-34*var(--u))] before:top-[calc(10*var(--u))] before:bg-brand-navy [@media(max-width:1100px)]:before:w-[9px] [@media(max-width:1100px)]:before:h-[9px] [@media(max-width:1100px)]:before:left-[-20px] [@media(max-width:1100px)]:before:top-[10px] font-bold mb-[calc(40*var(--u))]! indent-[calc(-10*var(--u))] before:[transform:translateY(calc(-3*var(--u)))] [@media(max-width:1100px)]:mb-[36px]! [@media(max-width:700px)]:text-[length:calc(15px_-_var(--mobile-paragraph-reduction,0px))]">
+          <p className="relative before:absolute before:content-[''] before:w-[calc(14*var(--u))] before:h-[calc(14*var(--u))] before:left-[calc(-34*var(--u))] before:top-[calc(10*var(--u))] before:bg-brand-navy [@media(max-width:1100px)]:before:w-[9px] [@media(max-width:1100px)]:before:h-[9px] [@media(max-width:1100px)]:before:left-[-20px] [@media(max-width:1100px)]:before:top-[10px] font-bold mb-[calc(40*var(--u))] indent-[calc(-10*var(--u))] before:[transform:translateY(calc(-3*var(--u)))] [@media(max-width:1100px)]:mb-[36px] [@media(max-width:700px)]:text-[length:calc(15px_-_var(--mobile-paragraph-reduction,0px))]">
             Last updated: <time dateTime="2026-10-09">9 October 2026</time>
           </p>
           <section>
@@ -92,12 +92,12 @@ export default function PrivacyPolicyPage() {
               committed to protecting your personal data. This Privacy Policy
               explains how we collect, use, store, and protect personal
               information when you visit our website,{" "}
-              <a href="https://ekebitola.org/" className="hover:underline!">
+              <a href="https://ekebitola.org/" className="hover:underline">
                 https://ekebitola.org/
               </a>
               , contact us, or engage with our activities through the website.
             </p>
-            <p className="mt-[calc(32*var(--u))]! [@media(max-width:1100px)]:mt-[24px]!">
+            <p className="mt-[calc(32*var(--u))] [@media(max-width:1100px)]:mt-[24px]">
               We process personal data in accordance with applicable personal
               data protection legislation in the Republic of North Macedonia.
             </p>
@@ -112,7 +112,7 @@ export default function PrivacyPolicyPage() {
               development.
             </p>
             <OrganisationDetails />
-            <p className="mt-[calc(32*var(--u))]! [@media(max-width:1100px)]:mt-[24px]!">
+            <p className="mt-[calc(32*var(--u))] [@media(max-width:1100px)]:mt-[24px]">
               For questions about this Privacy Policy or the processing of your
               personal data, please contact us using the details above.
             </p>
@@ -125,7 +125,7 @@ export default function PrivacyPolicyPage() {
               Depending on how you interact with our website, we may collect the
               following information:
             </p>
-            <ul className="mt-[calc(32*var(--u))]! [@media(max-width:1100px)]:mt-[24px]! mb-0 list-disc pl-[calc(30*var(--u))] [@media(max-width:1100px)]:pl-[26px]">
+            <ul className="mt-[calc(32*var(--u))] [@media(max-width:1100px)]:mt-[24px] mb-0 list-disc pl-[calc(30*var(--u))] [@media(max-width:1100px)]:pl-[26px]">
               <li>
                 Contact information: Name, email address, phone number, and any
                 other information you provide when contacting us.
@@ -150,7 +150,7 @@ export default function PrivacyPolicyPage() {
                 used on our website.
               </li>
             </ul>
-            <p className="mt-[calc(32*var(--u))]! [@media(max-width:1100px)]:mt-[24px]!">
+            <p className="mt-[calc(32*var(--u))] [@media(max-width:1100px)]:mt-[24px]">
               Please provide only the personal information necessary for your
               enquiry or application.
             </p>
@@ -160,7 +160,7 @@ export default function PrivacyPolicyPage() {
               4. How We Use Your Personal Data
             </h2>
             <p>We may use personal data for the following purposes:</p>
-            <ul className="mt-[calc(32*var(--u))]! [@media(max-width:1100px)]:mt-[24px]! mb-0 list-disc pl-[calc(30*var(--u))] [@media(max-width:1100px)]:pl-[26px]">
+            <ul className="mt-[calc(32*var(--u))] [@media(max-width:1100px)]:mt-[24px] mb-0 list-disc pl-[calc(30*var(--u))] [@media(max-width:1100px)]:pl-[26px]">
               <li>
                 To respond to enquiries and provide requested information.
               </li>
@@ -183,7 +183,7 @@ export default function PrivacyPolicyPage() {
               <li>To maintain website security and prevent misuse.</li>
               <li>To comply with applicable legal obligations.</li>
             </ul>
-            <p className="mt-[calc(32*var(--u))]! [@media(max-width:1100px)]:mt-[24px]!">
+            <p className="mt-[calc(32*var(--u))] [@media(max-width:1100px)]:mt-[24px]">
               We will not use your personal data for purposes incompatible with
               those explained in this Privacy Policy.
             </p>
@@ -196,7 +196,7 @@ export default function PrivacyPolicyPage() {
               We process personal data only when an appropriate legal basis
               applies. Depending on the circumstances, this may include:
             </p>
-            <ul className="mt-[calc(32*var(--u))]! [@media(max-width:1100px)]:mt-[24px]! mb-0 list-disc pl-[calc(30*var(--u))] [@media(max-width:1100px)]:pl-[26px]">
+            <ul className="mt-[calc(32*var(--u))] [@media(max-width:1100px)]:mt-[24px] mb-0 list-disc pl-[calc(30*var(--u))] [@media(max-width:1100px)]:pl-[26px]">
               <li>
                 Consent: When you voluntarily consent to a specific use of your
                 personal data.
@@ -215,7 +215,7 @@ export default function PrivacyPolicyPage() {
                 necessary to manage a relevant agreement or request.
               </li>
             </ul>
-            <p className="mt-[calc(32*var(--u))]! [@media(max-width:1100px)]:mt-[24px]!">
+            <p className="mt-[calc(32*var(--u))] [@media(max-width:1100px)]:mt-[24px]">
               Where processing is based on consent, you may withdraw your
               consent at any time. Withdrawal does not affect the lawfulness of
               processing carried out before withdrawal.
@@ -231,17 +231,17 @@ export default function PrivacyPolicyPage() {
               the information you submit to assess your application, communicate
               with you, and organize the relevant activity.
             </p>
-            <p className="mt-[calc(32*var(--u))]! [@media(max-width:1100px)]:mt-[24px]!">
+            <p className="mt-[calc(32*var(--u))] [@media(max-width:1100px)]:mt-[24px]">
               Access to application information will be limited to authorized
               personnel and relevant project partners where necessary and
               legally permitted.
             </p>
-            <p className="mt-[calc(32*var(--u))]! [@media(max-width:1100px)]:mt-[24px]!">
+            <p className="mt-[calc(32*var(--u))] [@media(max-width:1100px)]:mt-[24px]">
               If an application requires additional information, such as
               information about accessibility needs, we will explain why it is
               needed and process it only where a valid legal basis applies.
             </p>
-            <p className="mt-[calc(32*var(--u))]! [@media(max-width:1100px)]:mt-[24px]!">
+            <p className="mt-[calc(32*var(--u))] [@media(max-width:1100px)]:mt-[24px]">
               Please do not submit sensitive personal information unless it is
               specifically requested through an appropriate process.
             </p>
@@ -254,14 +254,14 @@ export default function PrivacyPolicyPage() {
               EKE Bitola may organize activities involving children and young
               people. We take the protection of their personal data seriously.
             </p>
-            <p className="mt-[calc(32*var(--u))]! [@media(max-width:1100px)]:mt-[24px]!">
+            <p className="mt-[calc(32*var(--u))] [@media(max-width:1100px)]:mt-[24px]">
               Where activities involve minors, we will apply appropriate
               safeguards and obtain parental or guardian authorization where
               required by applicable law. We will handle personal information
               relating to minors carefully and only for specified, legitimate
               purposes.
             </p>
-            <p className="mt-[calc(32*var(--u))]! [@media(max-width:1100px)]:mt-[24px]!">
+            <p className="mt-[calc(32*var(--u))] [@media(max-width:1100px)]:mt-[24px]">
               Photographs, videos, or personal stories of participants will be
               used in accordance with applicable data protection requirements
               and any consent or authorization required for the particular use.
@@ -272,10 +272,10 @@ export default function PrivacyPolicyPage() {
               8. Sharing Your Personal Data
             </h2>
             <p>We do not sell your personal data.</p>
-            <p className="mt-[calc(32*var(--u))]! [@media(max-width:1100px)]:mt-[24px]!">
+            <p className="mt-[calc(32*var(--u))] [@media(max-width:1100px)]:mt-[24px]">
               We may share personal information with:
             </p>
-            <ul className="mt-[calc(32*var(--u))]! [@media(max-width:1100px)]:mt-[24px]! mb-0 list-disc pl-[calc(30*var(--u))] [@media(max-width:1100px)]:pl-[26px]">
+            <ul className="mt-[calc(32*var(--u))] [@media(max-width:1100px)]:mt-[24px] mb-0 list-disc pl-[calc(30*var(--u))] [@media(max-width:1100px)]:pl-[26px]">
               <li>
                 Project partners and participating organisations, where
                 necessary to organise or administer a relevant activity.
@@ -289,7 +289,7 @@ export default function PrivacyPolicyPage() {
                 required by law.
               </li>
             </ul>
-            <p className="mt-[calc(32*var(--u))]! [@media(max-width:1100px)]:mt-[24px]!">
+            <p className="mt-[calc(32*var(--u))] [@media(max-width:1100px)]:mt-[24px]">
               Where third-party service providers process personal data on our
               behalf, we will take appropriate steps to ensure that the data is
               handled securely and in accordance with applicable requirements.
@@ -316,12 +316,12 @@ export default function PrivacyPolicyPage() {
               the purposes for which it was collected, including managing
               enquiries, applications, and project activities.
             </p>
-            <p className="mt-[calc(32*var(--u))]! [@media(max-width:1100px)]:mt-[24px]!">
+            <p className="mt-[calc(32*var(--u))] [@media(max-width:1100px)]:mt-[24px]">
               Certain information may need to be retained for longer periods to
               comply with legal, financial, contractual, or reporting
               obligations.
             </p>
-            <p className="mt-[calc(32*var(--u))]! [@media(max-width:1100px)]:mt-[24px]!">
+            <p className="mt-[calc(32*var(--u))] [@media(max-width:1100px)]:mt-[24px]">
               When personal data is no longer required, we will take appropriate
               steps to delete it or otherwise dispose of it securely.
             </p>
@@ -337,12 +337,12 @@ export default function PrivacyPolicyPage() {
               required, non-essential cookies will be used only after obtaining
               the appropriate consent.
             </p>
-            <p className="mt-[calc(32*var(--u))]! [@media(max-width:1100px)]:mt-[24px]!">
+            <p className="mt-[calc(32*var(--u))] [@media(max-width:1100px)]:mt-[24px]">
               You may be able to manage your preferences through the
               website&apos;s cookie settings or your browser settings. Disabling
               certain cookies may affect some website functions.
             </p>
-            <p className="mt-[calc(32*var(--u))]! [@media(max-width:1100px)]:mt-[24px]!">
+            <p className="mt-[calc(32*var(--u))] [@media(max-width:1100px)]:mt-[24px]">
               The specific cookies and third-party technologies used by EKE
               Bitola should be listed in a separate Cookie Policy or in a
               detailed cookie settings panel.
@@ -357,7 +357,7 @@ export default function PrivacyPolicyPage() {
               protect personal data against unauthorized access, loss,
               alteration, disclosure, or misuse.
             </p>
-            <p className="mt-[calc(32*var(--u))]! [@media(max-width:1100px)]:mt-[24px]!">
+            <p className="mt-[calc(32*var(--u))] [@media(max-width:1100px)]:mt-[24px]">
               Access to personal data is restricted to authorized persons who
               need it for their responsibilities. Although we take reasonable
               steps to protect information, no method of electronic transmission
@@ -369,7 +369,7 @@ export default function PrivacyPolicyPage() {
               13. Your Data Protection Rights
             </h2>
             <p>Subject to applicable law, you may have the right to:</p>
-            <ul className="mt-[calc(32*var(--u))]! [@media(max-width:1100px)]:mt-[24px]! mb-0 list-disc pl-[calc(30*var(--u))] [@media(max-width:1100px)]:pl-[26px]">
+            <ul className="mt-[calc(32*var(--u))] [@media(max-width:1100px)]:mt-[24px] mb-0 list-disc pl-[calc(30*var(--u))] [@media(max-width:1100px)]:pl-[26px]">
               <li>Request access to your personal data.</li>
               <li>
                 Request correction of inaccurate or incomplete information.
@@ -387,7 +387,7 @@ export default function PrivacyPolicyPage() {
                 authority.
               </li>
             </ul>
-            <p className="mt-[calc(32*var(--u))]! [@media(max-width:1100px)]:mt-[24px]!">
+            <p className="mt-[calc(32*var(--u))] [@media(max-width:1100px)]:mt-[24px]">
               To exercise your rights, contact us using the details provided in
               the “Who We Are” section. We may need to verify your identity
               before responding.
@@ -402,12 +402,12 @@ export default function PrivacyPolicyPage() {
               organisations, application platforms, maps, videos, or social
               media services.
             </p>
-            <p className="mt-[calc(32*var(--u))]! [@media(max-width:1100px)]:mt-[24px]!">
+            <p className="mt-[calc(32*var(--u))] [@media(max-width:1100px)]:mt-[24px]">
               These third parties operate under their own privacy policies and
               practices. We are not responsible for the privacy practices of
               external websites.
             </p>
-            <p className="mt-[calc(32*var(--u))]! [@media(max-width:1100px)]:mt-[24px]!">
+            <p className="mt-[calc(32*var(--u))] [@media(max-width:1100px)]:mt-[24px]">
               We encourage you to review their privacy policies before providing
               personal information or interacting with embedded services.
             </p>
@@ -421,7 +421,7 @@ export default function PrivacyPolicyPage() {
               activities, website functionality, service providers, or legal
               requirements.
             </p>
-            <p className="mt-[calc(32*var(--u))]! [@media(max-width:1100px)]:mt-[24px]!">
+            <p className="mt-[calc(32*var(--u))] [@media(max-width:1100px)]:mt-[24px]">
               Any revised version will be published on this page, together with
               an updated “Last updated” date. We encourage you to review this
               page periodically.
@@ -437,7 +437,7 @@ export default function PrivacyPolicyPage() {
               your personal data is processed, please contact:
             </p>
             <OrganisationDetails />
-            <p className="mt-[calc(32*var(--u))]! [@media(max-width:1100px)]:mt-[24px]!">
+            <p className="mt-[calc(32*var(--u))] [@media(max-width:1100px)]:mt-[24px]">
               We will review and respond to your request in accordance with
               applicable data protection requirements.
             </p>

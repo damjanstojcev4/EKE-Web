@@ -53,17 +53,17 @@ export default function SessionListings({
         const trainingActionClass = [
           "absolute right-[calc(26*var(--u))] bottom-[calc(38*var(--u))]",
           "[@media(max-width:1100px)]:right-[24px] [@media(max-width:1100px)]:bottom-[20px]",
-          "inline-flex items-center justify-center min-h-[48px] [padding:12px_24px] [border:1px_solid_#4da6ff99] rounded-[8px] bg-brand-navy! font-bold",
-          state === "OPEN" ? "text-brand-turquoise!" : "text-[#FE6464]!",
+          "inline-flex items-center justify-center min-h-[48px] [padding:12px_24px] [border:1px_solid_#4da6ff99] rounded-[8px] bg-brand-navy font-bold",
+          state === "OPEN" ? "text-brand-turquoise" : "text-[#FE6464]",
         ].join(" ");
         const action =
           state === "OPEN" && url ? (
             <a
               className={
-                "site-button session-action " +
+                "col-span-full place-self-end mt-4 ml-auto " +
                 (module === "training"
-                  ? "inline-flex items-center justify-center min-w-[clamp(84px,7.1vw,136px)] min-h-[clamp(44px,3.95vw,76px)] px-[1em] py-[.5em] rounded-[clamp(5px,.42vw,8px)] bg-brand-navy text-brand-turquoise! text-[length:clamp(14px,1.15vw,22px)] font-bold leading-[1.25] uppercase"
-                  : "absolute right-[calc(23_*_var(--u))] bottom-[calc(25_*_var(--u))] flex items-center justify-center gap-[calc(16_*_var(--u))] h-[calc(76_*_var(--u))] p-[0_calc(24_*_var(--u))] rounded-[calc(8_*_var(--u))] text-[length:calc(22_*_var(--u))] font-bold uppercase whitespace-nowrap w-[calc(166_*_var(--u))] bg-brand-navy text-brand-turquoise! border-none [@media(max-width:1100px)]:right-5 [@media(max-width:1100px)]:bottom-5 [@media(max-width:1100px)]:h-12.5 [@media(max-width:1100px)]:text-[length:16px] [@media(max-width:1100px)]:p-[0_15px] [@media(max-width:1100px)]:gap-2.5 [@media(max-width:1100px)]:rounded-[6px] [@media(max-width:1100px)]:w-30.5 [@media(max-width:700px)]:bottom-5 [@media(max-width:700px)]:right-5.5")
+                  ? "inline-flex items-center justify-center min-w-[clamp(84px,7.1vw,136px)] min-h-[clamp(44px,3.95vw,76px)] px-[1em] py-[.5em] rounded-[clamp(5px,.42vw,8px)] bg-brand-navy text-brand-turquoise text-[length:clamp(14px,1.15vw,22px)] font-bold leading-[1.25] uppercase"
+                  : "flex items-center justify-center gap-[calc(16_*_var(--u))] h-[calc(76_*_var(--u))] p-[0_calc(24_*_var(--u))] rounded-[calc(8_*_var(--u))] text-[length:calc(22_*_var(--u))] font-bold uppercase whitespace-nowrap w-[calc(166_*_var(--u))] bg-brand-navy text-brand-turquoise border-none [@media(max-width:1100px)]:h-12.5 [@media(max-width:1100px)]:text-[length:16px] [@media(max-width:1100px)]:p-[0_15px] [@media(max-width:1100px)]:gap-2.5 [@media(max-width:1100px)]:rounded-[6px] [@media(max-width:1100px)]:w-30.5")
               }
               href={url}
             >
@@ -94,7 +94,7 @@ export default function SessionListings({
           <article
             key={s.id}
             className={[
-              "relative grid grid-cols-[calc(205_*_var(--u))_1fr] grid-rows-[auto_auto_auto] gap-x-[calc(24_*_var(--u))]",
+              "has-[>a]:pb-6 relative grid grid-cols-[calc(205_*_var(--u))_1fr] grid-rows-[auto_auto_auto] gap-x-[calc(24_*_var(--u))]",
               "min-h-[calc(245_*_var(--u))] p-[calc(25_*_var(--u))_calc(30_*_var(--u))_calc(126_*_var(--u))] rounded-[calc(16_*_var(--u))]",
               "bg-brand-blue",
               "[@media(max-width:1100px)]:h-auto [@media(max-width:1100px)]:grid-cols-[180px_1fr]",
@@ -155,14 +155,14 @@ export default function SessionListings({
             {s.category && (
               <p
                 className={[
-                  "mt-[calc(19_*_var(--u))]! [border-top:var(--u)_solid_var(--dark-blue)] w-[calc(174_*_var(--u))] pt-[calc(16_*_var(--u))]",
+                  "mt-[calc(19_*_var(--u))] [border-top:var(--u)_solid_var(--dark-blue)] w-[calc(174_*_var(--u))] pt-[calc(16_*_var(--u))]",
                   "whitespace-pre-line text-[length:calc(calc(20_*_var(--u))_-_var(--mobile-paragraph-reduction,_0px))]",
                   "leading-[calc(24_*_var(--u))] font-bold",
                   "[@media(min-width:701px)]:col-[1] [@media(min-width:701px)]:row-[2]",
-                  "[@media(max-width:1100px)]:w-40 [@media(max-width:1100px)]:mt-2.5! [@media(max-width:1100px)]:pt-[15px]",
+                  "[@media(max-width:1100px)]:w-40 [@media(max-width:1100px)]:mt-2.5 [@media(max-width:1100px)]:pt-[15px]",
                   "[@media(max-width:1100px)]:text-[length:calc(17px_-_var(--mobile-paragraph-reduction,_0px))]",
                   "[@media(max-width:1100px)]:leading-[22px]",
-                  "[@media(max-width:700px)]:m-0! [@media(max-width:700px)]:pt-3.5 [@media(max-width:700px)]:w-full",
+                  "[@media(max-width:700px)]:m-0 [@media(max-width:700px)]:pt-3.5 [@media(max-width:700px)]:w-full",
                   "[@media(max-width:700px)]:text-[length:calc(16px_-_var(--mobile-paragraph-reduction,_0px))]",
                   "[@media(max-width:700px)]:leading-[20px] [@media(max-width:700px)]:whitespace-normal",
                 ].join(" ")}
@@ -206,16 +206,16 @@ export default function SessionListings({
         ) : (
           <article
             className={[
-              'relative isolate mb-[calc(120*var(--u))]! [&::before]:[content:""] [&::before]:absolute [&::before]:z-[-1] [&::before]:left-[calc(-40*var(--u))] [&::before]:right-[calc(-40*var(--u))] [&::before]:top-[calc(-40*var(--u))] [&::before]:bottom-[calc(66*var(--u))] [&::before]:[border:1px_solid_#4da6ff66] [&::before]:rounded-[calc(16*var(--u))] [&:first-child_>div:last-child>span:last-child]:[background:transparent] [&:first-child_>div:last-child>span:last-child]:text-[red] [&:first-child_>div:last-child>span:last-child]:[border-color:#212c5d] [&:last-of-type]:mb-[0]!',
-              "[@media(max-width:1100px)]:mb-[65px]! [@media(max-width:1100px)]:[&::before]:left-[-15px] [@media(max-width:1100px)]:[&::before]:right-[-15px] [@media(max-width:1100px)]:[&::before]:top-[-15px] [@media(max-width:1100px)]:[&::before]:bottom-[35px] [@media(max-width:1100px)]:[&::before]:rounded-[12px]",
-              "[@media(max-width:700px)]:mb-[50px]! [@media(max-width:700px)]:[&::before]:left-[-10px] [@media(max-width:700px)]:[&::before]:right-[-10px] [@media(max-width:700px)]:[&::before]:top-[-10px]",
+              'relative isolate mb-[calc(120*var(--u))] [&::before]:[content:""] [&::before]:absolute [&::before]:z-[-1] [&::before]:left-[calc(-40*var(--u))] [&::before]:right-[calc(-40*var(--u))] [&::before]:top-[calc(-40*var(--u))] [&::before]:bottom-[calc(66*var(--u))] [&::before]:[border:1px_solid_#4da6ff66] [&::before]:rounded-[calc(16*var(--u))] [&:first-child_>div:last-child>span:last-child]:[border-color:#212c5d] [&:last-of-type]:mb-[0]',
+              "[@media(max-width:1100px)]:mb-[65px] [@media(max-width:1100px)]:[&::before]:left-[-15px] [@media(max-width:1100px)]:[&::before]:right-[-15px] [@media(max-width:1100px)]:[&::before]:top-[-15px] [@media(max-width:1100px)]:[&::before]:bottom-[35px] [@media(max-width:1100px)]:[&::before]:rounded-[12px]",
+              "[@media(max-width:700px)]:mb-[50px] [@media(max-width:700px)]:[&::before]:left-[-10px] [@media(max-width:700px)]:[&::before]:right-[-10px] [@media(max-width:700px)]:[&::before]:top-[-10px]",
             ].join(" ")}
             key={s.id}
           >
             <dl
               className={[
-                "grid grid-cols-[repeat(4,_minmax(0,_1fr))] gap-[calc(20*var(--u))] [margin:0_0_calc(20*var(--u))]!",
-                "[@media(max-width:1100px)]:gap-[12px] [@media(max-width:1100px)]:mb-[12px]!",
+                "grid grid-cols-[repeat(4,_minmax(0,_1fr))] gap-[calc(20*var(--u))] [margin:0_0_calc(20*var(--u))]",
+                "[@media(max-width:1100px)]:gap-[12px] [@media(max-width:1100px)]:mb-[12px]",
                 "[@media(max-width:700px)]:grid-cols-[repeat(2,_minmax(0,_1fr))] [@media(max-width:700px)]:gap-[10px]",
               ].join(" ")}
             >
@@ -244,9 +244,9 @@ export default function SessionListings({
                     >{k}</dt>
                     <dd
                       className={[
-                        "whitespace-pre-line [margin:calc(12*var(--u))_0_0_calc(24*var(--u))]! text-[length:calc(24*var(--u))] leading-[calc(28*var(--u))] font-medium",
-                        "[@media(max-width:1100px)]:[margin:10px_0_0_16px]! [@media(max-width:1100px)]:text-[length:17px] [@media(max-width:1100px)]:leading-[21px] [@media(max-width:1100px)]:[overflow-wrap:anywhere]",
-                        "[@media(max-width:700px)]:text-[length:16px] [@media(max-width:700px)]:leading-[21px] [@media(max-width:700px)]:ml-[0]!",
+                        "whitespace-pre-line [margin:calc(12*var(--u))_0_0_calc(24*var(--u))] text-[length:calc(24*var(--u))] leading-[calc(28*var(--u))] font-medium",
+                        "[@media(max-width:1100px)]:[margin:10px_0_0_16px] [@media(max-width:1100px)]:text-[length:17px] [@media(max-width:1100px)]:leading-[21px] [@media(max-width:1100px)]:[overflow-wrap:anywhere]",
+                        "[@media(max-width:700px)]:text-[length:16px] [@media(max-width:700px)]:leading-[21px] [@media(max-width:700px)]:ml-[0]",
                       ].join(" ")}
                     >{v}</dd>
                   </div>
@@ -254,7 +254,7 @@ export default function SessionListings({
             </dl>
             <div
               className={[
-                "relative grid grid-cols-[calc(340*var(--u))_1fr] gap-[calc(42*var(--u))] min-h-[calc(368*var(--u))] [padding:calc(24*var(--u))_calc(40*var(--u))] bg-brand-blue rounded-[calc(16*var(--u))]",
+                "has-[>a]:pb-6 relative grid grid-cols-[calc(340*var(--u))_1fr] gap-[calc(42*var(--u))] min-h-[calc(368*var(--u))] [padding:calc(24*var(--u))_calc(40*var(--u))] bg-brand-blue rounded-[calc(16*var(--u))]",
                 "[@media(max-width:1100px)]:grid-cols-[155px_1fr] [@media(max-width:1100px)]:gap-[24px] [@media(max-width:1100px)]:min-h-[0] [@media(max-width:1100px)]:[padding:25px_24px_85px] [@media(max-width:1100px)]:rounded-[12px]",
                 "[@media(max-width:700px)]:grid-cols-[1fr] [@media(max-width:700px)]:[padding:24px_20px_88px] [@media(max-width:700px)]:gap-[24px]",
               ].join(" ")}
@@ -300,9 +300,9 @@ export default function SessionListings({
                 {s.category && (
                   <p
                     className={[
-                      "whitespace-pre-line uppercase text-white w-[calc(278*var(--u))] [border-top:1px_solid_#212c5d80] mt-[calc(32*var(--u))]! pt-[calc(18*var(--u))] text-[length:calc(calc(20*var(--u))_-_var(--mobile-paragraph-reduction,0px))] leading-[calc(24*var(--u))] font-bold",
-                      "[@media(max-width:1100px)]:w-[140px] [@media(max-width:1100px)]:mt-[20px]! [@media(max-width:1100px)]:pt-[16px] [@media(max-width:1100px)]:text-[length:calc(15px_-_var(--mobile-paragraph-reduction,0px))] [@media(max-width:1100px)]:leading-[20px]",
-                      "[@media(max-width:700px)]:[border-top:0] [@media(max-width:700px)]:[border-left:1px_solid_#212c5d80] [@media(max-width:700px)]:[padding:0_0_0_18px] [@media(max-width:700px)]:[margin:0]! [@media(max-width:700px)]:w-[auto] [@media(max-width:700px)]:text-[length:calc(13px_-_var(--mobile-paragraph-reduction,0px))] [@media(max-width:700px)]:leading-[17px]",
+                      "whitespace-pre-line uppercase text-white w-[calc(278*var(--u))] [border-top:1px_solid_#212c5d80] mt-[calc(32*var(--u))] pt-[calc(18*var(--u))] text-[length:calc(calc(20*var(--u))_-_var(--mobile-paragraph-reduction,0px))] leading-[calc(24*var(--u))] font-bold",
+                      "[@media(max-width:1100px)]:w-[140px] [@media(max-width:1100px)]:mt-[20px] [@media(max-width:1100px)]:pt-[16px] [@media(max-width:1100px)]:text-[length:calc(15px_-_var(--mobile-paragraph-reduction,0px))] [@media(max-width:1100px)]:leading-[20px]",
+                      "[@media(max-width:700px)]:[border-top:0] [@media(max-width:700px)]:[border-left:1px_solid_#212c5d80] [@media(max-width:700px)]:[padding:0_0_0_18px] [@media(max-width:700px)]:[margin:0] [@media(max-width:700px)]:w-[auto] [@media(max-width:700px)]:text-[length:calc(13px_-_var(--mobile-paragraph-reduction,0px))] [@media(max-width:700px)]:leading-[17px]",
                     ].join(" ")}
                   >{s.category}</p>
                 )}
@@ -310,24 +310,24 @@ export default function SessionListings({
               <div className={""}>
                 <h3
                   className={[
-                    "whitespace-pre-line uppercase text-white text-[length:calc(36*var(--u)_-_2px)] leading-[calc(42*var(--u))] font-bold [letter-spacing:calc(0.6*var(--u))] [margin:calc(6*var(--u))_0_calc(20*var(--u))]!",
-                    "[@media(max-width:1100px)]:text-[length:22px] [@media(max-width:1100px)]:leading-[28px] [@media(max-width:1100px)]:[margin:0_0_18px]! [@media(max-width:1100px)]:whitespace-normal [@media(max-width:1100px)]:[letter-spacing:0]",
+                    "whitespace-pre-line uppercase text-white text-[length:calc(36*var(--u)_-_2px)] leading-[calc(42*var(--u))] font-bold [letter-spacing:calc(0.6*var(--u))] [margin:calc(6*var(--u))_0_calc(20*var(--u))]",
+                    "[@media(max-width:1100px)]:text-[length:22px] [@media(max-width:1100px)]:leading-[28px] [@media(max-width:1100px)]:[margin:0_0_18px] [@media(max-width:1100px)]:whitespace-normal [@media(max-width:1100px)]:[letter-spacing:0]",
                     "[@media(max-width:700px)]:text-[length:21px] [@media(max-width:700px)]:leading-[28px]",
                   ].join(" ")}
                 >{s.title}</h3>
                 {s.description && (
                   <p
                     className={[
-                      "text-[length:calc(calc(20*var(--u))_-_var(--mobile-paragraph-reduction,0px))] leading-[calc(26*var(--u))] mt-[calc(14*var(--u))]!",
-                      "[@media(max-width:1100px)]:text-[length:calc(16px_-_var(--mobile-paragraph-reduction,0px))] [@media(max-width:1100px)]:leading-[22px] [@media(max-width:1100px)]:mt-[14px]!",
+                      "text-[length:calc(calc(20*var(--u))_-_var(--mobile-paragraph-reduction,0px))] leading-[calc(26*var(--u))] mt-[calc(14*var(--u))]",
+                      "[@media(max-width:1100px)]:text-[length:calc(16px_-_var(--mobile-paragraph-reduction,0px))] [@media(max-width:1100px)]:leading-[22px] [@media(max-width:1100px)]:mt-[14px]",
                     ].join(" ")}
                   >{s.description}</p>
                 )}
                 {s.learningObjectives && (
                   <p
                     className={[
-                      "text-[length:calc(calc(20*var(--u))_-_var(--mobile-paragraph-reduction,0px))] leading-[calc(26*var(--u))] mt-[calc(14*var(--u))]!",
-                      "[@media(max-width:1100px)]:text-[length:calc(16px_-_var(--mobile-paragraph-reduction,0px))] [@media(max-width:1100px)]:leading-[22px] [@media(max-width:1100px)]:mt-[14px]!",
+                      "text-[length:calc(calc(20*var(--u))_-_var(--mobile-paragraph-reduction,0px))] leading-[calc(26*var(--u))] mt-[calc(14*var(--u))]",
+                      "[@media(max-width:1100px)]:text-[length:calc(16px_-_var(--mobile-paragraph-reduction,0px))] [@media(max-width:1100px)]:leading-[22px] [@media(max-width:1100px)]:mt-[14px]",
                     ].join(" ")}
                   >
                     <strong>WHAT YOU WILL LEARN:</strong> {s.learningObjectives}
@@ -336,8 +336,8 @@ export default function SessionListings({
                 {s.trainingMethods && (
                   <p
                     className={[
-                      "text-[length:calc(calc(20*var(--u))_-_var(--mobile-paragraph-reduction,0px))] leading-[calc(26*var(--u))] mt-[calc(14*var(--u))]!",
-                      "[@media(max-width:1100px)]:text-[length:calc(16px_-_var(--mobile-paragraph-reduction,0px))] [@media(max-width:1100px)]:leading-[22px] [@media(max-width:1100px)]:mt-[14px]!",
+                      "text-[length:calc(calc(20*var(--u))_-_var(--mobile-paragraph-reduction,0px))] leading-[calc(26*var(--u))] mt-[calc(14*var(--u))]",
+                      "[@media(max-width:1100px)]:text-[length:calc(16px_-_var(--mobile-paragraph-reduction,0px))] [@media(max-width:1100px)]:leading-[22px] [@media(max-width:1100px)]:mt-[14px]",
                     ].join(" ")}
                   >
                     <strong>HOW WE TEACH IT:</strong> {s.trainingMethods}
@@ -345,8 +345,8 @@ export default function SessionListings({
                 )}
                 <ul
                   className={[
-                    "flex flex-wrap gap-[calc(28*var(--u))] [margin:calc(40*var(--u))_calc(150*var(--u))_0_0]! [padding:0] [list-style:none] text-[length:calc(20*var(--u))] leading-[calc(28*var(--u))] font-medium",
-                    "[@media(max-width:1100px)]:[margin:24px_0_0]! [@media(max-width:1100px)]:gap-[10px_18px] [@media(max-width:1100px)]:text-[length:14px] [@media(max-width:1100px)]:leading-[20px]",
+                    "flex flex-wrap gap-[calc(28*var(--u))] [margin:calc(40*var(--u))_calc(150*var(--u))_0_0] [padding:0] [list-style:none] text-[length:calc(20*var(--u))] leading-[calc(28*var(--u))] font-medium",
+                    "[@media(max-width:1100px)]:[margin:24px_0_0] [@media(max-width:1100px)]:gap-[10px_18px] [@media(max-width:1100px)]:text-[length:14px] [@media(max-width:1100px)]:leading-[20px]",
                     "[@media(max-width:700px)]:grid [@media(max-width:700px)]:gap-[8px]",
                   ].join(" ")}
                 >

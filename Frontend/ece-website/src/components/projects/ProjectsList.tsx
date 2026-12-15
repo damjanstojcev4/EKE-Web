@@ -1,4 +1,6 @@
 "use client";
+import { buttonSizes } from "@/components/ui";
+import { twMerge } from "tailwind-merge";
 import { useState } from "react";
 import { useApi } from "@/lib/api/use-api";
 import type { ProjectRecord } from "@/lib/api/projects";
@@ -42,9 +44,9 @@ export default function ProjectsList() {
         {filters.map((item) => (
           <button
             className={[
-              "[padding:0_0_0_calc(29*var(--u))] [border:0] bg-transparent text-brand-navy text-[length:calc(28*var(--u))]! leading-[calc(37*var(--u))]! font-bold! uppercase relative [&::before]:[content:''] [&::before]:absolute [&::before]:left-0 [&::before]:top-[calc(8*var(--u))] [&::before]:w-[calc(13*var(--u))] [&::before]:h-[calc(13*var(--u))] [&::before]:[background:currentColor] [&[aria-pressed=true]]:text-brand-blue! [&:hover]:text-brand-blue!",
-              "[@media(max-width:1100px)]:text-[16px]! [@media(max-width:1100px)]:leading-[24px]! [@media(max-width:1100px)]:pl-[18px] [@media(max-width:1100px)]:[&::before]:w-[8px] [@media(max-width:1100px)]:[&::before]:h-[8px] [@media(max-width:1100px)]:[&::before]:top-[7px]",
-              "[@media(max-width:700px)]:text-[14px]!",
+              "[padding:0_0_0_calc(29*var(--u))] [border:0] bg-transparent text-brand-navy text-[length:calc(28*var(--u))] leading-[calc(37*var(--u))] font-bold uppercase relative [&::before]:[content:''] [&::before]:absolute [&::before]:left-0 [&::before]:top-[calc(8*var(--u))] [&::before]:w-[calc(13*var(--u))] [&::before]:h-[calc(13*var(--u))] [&::before]:[background:currentColor] [&[aria-pressed=true]]:text-brand-blue [&:hover]:text-brand-blue",
+              "[@media(max-width:1100px)]:text-[16px] [@media(max-width:1100px)]:leading-[24px] [@media(max-width:1100px)]:pl-[18px] [@media(max-width:1100px)]:[&::before]:w-[8px] [@media(max-width:1100px)]:[&::before]:h-[8px] [@media(max-width:1100px)]:[&::before]:top-[7px]",
+              "[@media(max-width:700px)]:text-[14px]",
             ].join(" ")}
             key={item.id}
             type="button"
@@ -73,7 +75,11 @@ export default function ProjectsList() {
           <div className="flex justify-center">
             <button
               type="button"
-              className="site-button bg-brand-navy text-surface rounded-[calc(8*var(--u))] border-0 px-[calc(20*var(--u))] py-[calc(14*var(--u))] text-[length:calc(20*var(--u))] leading-[calc(26*var(--u))] font-bold uppercase hover:bg-brand-blue focus-visible:bg-brand-blue hover:text-brand-navy! focus-visible:text-brand-navy! transition-colors [@media(max-width:1100px)]:text-[14px] [@media(max-width:1100px)]:leading-[20px] [@media(max-width:1100px)]:px-[18px] [@media(max-width:1100px)]:py-[12px]"
+              className={twMerge(
+                buttonSizes.standard,
+                "bg-brand-navy text-surface rounded-[calc(8*var(--u))] border-0 font-bold uppercase hover:bg-brand-blue",
+                "focus-visible:bg-brand-blue hover:text-brand-navy! focus-visible:text-brand-navy! transition-colors",
+              )}
               aria-controls="project-results"
               onClick={() => setVisibleCount((count) => count + PAGE_SIZE)}
             >

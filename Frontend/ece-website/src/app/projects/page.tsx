@@ -28,7 +28,7 @@ export default function ProjectsPage() {
             Projects
           </p>
           <h1
-            className="mt-[calc(17*var(--u))]! text-brand-blue text-[length:calc(110*var(--u)_-_2px)] font-bold leading-[calc(120*var(--u))] [@media(max-width:1100px)]:text-[62px] [@media(max-width:1100px)]:leading-[1.05] [@media(max-width:700px)]:text-[46px] [@media(max-width:700px)]:leading-[1.06] [@media(max-width:700px)]:mt-[25px]!"
+            className="mt-[calc(17*var(--u))] text-brand-blue text-[length:calc(110*var(--u)_-_2px)] font-bold leading-[calc(120*var(--u))] [@media(max-width:1100px)]:text-[62px] [@media(max-width:1100px)]:leading-[1.05] [@media(max-width:700px)]:text-[46px] [@media(max-width:700px)]:leading-[1.06] [@media(max-width:700px)]:mt-[25px]"
             id="projects-heading"
           >
             Lifelong Learning
@@ -39,8 +39,8 @@ export default function ProjectsPage() {
               styles.heroCopy,
               "hero-copy",
               "absolute left-[calc(594*var(--u))] top-[calc(477*var(--u))] w-[calc(1143*var(--u))] text-[length:calc(calc(24*var(--u))_-_var(--mobile-paragraph-reduction,0px))] leading-[calc(32*var(--u))] text-white",
-              "[@media(max-width:1100px)]:static [@media(max-width:1100px)]:w-auto [@media(max-width:1100px)]:text-[length:calc(18px_-_var(--mobile-paragraph-reduction,0px))] [@media(max-width:1100px)]:leading-[1.5] [@media(max-width:1100px)]:mt-[25px]! [@media(max-width:1100px)]:max-w-[850px]",
-              "[@media(max-width:700px)]:static [@media(max-width:700px)]:w-auto [@media(max-width:700px)]:text-[length:calc(18px_-_var(--mobile-paragraph-reduction,0px))] [@media(max-width:700px)]:leading-[1.5] [@media(max-width:700px)]:mt-[28px]!",
+              "[@media(max-width:1100px)]:static [@media(max-width:1100px)]:w-auto [@media(max-width:1100px)]:text-[length:calc(18px_-_var(--mobile-paragraph-reduction,0px))] [@media(max-width:1100px)]:leading-[1.5] [@media(max-width:1100px)]:mt-[25px] [@media(max-width:1100px)]:max-w-[850px]",
+              "[@media(max-width:700px)]:static [@media(max-width:700px)]:w-auto [@media(max-width:700px)]:text-[length:calc(18px_-_var(--mobile-paragraph-reduction,0px))] [@media(max-width:700px)]:leading-[1.5] [@media(max-width:700px)]:mt-[28px]",
             ].join(" ")}
           >
             EKE began with a simple desire to bring the life-changing
@@ -52,7 +52,7 @@ export default function ProjectsPage() {
             supported.
           </p>
           <div
-            className={`${styles.heroPhoto} absolute top-[calc(765*var(--u))] left-[calc(80*var(--u))] w-[calc(1760*var(--u))] [@media(max-width:1100px)]:static [@media(max-width:1100px)]:w-auto [@media(max-width:1100px)]:mt-[40px] [@media(max-width:700px)]:static [@media(max-width:700px)]:w-auto [@media(max-width:700px)]:mt-[40px]`}
+            className="absolute top-[calc(765*var(--u))] left-[calc(80*var(--u))] w-[calc(1760*var(--u))] [@media(max-width:1100px)]:static [@media(max-width:1100px)]:w-auto [@media(max-width:1100px)]:mt-[40px] [@media(max-width:700px)]:static [@media(max-width:700px)]:w-auto [@media(max-width:700px)]:mt-[40px]"
           >
             <img
               className="w-full h-auto [@media(max-width:700px)]:h-[230px] [@media(max-width:700px)]:object-cover [@media(max-width:700px)]:[border-radius:16px_16px_0_0]"
@@ -61,7 +61,7 @@ export default function ProjectsPage() {
               width={1760}
               height={378}
             />
-            <Stripe />
+            <Stripe className="mt-[calc(19*var(--u))] [@media(max-width:700px)]:h-2.5 [@media(max-width:700px)]:mt-3" accentClassName="w-[calc(162*var(--u))] [@media(max-width:700px)]:w-[60px]" />
           </div>
         </section>
         <div className="[margin:0_calc(81*var(--u))] [padding:calc(138*var(--u))_calc(16*var(--u))_0] h-[calc(541*var(--u))] [border-bottom:1px_solid_#212c5d40] [@media(max-width:1100px)]:h-auto [@media(max-width:1100px)]:[padding:60px_0] [@media(max-width:700px)]:h-auto [@media(max-width:700px)]:[margin:0_24px] [@media(max-width:700px)]:[padding:50px_0]">
@@ -95,10 +95,10 @@ export default function ProjectsPage() {
               </h2>
               <div
                 className={[
-                  "pt-[calc(8*var(--u))] text-[length:calc(20*var(--u))] leading-[calc(32*var(--u))] [&_p_+_p]:mt-[calc(34*var(--u))]!",
-                  "[@media(min-width:1101px)]:pt-[calc(11*var(--u))] [@media(min-width:1101px)]:[&_p_+_p]:mt-[calc(32*var(--u))]!",
+                  "pt-[calc(8*var(--u))] text-[length:calc(20*var(--u))] leading-[calc(32*var(--u))] [&_p_+_p]:mt-[calc(34*var(--u))]",
+                  "[@media(min-width:1101px)]:pt-[calc(11*var(--u))] [@media(min-width:1101px)]:[&_p_+_p]:mt-[calc(32*var(--u))]",
                   "[@media(max-width:1100px)]:text-[16px] [@media(max-width:1100px)]:leading-[1.5]",
-                  "[@media(max-width:700px)]:pt-[30px] [@media(max-width:700px)]:text-[18px] [@media(max-width:700px)]:[&_p_+_p]:mt-[24px]!",
+                  "[@media(max-width:700px)]:pt-[30px] [@media(max-width:700px)]:text-[18px] [@media(max-width:700px)]:[&_p_+_p]:mt-[24px]",
                 ].join(" ")}
               >
                 <p>
@@ -120,9 +120,9 @@ export default function ProjectsPage() {
             </div>
           </div>
           <div
-            className={`${styles.programStripe} [margin:calc(17*var(--u))_calc(81*var(--u))_0] [@media(max-width:700px)]:[margin:12px_24px_0]`}
+            className="[margin:calc(17*var(--u))_calc(81*var(--u))_0] [@media(max-width:700px)]:[margin:12px_24px_0]"
           >
-            <Stripe />
+            <Stripe className="[@media(max-width:700px)]:h-2.5" />
           </div>
           <div className="mt-[calc(185*var(--u))] [@media(max-width:700px)]:mt-[50px]">
             {programs.map((program) => (
@@ -148,7 +148,7 @@ export default function ProjectsPage() {
                 <div
                   className={`${styles.programText} [&::after]:[content:''] [&::after]:block [&::after]:[border-bottom:1px_solid_#212c5d40] [&::after]:mt-[calc(42*var(--u))] [@media(max-width:700px)]:[&::after]:mt-[30px]`}
                 >
-                  <h3 className="text-[length:calc(44*var(--u)_-_2px)] leading-[calc(52*var(--u))] font-bold whitespace-pre-line [margin:calc(-6*var(--u))_0_calc(28*var(--u))]! [@media(max-width:1100px)]:text-[26px] [@media(max-width:1100px)]:leading-[1.2] [@media(max-width:700px)]:text-[26px] [@media(max-width:700px)]:[margin:0_0_20px]! [@media(max-width:700px)]:whitespace-normal">
+                  <h3 className="text-[length:calc(44*var(--u)_-_2px)] leading-[calc(52*var(--u))] font-bold whitespace-pre-line [margin:calc(-6*var(--u))_0_calc(28*var(--u))] [@media(max-width:1100px)]:text-[26px] [@media(max-width:1100px)]:leading-[1.2] [@media(max-width:700px)]:text-[26px] [@media(max-width:700px)]:[margin:0_0_20px] [@media(max-width:700px)]:whitespace-normal">
                     {program.title}
                   </h3>
                   <p className="text-[length:calc(calc(20*var(--u))_-_var(--mobile-paragraph-reduction,0px))] leading-[calc(32*var(--u))] pr-[calc(110*var(--u))] [@media(max-width:1100px)]:text-[length:calc(16px_-_var(--mobile-paragraph-reduction,0px))] [@media(max-width:1100px)]:leading-[1.5] [@media(max-width:1100px)]:pr-[0] [@media(max-width:700px)]:text-[length:calc(17px_-_var(--mobile-paragraph-reduction,0px))] [@media(max-width:700px)]:leading-[1.5]">
@@ -169,7 +169,7 @@ export default function ProjectsPage() {
               Project Outputs
             </p>
             <h2
-              className="text-[length:calc(100*var(--u)_-_2px)] leading-[calc(100*var(--u))] font-bold mt-[calc(38*var(--u))]! [@media(max-width:700px)]:text-[41px] [@media(max-width:700px)]:leading-[1.05] [@media(max-width:700px)]:mt-[25px]! [@media(max-width:700px)]:[&_br]:hidden"
+              className="text-[length:calc(100*var(--u)_-_2px)] leading-[calc(100*var(--u))] font-bold mt-[calc(38*var(--u))] [@media(max-width:700px)]:text-[41px] [@media(max-width:700px)]:leading-[1.05] [@media(max-width:700px)]:mt-[25px] [@media(max-width:700px)]:[&_br]:hidden"
               id="outputs-heading"
             >
               The Practical Results
@@ -212,10 +212,10 @@ export default function ProjectsPage() {
               {outputs.map((output) => (
                 <article
                   className={[
-                    "ml-[calc(120*var(--u))] w-[calc(840*var(--u))] min-h-[calc(324*var(--u))] [&:nth-child(even)]:ml-[calc(781*var(--u))] [&:nth-child(even)]:w-[calc(865*var(--u))] [&:nth-child(2)]:min-h-[calc(354*var(--u))] [&:nth-child(3)]:min-h-[calc(304*var(--u))] [&:nth-child(4)]:min-h-[calc(326*var(--u))] [&:nth-child(5)]:min-h-[calc(312*var(--u))] [&:nth-child(-n_+_2)_p]:mt-[calc(28*var(--u))]!",
+                    "ml-[calc(120*var(--u))] w-[calc(840*var(--u))] min-h-[calc(324*var(--u))] [&:nth-child(even)]:ml-[calc(781*var(--u))] [&:nth-child(even)]:w-[calc(865*var(--u))] [&:nth-child(2)]:min-h-[calc(354*var(--u))] [&:nth-child(3)]:min-h-[calc(304*var(--u))] [&:nth-child(4)]:min-h-[calc(326*var(--u))] [&:nth-child(5)]:min-h-[calc(312*var(--u))] [&:nth-child(-n_+_2)_p]:mt-[calc(28*var(--u))]",
                     "[@media(min-width:1101px)]:[&:nth-child(1)]:min-h-[calc(313*var(--u))] [@media(min-width:1101px)]:[&:nth-child(2)]:min-h-[calc(360*var(--u))] [@media(min-width:1101px)]:[&:nth-child(4)]:min-h-[calc(327*var(--u))] [@media(min-width:1101px)]:[&:nth-child(5)]:min-h-[calc(315*var(--u))]",
                     "[@media(max-width:1100px)]:w-[75%] [@media(max-width:1100px)]:min-h-[0] [@media(max-width:1100px)]:[margin:0_0_40px] [@media(max-width:1100px)]:[&:nth-child(even)]:w-[75%] [@media(max-width:1100px)]:[&:nth-child(even)]:min-h-[0] [@media(max-width:1100px)]:[&:nth-child(even)]:[margin:0_0_40px] [@media(max-width:1100px)]:[&:nth-child(even)]:ml-[25%]",
-                    "[@media(max-width:700px)]:w-auto [@media(max-width:700px)]:[margin:0_0_40px] [@media(max-width:700px)]:[&:nth-child(even)]:w-auto [@media(max-width:700px)]:[&:nth-child(even)]:[margin:0_0_40px] [@media(max-width:700px)]:[&:nth-child(n)_p]:mt-[18px]! [@media(max-width:700px)]:[&:nth-child(n)_p]:text-[length:calc(18px_-_var(--mobile-paragraph-reduction,0px))]",
+                    "[@media(max-width:700px)]:w-auto [@media(max-width:700px)]:[margin:0_0_40px] [@media(max-width:700px)]:[&:nth-child(even)]:w-auto [@media(max-width:700px)]:[&:nth-child(even)]:[margin:0_0_40px] [@media(max-width:700px)]:[&:nth-child(n)_p]:mt-[18px] [@media(max-width:700px)]:[&:nth-child(n)_p]:text-[length:calc(18px_-_var(--mobile-paragraph-reduction,0px))]",
                   ].join(" ")}
                   key={output.title}
                 >
@@ -228,7 +228,7 @@ export default function ProjectsPage() {
                   >
                     {output.title}
                   </h3>
-                  <p className="text-[length:calc(calc(24*var(--u))_-_var(--mobile-paragraph-reduction,0px))] leading-[calc(32*var(--u))] [@media(max-width:1100px)]:text-[length:calc(17px_-_var(--mobile-paragraph-reduction,0px))] [@media(max-width:1100px)]:leading-[1.5] [@media(max-width:1100px)]:mt-[15px]!">
+                  <p className="text-[length:calc(calc(24*var(--u))_-_var(--mobile-paragraph-reduction,0px))] leading-[calc(32*var(--u))] [@media(max-width:1100px)]:text-[length:calc(17px_-_var(--mobile-paragraph-reduction,0px))] [@media(max-width:1100px)]:leading-[1.5] [@media(max-width:1100px)]:mt-[15px]">
                     <EmphasizedText
                       text={output.text}
                       phrases={output.emphasis}
@@ -239,7 +239,7 @@ export default function ProjectsPage() {
             </div>
           </div>
         </section>
-        <PartnerSection />
+        <PartnerSection stripeClassName="w-full ml-0" />
       </main>
       <Footer />
     </div>

@@ -14,9 +14,6 @@
   transform: scale(var(--s));
   transform-origin: top left;
 }
-.facts :global(.stripe span:first-child) {
-  width: calc(162 * var(--u));
-}
 .partnerGrid img {
   width: 100%;
   height: 100%;
