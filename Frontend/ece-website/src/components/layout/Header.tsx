@@ -148,18 +148,37 @@ export default function Header() {
             <Link className="menu-contact" href="/contact" onClick={close} aria-current={isCurrentPage("/contact") ? "page" : undefined}>
               Contact
             </Link>
-            <div className="menu-social">
-              <div className="menu-social-icons">
-                <a className="menu-facebook" href="https://www.facebook.com/EKEBitola" aria-label="EKE on Facebook">
-                  <img src="/assets/basil-facebook-solid.svg" alt="" />
-                </a>
-                <a href="https://www.instagram.com/eke.bitola/" aria-label="EKE on Instagram">
-                  <img src="/assets/vector.svg" alt="" />
-                </a>
-                <span title="LinkedIn destination not supplied"><img src="/assets/group.svg" alt="LinkedIn" /></span>
-                <span title="X destination not supplied"><img src="/assets/vector2.svg" alt="X" /></span>
-                <span title="YouTube destination not supplied"><img src="/assets/vector1.svg" alt="YouTube" /></span>
-              </div>
+            <div className="menu-social-icons">
+              <a href="https://www.facebook.com/EKEBitola" aria-label="EKE on Facebook">
+                <picture>
+                  <source media="(max-width: 700px)" srcSet="/assets/menu-fb-mobile.svg" />
+                  <img src="/assets/menu-fb.svg" alt="" width={35} height={34} />
+                </picture>
+              </a>
+              <a href="https://www.instagram.com/eke.bitola/" aria-label="EKE on Instagram">
+                <picture>
+                  <source media="(max-width: 700px)" srcSet="/assets/menu-ig-mobile.svg" />
+                  <img src="/assets/menu-ig.svg" alt="" width={34} height={34} />
+                </picture>
+              </a>
+              <span title="LinkedIn destination not supplied">
+                <picture>
+                  <source media="(max-width: 700px)" srcSet="/assets/menu-linkedin-mobile.svg" />
+                  <img src="/assets/menu-linkedin.svg" alt="LinkedIn" width={34} height={34} />
+                </picture>
+              </span>
+              <span title="X destination not supplied">
+                <picture>
+                  <source media="(max-width: 700px)" srcSet="/assets/menu-x-mobile.svg" />
+                  <img src="/assets/menu-x.svg" alt="X" width={34} height={34} />
+                </picture>
+              </span>
+              <span title="YouTube destination not supplied">
+                <picture>
+                  <source media="(max-width: 700px)" srcSet="/assets/menu-yt-mobile.svg" />
+                  <img src="/assets/menu-yt.svg" alt="YouTube" width={46} height={34} />
+                </picture>
+              </span>
             </div>
           </div>
           <p className="menu-tagline">Engage.Empower.<br />Transform.</p>

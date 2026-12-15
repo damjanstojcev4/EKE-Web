@@ -19,26 +19,25 @@ export default function Footer() {
           <strong>Social</strong>
           <div className="social-icons">
             <a
-              className="social-facebook"
               href="https://www.facebook.com/EKEBitola"
               aria-label="EKE on Facebook"
             >
-              <img src="/assets/basil-facebook-solid.svg" alt="" />
+              <img src="/assets/menu-fb-mobile.svg" alt="" width={34} height={34} />
             </a>
             <a
               href="https://www.instagram.com/eke.bitola/"
               aria-label="EKE on Instagram"
             >
-              <img src="/assets/vector.svg" alt="" />
+              <img src="/assets/menu-ig-mobile.svg" alt="" width={34} height={34} />
             </a>
             <span title="LinkedIn destination not supplied">
-              <img src="/assets/group.svg" alt="LinkedIn" />
+              <img src="/assets/menu-linkedin-mobile.svg" alt="LinkedIn" width={34} height={34} />
             </span>
             <span title="X destination not supplied">
-              <img src="/assets/vector2.svg" alt="X" />
+              <img src="/assets/menu-x-mobile.svg" alt="X" width={34} height={34} />
             </span>
             <span title="YouTube destination not supplied">
-              <img src="/assets/vector1.svg" alt="YouTube" />
+              <img src="/assets/menu-yt-mobile.svg" alt="YouTube" width={49} height={34} />
             </span>
           </div>
           <Divider file="line13.svg" />
