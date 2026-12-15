@@ -21,9 +21,17 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
+      - name: Require the repository staging branch for PRs to main
+        if: github.event_name == 'pull_request' && github.base_ref == 'main' && (github.head_ref != 'staging' || github.event.pull_request.head.repo.full_name != github.repository)
+        run: |
+          echo 'Production pull requests must come from the staging branch in this repository.' >&2
+          exit 1
       - uses: actions/checkout@v4
       - run: bash -n deploy/release.sh && bash -n deploy/activate-release.sh
       - run: bash deploy/test-release.sh
+      - run: bash deploy/test-legacy-production-backend.sh
+      - run: bash deploy/production/test-deployment.sh
+      - run: bash deploy/production/test-guard.sh
   frontend:
     name: Frontend checks
     runs-on: ubuntu-latest
@@ -34,7 +42,7 @@ jobs:
     env:
       NEXT_TELEMETRY_DISABLED: '1'
       NEXT_PUBLIC_EXISTING_SITE_URL: ${{ inputs.existing_site_url }}
-      PRODUCTION_SITE_URL: ${{ vars.PRODUCTION_FRONTEND_URL }}
+      PRODUCTION_SITE_URL: ${{ inputs.seo_environment == 'production' && 'https://ekebitola.org' || vars.PRODUCTION_FRONTEND_URL }}
       SEO_ENVIRONMENT: ${{ inputs.seo_environment || 'staging' }}
     steps:
       - uses: actions/checkout@v4
@@ -66,6 +74,8 @@ jobs:
           python3 "$GITHUB_WORKSPACE/deploy/test-project-details-nginx.py" \
             --nginx "$nginx_bundle/usr/sbin/nginx" \
             --export-root "$GITHUB_WORKSPACE/Frontend/ece-website/out"
+          python3 "$GITHUB_WORKSPACE/deploy/production/test-nginx.py" \
+            --nginx "$nginx_bundle/usr/sbin/nginx"
       - uses: actions/upload-artifact@v4
         with:
           name: frontend

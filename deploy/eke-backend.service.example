@@ -1,6 +1,5 @@
-# TEMPLATE: replace ENVIRONMENT with staging (port 18081) or production (18082).
-# Replace RUNTIME_ACCOUNT with eke-staging-backend for staging or eke-production for production.
-# Install as /etc/systemd/system/eke-ENVIRONMENT-backend.service after review.
+# Staging template. Replace ENVIRONMENT with staging and RUNTIME_ACCOUNT with eke-staging-backend.
+# Production uses production/eke-production-backend.service.example and its controlled cutover.
 [Unit]
 Description=EKE ENVIRONMENT backend
 After=network.target
