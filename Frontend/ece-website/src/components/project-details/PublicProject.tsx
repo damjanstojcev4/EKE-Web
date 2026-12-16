@@ -2,7 +2,6 @@
 import { formatGrant } from "@/lib/project-format";
 import Link from "next/link";
 import Header from "@/components/layout/Header";
-import Footer from "@/components/layout/Footer";
 import { Stripe, buttonSizes } from "@/components/ui";
 import ArticleContent from "@/components/news/ArticleContent";
 import { articleBlocks } from "@/lib/api/news";
@@ -229,7 +228,7 @@ export default function PublicProject({ slug }: { slug: string | null }) {
             <div
               className={[
                 styles.content,
-                "[&_h2]:relative [&_h2]:before:content-[''] [&_h2]:before:absolute [&_h2]:before:left-0 [&_h2]:before:top-0 [&_h2]:before:-translate-y-1/2 [&_h2]:before:size-[clamp(10px,calc(17*var(--u)),17px)] [&_h2]:before:bg-brand-blue",
+                "[&>h2]:relative [&>h2]:before:content-[''] [&>h2]:before:absolute [&>h2]:before:left-0 [&>h2]:before:top-0 [&>h2]:before:-translate-y-1/2 [&>h2]:before:size-[clamp(10px,calc(17*var(--u)),17px)] [&>h2]:before:bg-brand-blue",
                 "min-h-[calc(1592*var(--u))] [padding:calc(151*var(--u))_calc(80*var(--u))_calc(145*var(--u))]",
                 "[@media(max-width:1100px)]:min-h-0 [@media(max-width:1100px)]:[padding:72px_32px]",
                 "[@media(max-width:700px)]:[padding:56px_24px]",
@@ -309,6 +308,7 @@ export default function PublicProject({ slug }: { slug: string | null }) {
                       "mt-[calc(40*var(--u))] border border-solid border-white rounded-[calc(6*var(--u))] bg-transparent text-white font-bold uppercase",
                       "[&:not([aria-disabled=true]):is(:hover,:active,:focus-visible)]:bg-brand-blue [&:not([aria-disabled=true]):is(:hover,:active,:focus-visible)]:text-brand-navy [&:not([aria-disabled=true]):is(:hover,:active,:focus-visible)]:border-brand-blue",
                       "[@media(max-width:1100px)]:mt-[24px]",
+                      "[@media(max-width:700px)]:flex [@media(max-width:700px)]:mx-auto",
                     ].join(" ")}
                     href={mediaUrl(p.pdfUrl)}
                     download
@@ -337,7 +337,6 @@ export default function PublicProject({ slug }: { slug: string | null }) {
           </>
         )}
       </main>
-      <Footer />
     </div>
   );
 }

@@ -17,6 +17,8 @@ import ProjectMultiSelect, { selectedValues } from "./ProjectMultiSelect";
 import { AdminUsers, PasswordChange } from "./AdminUsers";
 import type { AdminIdentity } from "@/lib/admin-api";
 import SessionAdmin from "./SessionAdmin";
+import ArticleContentField from "./ArticleContentField";
+import MarkdownField from "./MarkdownField";
 import s from "./admin.module.css";
 import {
   publicationState,
@@ -916,32 +918,11 @@ export default function AdminDashboard() {
                             }
                           />
                         </label>
-                        <label className={s.full}>
-                          Article content (JSON blocks)
-                          <textarea
-                            rows={10}
-                            value={editor.contentJson}
-                            onChange={(e) =>
-                              field("contentJson", e.target.value)
-                            }
-                          />
-                          <span>
-                            Example:{" "}
-                            {JSON.stringify([
-                              {
-                                type: "paragraph",
-                                text: [
-                                  {
-                                    text: "Verified article text",
-                                    strong: true,
-                                  },
-                                ],
-                              },
-                            ])}
-                            . Supported types: paragraph, heading, list. No
-                            HTML.
-                          </span>
-                        </label>
+                        <ArticleContentField
+                          key={editor.id || "new-news"}
+                          value={editor.contentJson}
+                          onChange={(value) => field("contentJson", value)}
+                        />
                         <label>
                           Related article IDs
                           <input
@@ -1032,10 +1013,13 @@ export default function AdminDashboard() {
                         <label className={s.full}>Download paragraph<textarea aria-label="Download paragraph" rows={4} maxLength={4000} value={editor.downloadDescription} onChange={e => field("downloadDescription", e.target.value)} /></label>
                         <ProjectLogos value={editor.partnerMediaJson} onChange={value => field("partnerMediaJson", value)} onBusy={setBusy} onError={handleError} />
                         {(["background", "objectives", "implementation"] as const).map(key => (
-                          <label key={key} className={s.full}>
-                            {key.charAt(0).toUpperCase() + key.slice(1)} *
-                            <textarea required rows={6} maxLength={10000} value={editor[key]} onChange={e => field(key, e.target.value)} />
-                          </label>
+                          <MarkdownField
+                            key={`${editor.id || "new-project"}-${key}`}
+                            label={key.charAt(0).toUpperCase() + key.slice(1)}
+                            required
+                            value={editor[key]}
+                            onChange={(value) => field(key, value)}
+                          />
                         ))}
                         {editor.id && [
                           ["removeImage", "Summary Photo"],

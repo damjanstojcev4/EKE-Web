@@ -16,7 +16,10 @@ test("news links survive refresh and adapt to the viewport", async ({
     publishedAt: featuredNews.publishedAt,
     heroUrl: "/api/uploads/news/hungary.webp",
     introduction: details.introduction.map((run) => run.text).join(""),
-    contentJson: JSON.stringify(details.content),
+    contentJson: JSON.stringify([
+      ...details.content,
+      { type: "markdown", text: "**How to apply**\n\n1. Read the guidelines\n2. Submit the form" },
+    ]),
   };
   const rows = [
     article,
@@ -73,6 +76,8 @@ test("news links survive refresh and adapt to the viewport", async ({
   await expect(
     page.getByRole("heading", { name: "Funding and Perks" }),
   ).toBeVisible();
+  await expect(page.locator("strong").filter({ hasText: "How to apply" })).toBeVisible();
+  await expect(page.locator("ol li").filter({ hasText: "Read the guidelines" })).toBeVisible();
   await page.reload();
   await expect(
     page.getByRole("heading", { name: article.title }),

@@ -20,7 +20,7 @@ assert.deepEqual(Object.keys(reference.captures).filter(key=>reference.captures[
 const probe=read(path.join(base,'signoff/original/probe.json.gz'));
 const summary=JSON.parse(fs.readFileSync(path.join(base,'signoff/summary.json')));
 assert(summary.cases.every(c=>c.detailsIdentical));
-const allowed=new Set(['/assets/projects-page/Rectangle 66.png','/assets/projects-page/Group 648.png','/assets/projects-page/Group 674.png','/assets/group2.svg','/assets/group3.svg','/assets/group4.svg','/assets/group5.svg']);
+const allowed=new Set(['/assets/projects-page/projects.webp','/assets/projects-page/Group 648.png','/assets/projects-page/Group 674.png','/assets/group2.svg','/assets/group3.svg','/assets/group4.svg','/assets/group5.svg']);
 const review=[];
 for(const [key,target]of Object.entries(targets)){
  const oldBytes=fs.readFileSync(path.join(base,'before',key+'.png')),newBytes=fs.readFileSync(path.join(base,'control',key+'.png'));

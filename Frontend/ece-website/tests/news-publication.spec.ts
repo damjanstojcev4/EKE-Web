@@ -45,6 +45,7 @@ async function mockApi(page: Page, initial: NewsRecord[] = []) {
       id: previous?.id || 10, title: fields.title, shortDescription: fields.shortDescription,
       instagramUrl: fields.instagramUrl, category: fields.category as NewsRecord["category"],
       imageUrl: previous?.imageUrl || null, imageAlt: fields.imageAlt,
+      contentJson: fields.contentJson,
       published: fields.published === "true", publishedAt: fields.publishedAt || previous?.publishedAt || null,
     };
     records = [...records.filter(n => n.id !== saved.id), saved];
@@ -59,12 +60,16 @@ test("editor creates draft, schedules, reschedules, publishes now, edits and unp
   await page.getByRole("button", { name: "Add news", exact: true }).click();
   await page.getByLabel("Title *", { exact: true }).fill("Community story");
   await page.getByLabel("Summary / excerpt").fill("Community summary");
+  const markdown = "**Community update**\n\n- Event details";
+  await page.getByLabel("Article content", { exact: true }).fill(markdown);
   await page.getByRole("button", { name: "Save changes", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Community story", exact: true })).toBeVisible();
   expect(writes[0].published).toBe("false");
+  expect(JSON.parse(writes[0].contentJson)).toEqual([{ type: "markdown", text: markdown }]);
   const edit = () => page.getByRole("button", { name: "Edit Community story", exact: true }).click();
   const save = () => page.getByRole("button", { name: "Save changes", exact: true }).click();
   await edit();
+  await expect(page.getByLabel("Article content", { exact: true })).toHaveValue(markdown);
   await page.getByLabel("Publication status").selectOption("scheduled");
   await page.getByLabel("Publication date and time").fill("2100-01-01T13:00");
   await save();

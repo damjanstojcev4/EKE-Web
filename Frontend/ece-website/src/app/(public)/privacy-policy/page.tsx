@@ -1,7 +1,6 @@
 import { pageMetadata } from "@/lib/seo";
 import { BreadcrumbStructuredData } from "@/components/SeoStructuredData";
 import Header from "@/components/layout/Header";
-import Footer from "@/components/layout/Footer";
 import styles from "./page.module.css";
 
 export const metadata = pageMetadata("privacy");
@@ -444,7 +443,6 @@ export default function PrivacyPolicyPage() {
           </section>
         </article>
       </main>
-      <Footer />
     </div>
   );
 }

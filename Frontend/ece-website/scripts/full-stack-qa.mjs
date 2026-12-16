@@ -112,7 +112,7 @@ try {
   const image = {
     name: "local.png",
     mimeType: "image/png",
-    buffer: await readFile("public/assets/projects-page/Rectangle 66.png"),
+    buffer: await readFile("public/assets/projects-page/Rectangle 95.png"),
   };
   const pdf = {
     name: "local.pdf",

@@ -252,6 +252,7 @@ export default function ContactForm() {
             "[&:is(:hover,:active,:focus-visible)]:bg-brand-blue [&:is(:hover,:active,:focus-visible)]:text-brand-navy!",
             "bg-surface text-brand-navy border-0 rounded-[calc(5*var(--u))] text-[length:calc(18*var(--u))] leading-[1.35]",
             "font-bold uppercase [@media(max-width:1100px)]:text-[14px] [@media(max-width:768px)]:rounded-[5px]",
+            "[@media(max-width:700px)]:mx-auto",
           )}
         >
           {sending && <span aria-hidden="true" className="mr-2 inline-block size-3 rounded-full border-2 border-current border-r-transparent motion-safe:animate-spin" />}

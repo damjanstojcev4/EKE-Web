@@ -2,6 +2,7 @@ import { externalUrl } from "@/lib/api/client";
 import { Fragment } from "react";
 import type { ArticleContentBlock, ArticleText } from "@/types/news";
 import PendingControl from "./PendingControl";
+import MarkdownContent from "./MarkdownContent";
 
 export function ArticleTextRuns({ runs }: { runs: ArticleText[] }) {
   return runs.map((run, index) => {
@@ -32,6 +33,8 @@ export default function ArticleContent({
 }) {
   return blocks.map((block, index) => {
     switch (block.type) {
+      case "markdown":
+        return <MarkdownContent key={index} text={block.text} />;
       case "heading":
         return <h2 key={index}>{block.text}</h2>;
       case "paragraph":

@@ -79,10 +79,6 @@
   left: calc(86 * var(--u));
   top: calc(1273 * var(--u));
 }
-.page :global(.footer) {
-  height: calc(577 * var(--u));
-  padding-top: calc(148 * var(--u));
-}
 @media (min-width: 1101px) {
   .hero h1 {
     margin-left: calc(-4 * var(--u));
@@ -182,9 +178,5 @@
     left: -250px;
     top: 1000px;
     transform: scale(0.5);
-  }
-  .page :global(.footer) {
-    height: auto;
-    padding-top: 75px;
   }
 }

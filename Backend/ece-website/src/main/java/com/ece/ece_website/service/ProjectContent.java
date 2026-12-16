@@ -20,6 +20,8 @@ public class ProjectContent {
             } else if (active) {
                 if (block.path("type").asText().equals("paragraph")) {
                     for (JsonNode run : block.path("text")) text.append(run.path("text").asText());
+                } else if (block.path("type").asText().equals("markdown")) {
+                    text.append(block.path("text").asText());
                 } else if (block.path("type").asText().equals("list")) {
                     for (JsonNode item : block.path("items")) text.append(item.path("title").asText()).append(" ").append(item.path("text").asText()).append("\n");
                 }
@@ -55,7 +57,7 @@ public class ProjectContent {
 
     private void append(ArrayNode blocks, String name, String value) {
         blocks.addObject().put("type", "heading").put("text", name);
-        blocks.addObject().put("type", "paragraph").putArray("text").addObject().put("text", value.trim());
+        blocks.addObject().put("type", "markdown").put("text", value.trim());
     }
     private static ArrayNode read(String content) {
         try { JsonNode node = JSON.readTree(content == null || content.isBlank() ? "[]" : content); return node instanceof ArrayNode array ? array : JSON.createArrayNode(); }

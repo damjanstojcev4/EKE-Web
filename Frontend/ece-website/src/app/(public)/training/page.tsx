@@ -1,7 +1,6 @@
 import { pageMetadata } from "@/lib/seo";
 import { BreadcrumbStructuredData } from "@/components/SeoStructuredData";
 import Header from "@/components/layout/Header";
-import Footer from "@/components/layout/Footer";
 import { Button, Stripe } from "@/components/ui";
 import SessionListings from "@/components/SessionListings";
 import { trainingThemes } from "@/data/training.mock";
@@ -19,9 +18,9 @@ function ThemeBanner({
   image?: string;
 }) {
   return (
-    <div className={`${styles.themeBanner} grid grid-cols-[60fr_5.76fr_34.24fr] items-center w-[min(100%,calc(628*var(--u)))] aspect-[628/194] [@media(max-width:1100px)]:w-full`} aria-hidden="true">
+    <div className={`${styles.themeBanner} grid grid-cols-[60fr_5.76fr_34.24fr] grid-rows-[minmax(0,1fr)] items-center w-[min(100%,calc(628*var(--u)))] aspect-[628/194] [@media(max-width:1100px)]:w-full`} aria-hidden="true">
       <img className="row-start-1 col-[2/4] w-full h-[76.8%] object-cover rounded-r-[calc(24*var(--u))]" src={asset(image)} alt="" width={215} height={149} />
-      <img className="row-start-1 col-[1/3] z-1 size-full object-cover mask-[linear-gradient(to_right,black_91%,transparent)]" src={asset(illustration)} alt="" width={413} height={194} />
+      <img className="row-start-1 col-[1/3] z-1 size-full object-cover object-top mask-[linear-gradient(to_right,black_91%,transparent)]" src={asset(illustration)} alt="" width={413} height={194} />
     </div>
   );
 }
@@ -99,7 +98,7 @@ export default function TrainingPage() {
                 "[@media(max-width:1100px)]:h-[230px] [@media(max-width:1100px)]:rounded-[20px_20px_0_0]",
                 "[@media(max-width:700px)]:h-[180px]",
               ].join(" ")}
-              src={asset("Rectangle 66.png")}
+              src={asset("training.webp")}
               alt="A network connecting people across communities"
               width={1760}
               height={378}
@@ -436,6 +435,7 @@ export default function TrainingPage() {
             className={[
               "text-right mr-[calc(70*var(--u))]",
               "[@media(max-width:1100px)]:[margin:30px_0_0]",
+              "[@media(max-width:700px)]:text-left",
             ].join(" ")}
           >
             <Button light compact href="/contact">
@@ -444,7 +444,6 @@ export default function TrainingPage() {
           </div>
         </section>
       </main>
-      <Footer />
     </div>
   );
 }

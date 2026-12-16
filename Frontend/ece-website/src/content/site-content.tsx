@@ -174,9 +174,11 @@ export const siteContent = {
       "[word-break:break-word] font-bold leading-[0] not-italic text-[calc(100*var(--u)-2px)] text-[color:var(--dark-blue,#212c5d)] uppercase whitespace-nowrap",
     content: (
       <>
-        <span className="block leading-[calc(100*var(--u))] mb-0 whitespace-pre">{`the people behind `}</span>
+        <span className="block leading-[calc(100*var(--u))] mb-0 whitespace-pre">
+          <span className="team-title-highlight">the people behind</span>
+        </span>
         <span className="block leading-[calc(100*var(--u))] whitespace-pre">
-          the vision
+          <span className="team-title-highlight">the vision</span>
         </span>
       </>
     ),

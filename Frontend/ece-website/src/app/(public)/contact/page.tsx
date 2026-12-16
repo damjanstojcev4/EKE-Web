@@ -3,7 +3,6 @@ import { twMerge } from "tailwind-merge";
 import { pageMetadata } from "@/lib/seo";
 import { BreadcrumbStructuredData } from "@/components/SeoStructuredData";
 import Header from "@/components/layout/Header";
-import Footer from "@/components/layout/Footer";
 import { Arrow } from "@/components/ui";
 import ContactForm from "@/components/contact/ContactForm";
 import PartnerFormNotice from "@/components/contact/PartnerFormNotice";
@@ -88,6 +87,7 @@ export default function ContactPage() {
                   "rounded-[calc(7*var(--u))] uppercase font-bold bg-surface text-brand-navy",
                   "[&:is(:hover,:active,:focus-visible)]:bg-brand-blue [&:is(:hover,:active,:focus-visible)]:border-brand-blue",
                   "[@media(max-width:768px)]:rounded-[6px]",
+                  "[@media(max-width:700px)]:justify-self-center",
                 )}
                 href="/assets/eke-partner-information-2025.pdf"
                 download
@@ -157,7 +157,6 @@ export default function ContactPage() {
           </div>
         </section>
       </main>
-      <Footer />
     </div>
   );
 }

@@ -110,6 +110,24 @@ async function required(page: Page) {
     await page.getByLabel(`${name} *`, { exact: true }).fill(`${name} content`);
 }
 
+test("imports, previews and saves a Markdown project section", async ({ page }) => {
+  const api = await mockProjects(page);
+  await openProjects(page);
+  await required(page);
+  const markdown = "**Project goal**\n\n- First milestone\n- Second milestone";
+  await page.getByLabel("Import objectives from a Markdown file").setInputFiles({
+    name: "objectives.md",
+    mimeType: "text/markdown",
+    buffer: Buffer.from(markdown),
+  });
+  await expect(page.getByLabel("Objectives *", { exact: true })).toHaveValue(markdown);
+  await page.getByText("Preview objectives", { exact: true }).click();
+  await expect(page.locator("strong").filter({ hasText: "Project goal" })).toBeVisible();
+  await expect(page.getByRole("listitem").filter({ hasText: "First milestone" })).toBeVisible();
+  await page.getByRole("button", { name: "Save changes", exact: true }).click();
+  await expect.poll(() => api.writes[0]?.objectives.replace(/\r\n/g, "\n")).toBe(markdown);
+});
+
 for (const [width, currency] of [[1440, "EUR"], [768, "USD"], [390, "MKD"]] as const) {
   test(`searchable selections, currency and logo layout at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });

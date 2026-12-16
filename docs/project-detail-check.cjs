@@ -7,7 +7,7 @@ const root=path.join(__dirname,'..'),front=path.join(root,'Frontend/ece-website'
 const hash=b=>createHash('sha256').update(b).digest('hex'),read=file=>JSON.parse(gunzipSync(fs.readFileSync(file)));
 if(phase==='before'){if(fs.existsSync(path.join(dir,'manifest.json.gz')))throw Error('Refusing to overwrite references');expect(execFileSync('git',['rev-parse','--short=8','HEAD'],{cwd:root,encoding:'utf8'}).trim()).toBe(checkpoint);execFileSync('git',['diff','--exit-code',checkpoint,'--','Frontend/ece-website/src'],{cwd:root});}
 fs.mkdirSync(dir,{recursive:true});const reference=phase==='after'?read(path.join(base,'before/manifest.json.gz')):null;
-const tall=new PNG({width:96,height:240});for(let i=0;i<tall.data.length;i+=4)tall.data.set([33,44,93,255],i);const images={'wide.png':fs.readFileSync(path.join(front,'public/assets/projects-page/Rectangle 66.png')),'square.png':fs.readFileSync(path.join(front,'public/assets/project-details/logo 1.png')),'tall.png':PNG.sync.write(tall)};
+const tall=new PNG({width:96,height:240});for(let i=0;i<tall.data.length;i+=4)tall.data.set([33,44,93,255],i);const images={'wide.png':fs.readFileSync(path.join(front,'public/assets/projects-page/image 4.png')),'square.png':fs.readFileSync(path.join(front,'public/assets/project-details/logo 1.png')),'tall.png':PNG.sync.write(tall)};
 const server=spawn(process.execPath,['scripts/serve.mjs'],{cwd:front,env:{...process.env,PORT:'3214',API_PROXY_TARGET:''},stdio:'pipe'});
 (async()=>{let browser;try{
  await new Promise((ok,no)=>{server.stdout.once('data',ok);server.once('error',no)});browser=await chromium.launch({channel:'msedge',args:['--force_low_power_gpu']});

@@ -8,6 +8,8 @@ import { categoryLabel, displayDate, newsHref } from "@/lib/api/news";
 // Inclusive legacy boundaries: News switches to its mobile layout at 768px.
 const feature =
   "relative grid grid-cols-[calc(766*var(--u))_minmax(0,1fr)] items-start [@media(max-width:768px)]:block";
+const mobileHeroOverlap =
+  "[@media(max-width:768px)]:relative [@media(max-width:768px)]:isolate [@media(max-width:768px)]:before:pointer-events-none [@media(max-width:768px)]:before:absolute [@media(max-width:768px)]:before:-inset-x-[24px] [@media(max-width:768px)]:before:top-0 [@media(max-width:768px)]:before:-z-10 [@media(max-width:768px)]:before:h-[30%] [@media(max-width:768px)]:before:bg-brand-blue";
 const row =
   "relative grid grid-cols-[calc(766*var(--u))_1fr] gap-[calc(32*var(--u))] pt-[calc(52*var(--u))] pr-[calc(84*var(--u))] pb-[calc(60*var(--u))] pl-0 before:absolute before:top-0 before:left-[calc(379*var(--u))] before:right-0 before:h-px before:bg-[#ccc] before:content-[''] [@media(min-width:769px)_and_(max-width:1100px)]:pr-0 [@media(max-width:768px)]:grid-cols-1 [@media(max-width:768px)]:gap-0 [@media(max-width:768px)]:px-0 [@media(max-width:768px)]:py-[32px] [@media(max-width:768px)]:before:left-0";
 const featureCopy =
@@ -78,7 +80,7 @@ export default function PublicNewsList() {
                         href={href}
                         tabIndex={-1}
                         aria-hidden="true"
-                        className="col-span-full row-start-1 block w-fit [@media(max-width:768px)]:w-full"
+                        className={`col-span-full row-start-1 block w-fit [@media(max-width:768px)]:w-full ${index === 0 ? mobileHeroOverlap : ""}`}
                       >
                         {cover}
                       </Link>

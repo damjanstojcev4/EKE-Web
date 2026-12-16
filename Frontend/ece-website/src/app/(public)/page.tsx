@@ -1,5 +1,4 @@
 import Header from "@/components/layout/Header";
-import Footer from "@/components/layout/Footer";
 import HeroSection from "@/components/home/HeroSection";
 import ImpactSection from "@/components/home/ImpactSection";
 import ExpertiseSection from "@/components/home/ExpertiseSection";
@@ -20,7 +19,6 @@ export default function Home() {
         <TeamSection />
         <PartnerSection />
       </main>
-      <Footer />
     </>
   );
 }

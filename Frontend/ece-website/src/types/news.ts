@@ -1,5 +1,6 @@
 export type ArticleText = { text: string; strong?: boolean; href?: string; pendingLink?: boolean };
 export type ArticleContentBlock =
+  | { type: "markdown"; text: string }
   | { type: "paragraph"; text: ArticleText[] }
   | { type: "heading"; text: string }
   | { type: "list"; items: { title: string; text: string }[] };

@@ -1,7 +1,6 @@
 import { pageMetadata } from "@/lib/seo";
 import { BreadcrumbStructuredData } from "@/components/SeoStructuredData";
 import Header from "@/components/layout/Header";
-import Footer from "@/components/layout/Footer";
 import PartnerSection from "@/components/home/PartnerSection";
 import { Stripe } from "@/components/ui";
 import ProjectsList from "@/components/projects/ProjectsList";
@@ -13,7 +12,7 @@ export const metadata = pageMetadata("projects");
 
 export default function ProjectsPage() {
   return (
-    <div className={`${styles.page} bg-surface-muted overflow-clip`}>
+    <div className={`${styles.page} bg-surface-muted overflow-x-clip [@media(max-width:700px)]:overflow-y-clip`}>
       <Header />
       <BreadcrumbStructuredData page="projects" />
       <main id="main">
@@ -56,7 +55,7 @@ export default function ProjectsPage() {
           >
             <img
               className="w-full h-auto [@media(max-width:700px)]:h-[230px] [@media(max-width:700px)]:object-cover [@media(max-width:700px)]:[border-radius:16px_16px_0_0]"
-              src={projectAsset("Rectangle 66.png")}
+              src={projectAsset("projects.webp")}
               alt="People collaborating in a bright shared workspace"
               width={1760}
               height={378}
@@ -241,7 +240,6 @@ export default function ProjectsPage() {
         </section>
         <PartnerSection stripeClassName="w-full ml-0" />
       </main>
-      <Footer />
     </div>
   );
 }

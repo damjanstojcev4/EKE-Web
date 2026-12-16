@@ -1,7 +1,6 @@
 import { pageMetadata } from "@/lib/seo";
 import { BreadcrumbStructuredData } from "@/components/SeoStructuredData";
 import Header from "@/components/layout/Header";
-import Footer from "@/components/layout/Footer";
 import PartnerSection from "@/components/home/PartnerSection";
 import SessionListings from "@/components/SessionListings";
 import { opportunityPaths } from "@/data/opportunities.mock";
@@ -12,12 +11,7 @@ const asset = (name: string) =>
 
 export default function OpportunitiesPage() {
   return (
-    <div
-      className={[
-        "bg-surface-muted overflow-clip [&_.footer]:h-[calc(629_*_var(--u))]!",
-        "[@media(max-width:700px)]:[&_.footer]:h-auto!",
-      ].join(" ")}
-    >
+    <div className="bg-surface-muted overflow-x-clip [@media(max-width:700px)]:overflow-y-clip">
       <Header />
       <BreadcrumbStructuredData page="opportunities" />
       <main id="main">
@@ -144,16 +138,6 @@ export default function OpportunitiesPage() {
               "[@media(max-width:700px)]:p-[30px_24px_50px]",
             ].join(" ")}
           >
-            <p
-              className={[
-                "text-brand-blue text-[length:calc(calc(24_*_var(--u))_-_var(--mobile-paragraph-reduction,_0px))]",
-                "leading-[calc(32_*_var(--u))] mb-[calc(20_*_var(--u))]",
-                "[@media(max-width:1100px)]:text-[length:calc(18px_-_var(--mobile-paragraph-reduction,_0px))]",
-                "[@media(max-width:1100px)]:leading-[26px] [@media(max-width:1100px)]:mb-5",
-              ].join(" ")}
-            >
-              Closing soonest first
-            </p>
             <SessionListings module="opportunities" />
           </div>
         </section>
@@ -225,15 +209,12 @@ export default function OpportunitiesPage() {
             className={[
               "grid grid-cols-4 gap-[calc(66_/_3_*_var(--u))] m-[0_calc(80_*_var(--u))]",
               "[@media(max-width:1100px)]:m-[0_40px] [@media(max-width:1100px)]:grid-cols-2 [@media(max-width:1100px)]:gap-[70px_24px]",
-              "[@media(max-width:700px)]:m-0 [@media(max-width:700px)]:p-[0_24px_40px] [@media(max-width:700px)]:grid-cols-none",
-              "[@media(max-width:700px)]:grid-flow-col [@media(max-width:700px)]:auto-cols-[min(82vw,_360px)]",
-              "[@media(max-width:700px)]:gap-5 [@media(max-width:700px)]:overflow-x-auto [@media(max-width:700px)]:snap-x",
-              "[@media(max-width:700px)]:snap-mandatory [@media(max-width:700px)]:scroll-px-[24px]",
+              "[@media(max-width:700px)]:m-0 [@media(max-width:700px)]:p-[0_24px] [@media(max-width:700px)]:grid-cols-1 [@media(max-width:700px)]:gap-y-16",
             ].join(" ")}
           >
             {opportunityPaths.map((path) => (
               <article
-                className="relative min-w-0 [@media(max-width:700px)]:snap-start group"
+                className="relative min-w-0 group"
                 key={path.id}
               >
                 <div
@@ -345,7 +326,6 @@ export default function OpportunitiesPage() {
         </div>
         <PartnerSection />
       </main>
-      <Footer />
     </div>
   );
 }

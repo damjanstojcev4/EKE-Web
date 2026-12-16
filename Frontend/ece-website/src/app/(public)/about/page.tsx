@@ -2,7 +2,6 @@ import { twMerge } from "tailwind-merge";
 import { pageMetadata } from "@/lib/seo";
 import { BreadcrumbStructuredData } from "@/components/SeoStructuredData";
 import Header from "@/components/layout/Header";
-import Footer from "@/components/layout/Footer";
 import PartnerSection from "@/components/home/PartnerSection";
 import { Arrow, Stripe, buttonSizes } from "@/components/ui";
 import {
@@ -17,11 +16,7 @@ const asset = (name: string) => `/assets/about/images/${name}`;
 
 export default function About() {
   return (
-    <div
-      className="bg-surface-muted overflow-clip [&_.footer]:h-[calc(561*var(--u))]!
-      [&_.footer]:pt-[calc(148*var(--u))]! [@media(width<=700px)]:[&_.footer]:h-auto!
-      [@media(width<=700px)]:[&_.footer]:pt-[75px]!"
-    >
+    <div className="bg-surface-muted overflow-x-clip [@media(max-width:700px)]:overflow-y-clip">
       <Header />
       <BreadcrumbStructuredData page="about" />
       <main id="main">
@@ -578,7 +573,6 @@ export default function About() {
           <PartnerSection stripeClassName="w-full ml-0" />
         </div>
       </main>
-      <Footer />
     </div>
   );
 }

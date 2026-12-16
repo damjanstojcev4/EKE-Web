@@ -26,6 +26,7 @@ public class ContentValidation {
    for(JsonNode b:blocks) {
     switch(b.path("type").asText()) {
      case "heading" -> requiredText(b.get("text"),500);
+     case "markdown" -> requiredText(b.get("text"),10000);
      case "paragraph" -> { JsonNode runs=b.path("text"); if(!runs.isArray() || runs.size()>100) fail("Paragraph text must contain at most 100 runs");
       for(JsonNode r:runs) { requiredText(r.get("text"),10000); if(r.has("href")) url(r.get("href").asText()); if(r.has("strong") && !r.get("strong").isBoolean()) fail("strong must be boolean"); }
      }

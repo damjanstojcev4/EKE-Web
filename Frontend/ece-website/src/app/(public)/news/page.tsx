@@ -1,7 +1,6 @@
 import { pageMetadata } from "@/lib/seo";
 import { BreadcrumbStructuredData } from "@/components/SeoStructuredData";
 import Header from "@/components/layout/Header";
-import Footer from "@/components/layout/Footer";
 import PublicNewsList from "@/components/news/PublicNewsList";
 export const metadata = pageMetadata("news");
 export default function NewsPage() {
@@ -45,7 +44,6 @@ export default function NewsPage() {
           </p>
         </section>
       </main>
-      <Footer />
     </div>
   );
 }

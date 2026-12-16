@@ -1,0 +1,44 @@
+.content {
+  overflow-wrap: anywhere;
+}
+
+.content > * + * {
+  margin-block-start: 0.8em;
+}
+
+.content :is(h1, h2, h3, h4, h5, h6) {
+  font-weight: 700;
+}
+
+.content p {
+  white-space: pre-line;
+}
+
+.content ul {
+  list-style: disc;
+}
+
+.content ol {
+  list-style: decimal;
+}
+
+.content :is(ol, ul) {
+  padding-inline-start: 1.5em;
+}
+
+.content li {
+  margin-block: 0.25em;
+}
+
+.content a {
+  text-decoration: underline;
+}
+
+.content blockquote {
+  border-inline-start: 2px solid currentColor;
+  padding-inline-start: 0.75em;
+}
+
+.content pre {
+  overflow-x: auto;
+}

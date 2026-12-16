@@ -34,6 +34,7 @@ export default function Header() {
   };
   const dialog = useRef<HTMLDialogElement>(null);
   const [isOpen, setIsOpen] = useState(false);
+  const [hideInitialCloseOutline, setHideInitialCloseOutline] = useState(false);
   const previousOverflow = useRef("");
   useEffect(() => () => {
     document.body.style.overflow = previousOverflow.current;
@@ -50,9 +51,9 @@ export default function Header() {
       </Link>
       <header className={[
         "header fixed z-50 flex items-center top-[calc(27*var(--u))] left-[calc(50*var(--u))] w-[calc(1818*var(--u))] h-[calc(95*var(--u))]",
-        "rounded-[calc(16*var(--u))] bg-[rgb(255_255_255/10%)] backdrop-blur-[calc(150*var(--u))] px-[calc(30*var(--u))] py-[calc(18*var(--u))]",
-        "[@media(max-width:700px)]:top-4 [@media(max-width:700px)]:left-4 [@media(max-width:700px)]:w-[calc(100%-32px)] [@media(max-width:700px)]:h-15",
-        "[@media(max-width:700px)]:rounded-lg [@media(max-width:700px)]:bg-[rgb(255_255_255/85%)] [@media(max-width:700px)]:backdrop-blur-[20px] [@media(max-width:700px)]:px-3.5 [@media(max-width:700px)]:py-2",
+        "rounded-[calc(16*var(--u))] bg-white/60 backdrop-blur-[14px] px-[calc(30*var(--u))] py-[calc(18*var(--u))]",
+        "[@media(max-width:700px)]:top-4 [@media(max-width:700px)]:inset-x-2 [@media(max-width:700px)]:w-auto [@media(max-width:700px)]:h-15",
+        "[@media(max-width:700px)]:rounded-lg [@media(max-width:700px)]:backdrop-blur-[20px] [@media(max-width:700px)]:px-3.5 [@media(max-width:700px)]:py-2",
       ].join(" ")}>
         <HomeLogo />
         <nav aria-label="Main navigation" className={[
@@ -82,8 +83,9 @@ export default function Header() {
           aria-haspopup="dialog"
           aria-expanded={isOpen}
           aria-controls="navigation-menu"
-          onClick={() => {
+          onClick={(event) => {
             previousOverflow.current = document.body.style.overflow;
+            setHideInitialCloseOutline(event.detail > 0);
             dialog.current?.showModal();
             setIsOpen(true);
             document.body.style.overflow = "hidden";
@@ -108,7 +110,14 @@ export default function Header() {
       >
         <div className="menu-inner">
           <HomeLogo inMenu onClick={close} />
-          <button autoFocus className="menu-close" onClick={close} aria-label="Close navigation menu">
+          <button
+            autoFocus
+            className="menu-close"
+            data-hide-initial-outline={hideInitialCloseOutline || undefined}
+            onBlur={() => setHideInitialCloseOutline(false)}
+            onClick={close}
+            aria-label="Close navigation menu"
+          >
             <span>Close</span>{" "}
             <img src="/assets/menu-close.svg" alt="" width={28} height={28} />
           </button>

@@ -57,3 +57,31 @@
   outline: 2px solid currentColor;
   outline-offset: -3px;
 }
+
+.markdownField {
+  display: grid;
+  gap: 9px;
+  min-width: 0;
+}
+.markdownField label {
+  font-size: 12px;
+  font-weight: 600;
+}
+.markdownField > p {
+  font-size: 12px;
+}
+.markdownField input[type="file"] {
+  width: fit-content;
+  max-width: 100%;
+}
+.markdownField summary {
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+}
+.markdownField details > div {
+  margin-top: 9px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}

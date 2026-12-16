@@ -15,7 +15,7 @@ export function articleBlocks(value: string | null): ArticleContentBlock[] {
     const blocks = JSON.parse(value || "[]");
     if (!Array.isArray(blocks)) return [];
     return blocks.filter((block) => {
-      if (block?.type === "heading")
+      if (block?.type === "heading" || block?.type === "markdown")
         return typeof block.text === "string" && block.text.trim();
       if (block?.type === "paragraph")
         return (

@@ -22,13 +22,22 @@ export default function SessionListings({
   );
   if (error) return <p role="alert">{error}</p>;
   if (!data) return <p role="status">Loading {module}…</p>;
-  if (!data.length)
+  if (!data.length) {
+    if (module === "training") return <p>No published training sessions yet.</p>;
+
     return (
-      <p>
-        No published{" "}
-        {module === "training" ? "training sessions" : "opportunities"} yet.
+      <p
+        className={[
+          "text-brand-blue text-[length:calc(calc(24_*_var(--u))_-_var(--mobile-paragraph-reduction,_0px))]",
+          "leading-[calc(32_*_var(--u))] mb-[calc(20_*_var(--u))]",
+          "[@media(max-width:1100px)]:text-[length:calc(18px_-_var(--mobile-paragraph-reduction,_0px))]",
+          "[@media(max-width:1100px)]:leading-[26px] [@media(max-width:1100px)]:mb-5",
+        ].join(" ")}
+      >
+        No calls at the moment
       </p>
     );
+  }
   return (
     <div
       className={

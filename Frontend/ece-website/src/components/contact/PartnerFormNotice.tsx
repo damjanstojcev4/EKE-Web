@@ -16,6 +16,7 @@ export default function PartnerFormNotice() {
           "[&:is(:hover,:active,:focus-visible)]:text-brand-navy! [&:is(:hover,:active,:focus-visible)]:border-brand-blue",
           "[@media(max-width:1100px)]:text-[12px] [@media(max-width:768px)]:text-[14px]",
           "[@media(max-width:768px)]:rounded-[6px]",
+          "[@media(max-width:700px)]:justify-self-center",
         )}
         aria-describedby={visible ? "partner-form-notice" : undefined}
         onClick={() => setVisible(true)}
