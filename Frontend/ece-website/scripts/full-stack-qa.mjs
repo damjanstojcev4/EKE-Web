@@ -203,8 +203,8 @@ try {
   await page.getByLabel(/^Slug/).fill("unavailable");
   await page.getByLabel("Summary / excerpt").fill("Local QA persisted summary");
   await page
-    .getByLabel("Article content (JSON blocks)")
-    .fill('[{"type":"paragraph","text":[{"text":"Local QA full article"}]}]');
+    .getByLabel("Article content", { exact: true })
+    .fill("Local QA full article");
   await page.getByLabel(/Cover image/).setInputFiles(image);
   await page
     .getByLabel("Image alternative text", { exact: true })
