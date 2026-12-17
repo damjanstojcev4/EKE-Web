@@ -3,6 +3,12 @@ export function formatGrantInput(value: string): string {
   const grouped = integer.replace(/\B(?=(\d{3})+(?!\d))/g, ".");
   return decimals === undefined ? grouped : grouped + "," + decimals;
 }
+export function projectSummary(...values: (string | null)[]): string | undefined {
+  for (const value of values) {
+    const text = value?.trim();
+    if (text && text.toLowerCase() !== "project") return text;
+  }
+}
 export function grantForApi(value: string): string {
   return value.replace(/\./g, "").replace(",", ".");
 }

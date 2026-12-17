@@ -65,11 +65,7 @@ export default function About() {
             [@media(width<=700px)]:text-[calc(20px_-_var(--mobile-paragraph-reduction,0px))]
             [@media(width<=700px)]:leading-[1.5] [@media(width<=700px)]:mt-7"
           >
-            European Cultural Epicenter (EKE) Bitola is a vision-led non-profit
-            organization from N. Macedonia. Established in 2012 by Youth in
-            Action alumni, EKE has grown from a passionate grassroots initiative
-            into an trusted association uniting generations across education,
-            community development, and international cooperation.
+            <strong>Association for non-formal education EUROPEAN CULTURAL EPICENTER Bitola (EKE Bitola) is a vision-led non-profit organisation from N. Macedonia.</strong> Established in 2012 by Youth in Action alumni, EKE Bitola has grown from a passionate grassroots initiative into an trusted association uniting generations across education, community development, and international cooperation.
           </p>
           <div
             className="absolute top-[calc(759*var(--u))] left-[calc(81*var(--u))] grid grid-cols-[553fr_578fr_578fr]
@@ -394,9 +390,9 @@ export default function About() {
                 [@media(width<=700px)]:leading-[1.2]"
                 id="network-heading"
               >
-                Grassroots Volunteers
+                Volunteers
                 <br className="[@media(width<=700px)]:hidden" />
-                &amp; Field Experts
+                &amp; Experts
               </h2>
             </div>
           </div>
@@ -432,24 +428,18 @@ export default function About() {
               [@media(width<=700px)]:text-[18px] [@media(width<=700px)]:leading-[1.6]"
             >
               <p>
-                To keep our non-formal learning deeply credible, we blend daily
-                this enthusiasm with a specialized network of{" "}
+                To keep our non-formal learning deeply credible, we blend daily this enthusiasm with a specialised network of{" "}
                 <strong>
-                  university professors, researchers, teachers, and journalists
+                  university professors, researchers, entrepreneurs, journalists, activists and specialists
                 </strong>{" "}
-                hired on an honorary basis. This professional circle provides
-                the evidence-based backbone required to handle our most
-                sensitive areas of expertise.
+                in areas such as inclusion, media, literacy, sport, law and gender equality. This professional circle provides the evidence-based backbone required to handle our most sensitive areas of expertise.
               </p>
               <p>
-                By combining their academic research with our practical field
-                experience, we are able to{" "}
+                By combining their academic research with our practical field experience, we are able to{" "}
                 <strong>
-                  design high-quality, trusted educational curricula for complex
-                  initiatives,
+                  design high-quality, trusted educational curricula for complex initiatives,
                 </strong>{" "}
-                ranging from digital literacy toolkits to pioneering
-                resocialization programs inside correctional institutions.
+                ranging from digital literacy toolkits to pioneering resocialisation programmes inside correctional institutions. Each programme is developed to meet the specific demands of its field and the people it serves.
               </p>
             </div>
           </div>

@@ -84,9 +84,6 @@ test("news links survive refresh and adapt to the viewport", async ({
   ).toBeVisible();
   for (const width of [390, 768, 1024, 1920]) {
     await page.setViewportSize({ width, height: 900 });
-    await expect(
-      page.getByRole("region", { name: "Other news" }),
-    ).toBeVisible();
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth),
     ).toBe(width);
@@ -96,6 +93,7 @@ test("news links survive refresh and adapt to the viewport", async ({
         .evaluate((el) => el.getBoundingClientRect().right),
     ).toBeLessThanOrEqual(width);
     await expect(page.locator("aside article")).toHaveCount(3);
+    await expect(page.getByRole("region", { name: "Other news" })).toHaveCount(0);
     await expect(page.locator("aside button")).toHaveCount(0);
     await expect(page.locator("aside article p").last()).toHaveCSS("mask-image", "none");
     if (process.env.NEWS_SCREENSHOTS)
@@ -104,18 +102,11 @@ test("news links survive refresh and adapt to the viewport", async ({
         fullPage: true,
       });
   }
-  await expect(
-    page.getByRole("button", { name: /Other news page/ }),
-  ).toHaveCount(0);
-  await expect(
-    page.getByRole("region", { name: "Other news" }).getByRole("link"),
-  ).toHaveCount(10);
   await page
-    .getByRole("region", { name: "Other news" })
-    .getByRole("link")
+    .locator("aside h2 a")
     .first()
     .click();
-  await expect(page.locator("main h1")).toHaveText(rows[4].title);
+  await expect(page.locator("main h1")).toHaveText(rows[1].title);
   await page.goto(new URL("?slug=offline", page.url()).href);
   await expect(page.locator("main [role=alert]")).toContainText("try again");
   await page.goto(new URL("?slug=not-published", page.url()).href);

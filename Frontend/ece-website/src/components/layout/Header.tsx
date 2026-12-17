@@ -170,12 +170,15 @@ export default function Header() {
                   <img src="/assets/menu-ig.svg" alt="" width={34} height={34} />
                 </picture>
               </a>
-              <span title="LinkedIn destination not supplied">
+              <a
+                href="https://www.linkedin.com/company/european-cultural-epicenter-bitola/"
+                aria-label="EKE on LinkedIn"
+              >
                 <picture>
                   <source media="(max-width: 700px)" srcSet="/assets/menu-linkedin-mobile.svg" />
-                  <img src="/assets/menu-linkedin.svg" alt="LinkedIn" width={34} height={34} />
+                  <img src="/assets/menu-linkedin.svg" alt="" width={34} height={34} />
                 </picture>
-              </span>
+              </a>
               <span title="X destination not supplied">
                 <picture>
                   <source media="(max-width: 700px)" srcSet="/assets/menu-x-mobile.svg" />

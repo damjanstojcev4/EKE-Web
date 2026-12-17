@@ -3,7 +3,7 @@ import { apiRequest, type Page } from "@/lib/api/client";
 import { newsHref, type PublicNews } from "@/lib/api/news";
 
 // Preserve the public API's publishedAt DESC, id DESC order across pages.
-// Both media and Other News need the full feed, without user-facing paging.
+// Media discovery and related article selection use the full feed.
 export function usePublicNews() {
   const [items, setItems] = useState<PublicNews[]>([]);
   const [error, setError] = useState<string>();

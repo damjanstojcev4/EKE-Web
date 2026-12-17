@@ -27,7 +27,7 @@ export default function PartnerFormNotice() {
         <p
           id="partner-form-notice"
           role="status"
-          className="focus-visible:[outline:2px_solid_var(--color-brand-turquoise)] focus-visible:[outline-offset:4px] text-brand-turquoise text-[length:calc(max(12px,_calc(18*var(--u)))_-_var(--mobile-paragraph-reduction,0px))] leading-[1.4] [@media(max-width:768px)]:text-[length:calc(13px_-_var(--mobile-paragraph-reduction,0px))]"
+          className="focus-visible:[outline:2px_solid_var(--color-brand-blue)] focus-visible:[outline-offset:4px] text-brand-turquoise text-[length:calc(max(12px,_calc(18*var(--u)))_-_var(--mobile-paragraph-reduction,0px))] leading-[1.4] [@media(max-width:768px)]:text-[length:calc(13px_-_var(--mobile-paragraph-reduction,0px))]"
         >
           The partner information form is not available in this preview.
         </p>

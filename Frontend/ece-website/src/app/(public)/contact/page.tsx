@@ -60,13 +60,13 @@ export default function ContactPage() {
                 Joint Projects and Funding Applications
               </li>
               <li className={partnerItemClasses}>
-                Hosting or Sending Organizations
+                Erasmus+ Project Cooperation
               </li>
               <li className={partnerItemClasses}>
-                Training and Tailor-Made Programs
+                European Solidarity Corps Volunteering
               </li>
-              <li className={partnerItemClasses}>Erasmus+ Co-Development</li>
-              <li className={partnerItemClasses}>ESC Accredited Volunteering</li>
+              <li className={partnerItemClasses}>Training & Capacity Building</li>
+              <li className={partnerItemClasses}>Research & Education Development</li>
               <li className={partnerItemClasses}>
                 Specialized Curricula Design
               </li>
@@ -92,7 +92,7 @@ export default function ContactPage() {
                 href="/assets/eke-partner-information-2025.pdf"
                 download
               >
-                Download partner information <Arrow file="vector10.svg" down />
+                Download our PIF <Arrow file="vector10.svg" down />
               </a>
               <PartnerFormNotice />
             </div>

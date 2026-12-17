@@ -228,10 +228,7 @@ test("overview and details fit all widths, ordered related cards and sharing", a
   await expect(page.locator("aside h2")).toHaveText(
     [16, 15, 14].map((i) => story(i).title),
   );
-  const other = page
-    .getByRole("region", { name: "Other news" })
-    .getByRole("link");
-  await expect(other).toHaveText(articles.slice(3).map((a) => a.title));
+  await expect(page.getByRole("region", { name: "Other news" })).toHaveCount(0);
   for (const width of widths) {
     await page.setViewportSize({ width, height: 900 });
     const nav = page.getByRole("navigation", { name: "Share this article" });

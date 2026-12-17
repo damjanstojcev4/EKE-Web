@@ -3,6 +3,10 @@ import Link from "next/link";
 import ContentBlock from "@/components/ContentBlock";
 import { siteContent } from "@/content/site-content";
 import { Divider } from "../ui";
+import CopyrightYear from "./CopyrightYear";
+
+const initialCopyrightYear = new Date().getFullYear();
+
 export default function Footer() {
   return (
     <footer className="footer">
@@ -30,9 +34,12 @@ export default function Footer() {
             >
               <img src="/assets/menu-ig-mobile.svg" alt="" width={34} height={34} />
             </a>
-            <span title="LinkedIn destination not supplied">
-              <img src="/assets/menu-linkedin-mobile.svg" alt="LinkedIn" width={34} height={34} />
-            </span>
+            <a
+              href="https://www.linkedin.com/company/european-cultural-epicenter-bitola/"
+              aria-label="EKE on LinkedIn"
+            >
+              <img src="/assets/menu-linkedin-mobile.svg" alt="" width={34} height={34} />
+            </a>
             <span title="X destination not supplied">
               <img src="/assets/menu-x-mobile.svg" alt="X" width={34} height={34} />
             </span>
@@ -57,13 +64,11 @@ export default function Footer() {
       </div>
       <div className="footer-right">
         <h2>ENGAGE. EMPOWER. TRANSFORM.</h2>
-        <div className="footer-legal">
-          <span>
-            <Link href="/privacy-policy">Privacy Policy</Link>
-          </span>
-          <p>© 2026 EKE Bitola. All Rights Reserved.</p>
-        </div>
-        <p className="credit">
+        <p className="footer-legal">
+          <Link className="footer-privacy" href="/privacy-policy">Privacy Policy</Link>
+          <br />
+          © <CopyrightYear initialYear={initialCopyrightYear} /> EKE Bitola. All Rights Reserved.
+          <br />
           Created by <a href="https://damar.work/">Damar Digital Studio</a>
         </p>
       </div>

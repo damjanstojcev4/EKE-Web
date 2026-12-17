@@ -7,7 +7,7 @@ const services = [
   ["Project Development", "projectDevelopment", "line8.svg"],
   ["Training & Facilitation", "training", "line11.svg"],
   ["Volunteering & Mobility", "volunteering", "line12.svg"],
-  ["Institutional Cooperation", "institutionalCooperation", "line12.svg"],
+  ["Cross-Sectoral Cooperation", "institutionalCooperation", "line12.svg"],
   ["Research & Education", "research", null],
 ] as const;
 export default function PartnershipsSection() {

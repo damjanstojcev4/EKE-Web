@@ -190,7 +190,7 @@ export default function ContactForm() {
         </fieldset>
         <div className="flex items-center flex-wrap gap-[calc(17*var(--u))] mt-[calc(8*var(--u))] [@media(max-width:768px)]:gap-[10px] [@media(max-width:768px)]:m-0">
           <label
-            className="[&:is(:hover,:active,:focus-within)]:text-brand-turquoise relative text-brand-blue underline text-[length:calc(20*var(--u))] cursor-pointer focus-within:[outline:2px_solid_var(--color-brand-turquoise)] focus-within:[outline-offset:4px] [@media(max-width:1100px)]:text-[length:16px] [@media(max-width:768px)]:[padding:10px_0]"
+            className="[&:is(:hover,:active,:focus-within)]:text-brand-turquoise relative text-brand-blue underline text-[length:calc(20*var(--u))] cursor-pointer [&:has(:focus-visible)]:[outline:2px_solid_var(--color-brand-blue)] [&:has(:focus-visible)]:[outline-offset:4px] [@media(max-width:1100px)]:text-[length:16px] [@media(max-width:768px)]:[padding:10px_0]"
             htmlFor="documentation"
           >
             Upload file
@@ -252,7 +252,6 @@ export default function ContactForm() {
             "[&:is(:hover,:active,:focus-visible)]:bg-brand-blue [&:is(:hover,:active,:focus-visible)]:text-brand-navy!",
             "bg-surface text-brand-navy border-0 rounded-[calc(5*var(--u))] text-[length:calc(18*var(--u))] leading-[1.35]",
             "font-bold uppercase [@media(max-width:1100px)]:text-[14px] [@media(max-width:768px)]:rounded-[5px]",
-            "[@media(max-width:700px)]:mx-auto",
           )}
         >
           {sending && <span aria-hidden="true" className="mr-2 inline-block size-3 rounded-full border-2 border-current border-r-transparent motion-safe:animate-spin" />}
@@ -263,7 +262,7 @@ export default function ContactForm() {
         ref={status}
         role="status"
         tabIndex={-1}
-        className={twMerge(notice === successMessage ? "text-green-400" : "text-brand-turquoise", "focus-visible:[outline:2px_solid_var(--color-brand-turquoise)] focus-visible:[outline-offset:4px] text-[length:calc(max(12px,_calc(18*var(--u)))_-_var(--mobile-paragraph-reduction,0px))] leading-[1.4] [&:not(:empty)]:mt-[16px] [@media(max-width:768px)]:text-[length:calc(13px_-_var(--mobile-paragraph-reduction,0px))]")}
+        className={twMerge(notice === successMessage ? "text-green-400" : "text-brand-turquoise", "focus-visible:[outline:2px_solid_var(--color-brand-blue)] focus-visible:[outline-offset:4px] text-[length:calc(max(12px,_calc(18*var(--u)))_-_var(--mobile-paragraph-reduction,0px))] leading-[1.4] [&:not(:empty)]:mt-[16px] [@media(max-width:768px)]:text-[length:calc(13px_-_var(--mobile-paragraph-reduction,0px))]")}
       >
         {notice}
       </p>

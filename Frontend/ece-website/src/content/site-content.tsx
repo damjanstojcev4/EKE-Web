@@ -96,15 +96,18 @@ export const siteContent = {
     content: (
       <>
         <p className="mb-0 text-[length:calc(calc(40*var(--u))_-_var(--mobile-paragraph-reduction,0px))]">
-          <span className="leading-[calc(50*var(--u))]">{`                Strong cooperation creates stronger solutions. Alongside organizations from different fields and nations, EKE aims to challenge, refine, and implement projects that foster real-world change. Since 2012, this effort has brought us to partners in `}</span>
+          <span className="leading-[calc(50*var(--u))]">{`                Since 2012, EKE has built `}</span>
           <span className="[word-break:break-word] font-bold leading-[calc(50*var(--u))] not-italic">
-            Ireland, Italy, Spain, Romania, Turkey, and beyond
+            a network of partnerships across Europe and beyond
           </span>
           <span className="leading-[calc(50*var(--u))]">
-            , across projects, mobility activities, training courses, research
-            and international events. Many of these collaborations have grown
-            into lasting relationships, built through trust, shared experience
-            and the simple belief that we can do more when we work together.
+            , bringing together organisations with complementary expertise and a shared commitment to education and social progress. We contribute our experience in non-formal education while learning from the knowledge of our partners to develop sustainable educational opportunities. Together, we work towards{" "}
+          </span>
+          <span className="[word-break:break-word] font-bold leading-[calc(50*var(--u))] not-italic">
+            positive change that helps individuals take a more active role
+          </span>
+          <span className="leading-[calc(50*var(--u))]">
+            {" "}in addressing the challenges affecting their communities.
           </span>
         </p>
         <p className="leading-[calc(50*var(--u))] mb-0 text-[length:calc(calc(40*var(--u))_-_var(--mobile-paragraph-reduction,0px))]">
@@ -124,13 +127,7 @@ export const siteContent = {
       "hero-copy [word-break:break-word] leading-[calc(32*var(--u))] not-italic text-[calc(24*var(--u))] text-white",
     content: (
       <>
-        Since 2014 EKE Bitola has spent lifelong learning into
-        real-world impact.
-        <br aria-hidden />
-        Working with partners across Europe, our non-formal education programs
-        empower people of all ages to build vital competencies, broaden their
-        horizons and take an active role in their personal, professional and
-        civic development.
+        Since 2012 EKE Bitola has been creating opportunities for lifelong learning through non-formal education. Working with partners across Europe, we empower people of all ages to build vital competencies, broaden their horizons and take an active role in their personal, professional and civic development.
       </>
     ),
   },

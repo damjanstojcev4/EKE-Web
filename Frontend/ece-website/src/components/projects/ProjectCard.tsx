@@ -1,5 +1,6 @@
 import { mediaUrl } from "@/lib/api/client";
 import { projectHref, type ProjectRecord } from "@/lib/api/projects";
+import { projectSummary } from "@/lib/project-format";
 export default function ProjectCard({
   project: p,
 }: {
@@ -41,7 +42,7 @@ export default function ProjectCard({
       </div>
       <div className="pt-[calc(16*var(--u))] flex flex-col justify-between gap-[calc(24*var(--u))] [@media(max-width:1100px)]:[padding:10px_0] [@media(max-width:1100px)]:gap-[15px] [@media(max-width:700px)]:pt-[20px]">
         <p className="[overflow-wrap:anywhere] text-[length:calc(calc(20*var(--u))_-_var(--mobile-paragraph-reduction,0px))] leading-[calc(32*var(--u))] [@media(max-width:1100px)]:text-[length:calc(15px_-_var(--mobile-paragraph-reduction,0px))] [@media(max-width:1100px)]:leading-[1.5] [@media(max-width:700px)]:text-[length:calc(17px_-_var(--mobile-paragraph-reduction,0px))]">
-          {p.quickSummary || p.description}
+          {projectSummary(p.quickSummary, p.description)}
         </p>
         {href ? (
           <a

@@ -1,0 +1,2 @@
+PASS: public order, editing, deletion and replacement, both media kinds, validation, cover replacement, URL updates, unpublish and delete.
+PASS: real cookie login, CSRF, draft with image, schedule, immediate publication, unpublish, private images and logout (isolated H2).

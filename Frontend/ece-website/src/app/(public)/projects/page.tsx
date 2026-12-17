@@ -42,13 +42,7 @@ export default function ProjectsPage() {
               "[@media(max-width:700px)]:static [@media(max-width:700px)]:w-auto [@media(max-width:700px)]:text-[length:calc(18px_-_var(--mobile-paragraph-reduction,0px))] [@media(max-width:700px)]:leading-[1.5] [@media(max-width:700px)]:mt-[28px]",
             ].join(" ")}
           >
-            EKE began with a simple desire to bring the life-changing
-            experiences of international learning back home to Bitola. Today,
-            that original spark has matured into a trusted network of educators,
-            researchers, and community change-makers. We believe that learning
-            is a continuous process that belongs to everyone, which is why we
-            build inclusive projects where every participant is seen, heard, and
-            supported.
+            EKE began with a simple belief in the power of experiential learning to create meaningful, life-changing experiences. Today, that original spark has matured into a trusted network of educators, researchers, and community change-makers. We believe that learning is a continuous process that belongs to everyone, which is why we build inclusive projects where every participant is seen, heard, and supported.
           </p>
           <div
             className="absolute top-[calc(765*var(--u))] left-[calc(80*var(--u))] w-[calc(1760*var(--u))] [@media(max-width:1100px)]:static [@media(max-width:1100px)]:w-auto [@media(max-width:1100px)]:mt-[40px] [@media(max-width:700px)]:static [@media(max-width:700px)]:w-auto [@media(max-width:700px)]:mt-[40px]"

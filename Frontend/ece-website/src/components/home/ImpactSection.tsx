@@ -8,7 +8,7 @@ const items = [
   ["14+ Years", "experience", "vector8.svg", "line7.svg"],
   ["ESC Accreditation", "accreditation", "vector7.svg", "line9.svg"],
   ["Erasmus+ Cooperation", "cooperation", "vector7.svg", "line10.svg"],
-  ["Prison Education Expertise", "prisonEducation", "vector6.svg", null],
+  ["Education Development", "prisonEducation", "vector6.svg", null],
 ] as const;
 export default function ImpactSection() {
   return (

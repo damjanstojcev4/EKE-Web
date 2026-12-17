@@ -1,5 +1,5 @@
 "use client";
-import { formatGrant } from "@/lib/project-format";
+import { formatGrant, projectSummary } from "@/lib/project-format";
 import Link from "next/link";
 import Header from "@/components/layout/Header";
 import { Stripe, buttonSizes } from "@/components/ui";
@@ -220,7 +220,7 @@ export default function PublicProject({ slug }: { slug: string | null }) {
                     Summary
                   </h2>
                   <p className="text-[length:calc(calc(24*var(--u))_-_var(--mobile-paragraph-reduction,0px))] leading-[calc(32*var(--u))] whitespace-pre-wrap [@media(max-width:1100px)]:text-[length:calc(18px_-_var(--mobile-paragraph-reduction,0px))] [@media(max-width:1100px)]:leading-[1.5]">
-                    {p.description || p.quickSummary}
+                    {projectSummary(p.description, p.quickSummary)}
                   </p>
                 </div>
               </div>

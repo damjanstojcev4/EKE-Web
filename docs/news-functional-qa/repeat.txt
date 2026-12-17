@@ -1,0 +1,181 @@
+0 []
+required 3
+200 qa-1 2026-12-13T16:10:42Z  undefined
+1 [ 'Article 1' ]
+200 qa-2 2026-12-13T16:10:43Z  undefined
+200 qa-3 2026-12-13T16:10:43Z https://example.org/media/3 undefined
+3 [ 'Article 3', 'Article 2', 'Article 1' ]
+200 qa-4 2026-12-13T16:10:44Z https://example.org/media/4 undefined
+4 [ 'Article 4', 'Article 3', 'Article 2', 'Article 1' ]
+200 qa-5 2026-12-13T16:10:45Z  undefined
+5 [ 'Article 5', 'Article 4', 'Article 3', 'Article 2', 'Article 1' ]
+200 qa-6 2026-12-13T16:10:46Z  undefined
+200 qa-7 2026-12-13T16:10:46Z  undefined
+200 qa-8 2026-12-13T16:10:47Z  undefined
+200 qa-9 2026-12-13T16:10:47Z  undefined
+9 [
+  'Music & culture #9 — Битола',
+  'Article 8',
+  'Article 7',
+  'Article 6',
+  'Article 5',
+  'Article 4',
+  'Article 3',
+  'Article 2',
+  'Article 1'
+]
+overview 320 [ 320 ]
+overview 390 [ 390 ]
+[ 'Read more', 'rgb(33, 44, 93)', 'rgba(0, 0, 0, 0)' ]
+keyboard [ true, '3px solid rgb(0, 226, 188)' ]
+[ 'Read more', 'rgb(33, 44, 93)', 'rgba(0, 0, 0, 0)' ] [
+  [ 'Watch video', 'https://example.org/media/4' ],
+  [ 'Listen to audio', 'https://example.org/media/3' ]
+]
+overview 576 [ 576 ]
+overview 768 [ 768 ]
+overview 1024 [ 1024, 'READ MORE', 'READ MORE' ]
+[
+  [ 'http://127.0.0.1:52424/news/read/?slug=qa-9', 1035.046875 ],
+  [ 'http://127.0.0.1:52424/news/read/?slug=qa-2', 1035.046875 ]
+]
+overview 1440 [ 1440 ]
+[ 'Read more', 'rgb(33, 44, 93)', 'rgba(0, 0, 0, 0)' ]
+keyboard [ true, '2px solid rgb(0, 226, 188)' ]
+[ 'Read more', 'rgb(33, 44, 93)', 'rgba(0, 0, 0, 0)' ] [
+  [ 'Watch video', 'https://example.org/media/4' ],
+  [ 'Listen to audio', 'https://example.org/media/3' ]
+]
+overview 1920 [ 1920 ]
+http://127.0.0.1:52424/news/read/?slug=qa-9 Latest news
+13 Dec 2026
+Share
+Music & culture #9 — Битола
+
+Workshops and events in Bitola.
+
+News body [ 'Article 8', 'Article 7', 'Article 6', 'Article 5' ]
+details 320 [ 320 ]
+details 390 [ 390 ]
+[
+  'https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A52424%2Fnews%2Fread%2F%3Fslug%3Dqa-9',
+  'https://www.linkedin.com/sharing/share-offsite/?url=http%3A%2F%2F127.0.0.1%3A52424%2Fnews%2Fread%2F%3Fslug%3Dqa-9',
+  'https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A52424%2Fnews%2Fread%2F%3Fslug%3Dqa-9&text=Music%20%26%20culture%20%239%20%E2%80%94%20%D0%91%D0%B8%D1%82%D0%BE%D0%BB%D0%B0',
+  'https://wa.me/?text=Music%20%26%20culture%20%239%20%E2%80%94%20%D0%91%D0%B8%D1%82%D0%BE%D0%BB%D0%B0%20http%3A%2F%2F127.0.0.1%3A52424%2Fnews%2Fread%2F%3Fslug%3Dqa-9',
+  'https://www.pinterest.com/pin/create/button/?url=http%3A%2F%2F127.0.0.1%3A52424%2Fnews%2Fread%2F%3Fslug%3Dqa-9&media=http%3A%2F%2F127.0.0.1%3A52424%2Fapi%2Fuploads%2Fnews%2F56e53a57-d4c2-4cbf-ad0f-4721a3875074_beyond-screens.png&description=Music%20%26%20culture%20%239%20%E2%80%94%20%D0%91%D0%B8%D1%82%D0%BE%D0%BB%D0%B0',
+  'mailto:?subject=Music%20%26%20culture%20%239%20%E2%80%94%20%D0%91%D0%B8%D1%82%D0%BE%D0%BB%D0%B0&body=Music%20%26%20culture%20%239%20%E2%80%94%20%D0%91%D0%B8%D1%82%D0%BE%D0%BB%D0%B0%0Ahttp%3A%2F%2F127.0.0.1%3A52424%2Fnews%2Fread%2F%3Fslug%3Dqa-9'
+]
+copy http://127.0.0.1:52424/news/read/?slug=qa-9
+details 576 [ 576 ]
+details 768 [ 768 ]
+details 1024 [ 1024 ]
+[]
+details 1440 [ 1440 ]
+[
+  'https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2F127.0.0.1%3A52424%2Fnews%2Fread%2F%3Fslug%3Dqa-9',
+  'https://www.linkedin.com/sharing/share-offsite/?url=http%3A%2F%2F127.0.0.1%3A52424%2Fnews%2Fread%2F%3Fslug%3Dqa-9',
+  'https://twitter.com/intent/tweet?url=http%3A%2F%2F127.0.0.1%3A52424%2Fnews%2Fread%2F%3Fslug%3Dqa-9&text=Music%20%26%20culture%20%239%20%E2%80%94%20%D0%91%D0%B8%D1%82%D0%BE%D0%BB%D0%B0',
+  'https://wa.me/?text=Music%20%26%20culture%20%239%20%E2%80%94%20%D0%91%D0%B8%D1%82%D0%BE%D0%BB%D0%B0%20http%3A%2F%2F127.0.0.1%3A52424%2Fnews%2Fread%2F%3Fslug%3Dqa-9',
+  'https://www.pinterest.com/pin/create/button/?url=http%3A%2F%2F127.0.0.1%3A52424%2Fnews%2Fread%2F%3Fslug%3Dqa-9&media=http%3A%2F%2F127.0.0.1%3A52424%2Fapi%2Fuploads%2Fnews%2F56e53a57-d4c2-4cbf-ad0f-4721a3875074_beyond-screens.png&description=Music%20%26%20culture%20%239%20%E2%80%94%20%D0%91%D0%B8%D1%82%D0%BE%D0%BB%D0%B0',
+  'mailto:?subject=Music%20%26%20culture%20%239%20%E2%80%94%20%D0%91%D0%B8%D1%82%D0%BE%D0%BB%D0%B0&body=Music%20%26%20culture%20%239%20%E2%80%94%20%D0%91%D0%B8%D1%82%D0%BE%D0%BB%D0%B0%0Ahttp%3A%2F%2F127.0.0.1%3A52424%2Fnews%2Fread%2F%3Fslug%3Dqa-9'
+]
+copy http://127.0.0.1:52424/news/read/?slug=qa-9
+details 1920 [ 1920 ]
+sidebar Article 8
+200 qa-1 2026-12-13T16:10:42Z  undefined
+9 [
+  'Music & culture #9 — Битола',
+  'Article 8',
+  'Article 7',
+  'Article 6',
+  'Article 5',
+  'Article 4',
+  'Article 3',
+  'Article 2',
+  'Edited 1'
+]
+edit public Latest news
+13 Dec 2026
+Share
+Edited 1
+
+Workshops and events in Bitola.
+
+Updated body []
+deleted 1 404
+200 qa-3 2026-12-13T16:10:43Z https://example.org/updated/3 undefined
+9 [
+  'Music & culture #9 — Битола',
+  'Article 8',
+  'Article 7',
+  'Article 6',
+  'Article 5',
+  'Article 4',
+  'Edited 3',
+  'Article 2'
+]
+edit public Latest news
+13 Dec 2026
+Share
+Edited 3
+
+Workshops and events in Bitola.
+
+News body
+
+Listen to audio [ 'https://example.org/updated/3' ]
+200 qa-3 2026-12-13T16:10:43Z https://example.org/updated/3 undefined
+draft 3 404
+deleted 3 404
+200 qa-4 2026-12-13T16:10:44Z https://example.org/updated/4 undefined
+9 [
+  'Music & culture #9 — Битола',
+  'Article 8',
+  'Article 7',
+  'Article 6',
+  'Article 5',
+  'Edited 4',
+  'Article 2'
+]
+edit public Latest news
+13 Dec 2026
+Share
+Edited 4
+
+Workshops and events in Bitola.
+
+News body
+
+Watch video [ 'https://example.org/updated/4' ]
+200 qa-4 2026-12-13T16:10:44Z https://example.org/updated/4 undefined
+draft 4 404
+deleted 4 404
+6 [
+  'Music & culture #9 — Битола',
+  'Article 8',
+  'Article 7',
+  'Article 6',
+  'Article 5',
+  'Article 2'
+]
+200 incomplete 2026-12-13T16:11:04Z  undefined
+7 [
+  'Incomplete',
+  'Music & culture #9 — Битола',
+  'Article 8',
+  'Article 7',
+  'Article 6',
+  'Article 5',
+  'Article 2'
+]
+incomplete Latest news
+13 Dec 2026
+
+VIDEO
+
+Incomplete
+
+Media without kind
+
+READ MORE
+PASS: real cookie login, CSRF, draft with image, schedule, immediate publication, unpublish, private images and logout (isolated H2).

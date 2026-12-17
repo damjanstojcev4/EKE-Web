@@ -289,14 +289,13 @@ export default function TrainingPage() {
           {[0, 2, 4].map((start) => (
             <div
               className={[
-                "relative grid grid-cols-[1fr_1fr] gap-[calc(100*var(--u))]",
+                `${styles.themeRow} relative grid grid-cols-[1fr_1fr] gap-[calc(100*var(--u))]`,
                 start === 0
-                  ? "min-h-[calc(1014*var(--u))] [padding:calc(160*var(--u))_calc(70*var(--u))_calc(80*var(--u))]"
+                  ? `${styles.firstThemeRow} min-h-[calc(1014*var(--u))] [padding:calc(160*var(--u))_calc(70*var(--u))_calc(80*var(--u))]`
                   : start === 2
                     ? "min-h-[calc(934*var(--u))] [padding:calc(80*var(--u))_calc(70*var(--u))_calc(80*var(--u))]"
                     : "min-h-[calc(1134*var(--u))] [padding:calc(100*var(--u))_calc(70*var(--u))_calc(80*var(--u))_calc(115*var(--u))]",
-                "after:content-[''] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[calc(48*var(--u))] after:[border-top:1px_solid_var(--tirkiz)] after:[border-left:1px_solid_var(--tirkiz)] after:rounded-tl-[calc(24*var(--u))] after:pointer-events-none",
-                "[@media(max-width:1100px)]:min-h-0 [@media(max-width:1100px)]:[padding:65px_0] [@media(max-width:1100px)]:gap-[40px] [@media(max-width:1100px)]:after:h-[20px] [@media(max-width:1100px)]:after:rounded-tl-[15px]",
+                "[@media(max-width:1100px)]:min-h-0 [@media(max-width:1100px)]:[padding:65px_0] [@media(max-width:1100px)]:gap-[40px]",
                 "[@media(max-width:700px)]:grid-cols-[1fr] [@media(max-width:700px)]:gap-[55px] [@media(max-width:700px)]:[padding:50px_0]",
               ].join(" ")}
               key={start}

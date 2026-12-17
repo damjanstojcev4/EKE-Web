@@ -50,7 +50,7 @@
   }
   a:focus-visible,
   button:focus-visible {
-    outline: calc(3 * var(--u)) solid var(--tirkiz);
+    outline: 2px solid #397ecc;
     outline-offset: calc(4 * var(--u));
   }
 }
@@ -889,23 +889,16 @@ button:not(:disabled):not([aria-disabled="true"]):is(:hover, :active, :focus-vis
   height: calc(54 * var(--u));
 }
 .footer-legal {
-  display: flex;
-  gap: calc(11 * var(--u));
   margin-top: calc(15 * var(--u));
-  font-size: calc(20 * var(--u));
-  line-height: calc(25 * var(--u));
-  white-space: nowrap;
-}
-.footer-legal > span {
-  font-weight: 700;
-}
-.credit {
   font-size: calc(calc(16 * var(--u)) - var(--mobile-paragraph-reduction, 0px));
   line-height: calc(20 * var(--u));
-  margin-top: calc(10 * var(--u));
 }
-.credit a {
+.footer-legal a {
   text-decoration: underline;
+}
+.footer-legal .footer-privacy {
+  font-weight: 700;
+  text-decoration: none;
 }
 
 .expertise-card:nth-child(3) .expertise-image img {
@@ -1431,11 +1424,6 @@ button:not(:disabled):not([aria-disabled="true"]):is(:hover, :active, :focus-vis
     font-size: 27px;
     line-height: 1.3;
     height: auto;
-  }
-  .footer-legal {
-    flex-wrap: wrap;
-    white-space: normal;
-    font-size: 16px;
   }
 }
 .expertise-copy {
