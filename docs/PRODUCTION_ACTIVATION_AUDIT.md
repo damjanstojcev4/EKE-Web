@@ -96,6 +96,59 @@ find "$P/uploads" -type f -exec chmod 0600 {} +
 
 On any partial copy failure keep the service idle. Quarantine the partial pair and restore into empty managed directories again. Before reopening, verify every original account on a copy using the exact production runtime settings; confirm that the installed production environment and unit still match the approved private digests.
 
+### Offline account gate on the disposable restore
+
+Use the candidate Spring Boot JAR and Java 21 on the isolated QA host. Run the following with T set to a private disposable restore directory (a second restore of the verified archive). Supply the database principal and database password interactively on the trusted console. The database opens with IFEXISTS and read-only data access. Database exceptions and record contents are suppressed. The earlier raw database digest comparison covers every stored row, password hash, account version and relationship in the transfer.
+
+~~~bash
+set -euo pipefail
+umask 077
+A=$(mktemp -d)
+test -s "${CANDIDATE_JAR:?}"
+unzip -jq "$CANDIDATE_JAR" 'BOOT-INF/lib/h2-*.jar' 'BOOT-INF/lib/spring-security-crypto-*.jar' 'BOOT-INF/lib/spring-jcl-*.jar' -d "$A"
+cat > "$A/VerifyAccounts.java" <<'JAVA'
+import java.sql.*;
+import java.util.*;
+import org.springframework.security.crypto.bcrypt.BCrypt;
+class VerifyAccounts {
+  public static void main(String[] args) {
+    try {
+      var console = Objects.requireNonNull(System.console());
+      var user = console.readLine("H2 principal: ");
+      var pass = console.readPassword("H2 password: ");
+      try (var db = DriverManager.getConnection("jdbc:h2:file:" + args[0] +
+          ";IFEXISTS=TRUE;ACCESS_MODE_DATA=r", user, new String(pass));
+           var stmt = db.createStatement()) {
+        Arrays.fill(pass, (char)0);
+        var groups = new TreeMap<String,Integer>();
+        int owners = 0;
+        try (var rows = stmt.executeQuery("select username,password,role,active,temporary_password from admins")) {
+          while (rows.next()) {
+            String hash = rows.getString(2), role = rows.getString(3);
+            boolean active = rows.getBoolean(4), temporary = rows.getBoolean(5);
+            if (hash == null || !hash.matches("\\$2[aby]\\$[0-9]{2}\\$[./A-Za-z0-9]{53}"))
+              throw new IllegalStateException();
+            if ("admin".equalsIgnoreCase(rows.getString(1)) && BCrypt.checkpw("admin", hash))
+              throw new IllegalStateException();
+            if (active && !temporary && "SUPER_ADMIN".equals(role)) owners++;
+            groups.merge(role + " active=" + active + " temporary=" + temporary, 1, Integer::sum);
+          }
+        }
+        if (owners == 0) throw new IllegalStateException();
+        System.out.println(groups);
+      }
+    } catch (Exception failure) {
+      System.err.println("Account gate failed; keep activation blocked.");
+      System.exit(1);
+    }
+  }
+}
+JAVA
+java -cp "$A/*" "$A/VerifyAccounts.java" "$T/data/mydb"
+~~~
+
+Compare the counts with a fresh authenticated staging roster at freeze, including disabled accounts. Any discrepancy, unexpected hash format, enabled default login or failed default-password check blocks activation.
+
 ## Activation after explicit authorization
 
 1. Keep writes closed. Install the reviewed managed unit only after the legacy process has exited. Install the sealed env, guard and exact sudoers policy. Complete the seal and port checks in the host procedure. Install the reviewed vhost, validate nginx -t and gracefully reload. Keep the approved legacy configuration immediately recoverable.
