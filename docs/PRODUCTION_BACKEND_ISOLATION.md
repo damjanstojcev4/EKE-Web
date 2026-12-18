@@ -1,5 +1,7 @@
 # Production backend deployment
 
+This records the legacy deployment on `main` at `4d494bf2`. The original helper and fixtures are available at that revision. The current tree has an inert retirement entry point. Keep **Build Backend** disabled after retirement and use the managed procedure. [Final CI/CD handoff](FINAL_CICD_HANDOFF.md)
+
 Production runs under `eke-production-backend.service` on Java 21, with
 `WorkingDirectory=/root/eke`, JAR `/root/eke/app.jar`, and port 8080. GitHub's
 **Build Backend** workflow builds on pull requests. Deployment requires a manual
@@ -7,14 +9,10 @@ run from `main`. The SSH helper replaces only the production JAR, restarts the
 dedicated unit, and waits for HTTP 200 from the local API. If the restart or API
 check fails, it restores `app.jar.previous` and retries the same unit once.
 
-## Re-enable after merging
+## Inspect the legacy service
 
-1. With **Build Backend** disabled, verify that the reviewed workflow and deploy
-   helper are present on `main`. Check Actions for any queued or running legacy
-   backend jobs and cancel those before enabling. Use a fresh workflow run for
-   the first approved deployment because reruns can use an earlier revision.
-2. From a trusted VPS console, inspect the effective production unit (including
-   drop-ins), current Java command, listener, local API and recent backups.
+From a trusted VPS console, inspect the effective production unit (including
+drop-ins), current Java command, listener, local API and recent backups.
    Review the start commands and dependency chain for actions affecting other
    units. Confirm the PID runs Java 21 with `-jar /root/eke/app.jar` (or a relative
    `app.jar` from `/root/eke`) and owns the port 8080 listener. The deploy login
@@ -43,18 +41,3 @@ check fails, it restores `app.jar.previous` and retries the same unit once.
    empty stop hooks and stop propagation fields. The default conflict with
    `shutdown.target` is allowed. Verify the public production API returns HTTP
    200 as well.
-3. In **Settings → Secrets and variables → Actions**, confirm
-   `DEPLOY_HOST`, `DEPLOY_USERNAME`, and `DEPLOY_SSH_KEY` target the production VPS.
-   Add `DEPLOY_KNOWN_HOSTS` with the verified OpenSSH known-hosts line for
-   `DEPLOY_HOST`. For example, if sshd serves its ED25519 key, read
-   `/etc/ssh/ssh_host_ed25519_key.pub` from the trusted VPS console and use
-   `<DEPLOY_HOST> ssh-ed25519 <public-key>`. Use the actual value of
-   `DEPLOY_HOST` for the first field.
-4. After separate approval to enable, open **Actions → Build Backend → Enable
-   workflow**. If enablement is the only approved action, stop there.
-5. After separate deployment approval, open **Actions → Build Backend → Run
-   workflow**, select `main`, and start a new run. Watch **Build** and **Deploy**,
-   then verify the public production API returns HTTP 200 and inspect the service
-   journal with `journalctl -u eke-production-backend.service -n 100 --no-pager`.
-   If deployment fails, check the rollback result and recheck the public API
-   before running it again.

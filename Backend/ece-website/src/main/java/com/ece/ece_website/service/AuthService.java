@@ -4,63 +4,36 @@ import com.ece.ece_website.dto.AuthenticationRequest;
 import com.ece.ece_website.dto.AuthenticationResponse;
 import com.ece.ece_website.entity.Admin;
 import com.ece.ece_website.entity.Role;
-import com.ece.ece_website.repository.AdminRepository;
 import lombok.RequiredArgsConstructor;
-import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.AuthenticationProvider;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
-import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.core.AuthenticationException;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.server.ResponseStatusException;
+import static org.springframework.http.HttpStatus.UNAUTHORIZED;
 
 @Service
 @RequiredArgsConstructor
 public class AuthService {
-    private final AdminRepository repository;
     private final JwtService jwtService;
-    private final AuthenticationManager authenticationManager;
-    private final PasswordEncoder passwordEncoder;
+    private final AuthenticationProvider provider;
+    private final AdminService admins;
 
     public AuthenticationResponse authenticate(AuthenticationRequest request) {
-        authenticationManager.authenticate(
-                new UsernamePasswordAuthenticationToken(
-                        request.getUsername(),
-                        request.getPassword()
-                )
-        );
-        var user = repository.findByUsername(request.getUsername())
-                .orElseThrow(() -> new RuntimeException("User not found after authentication"));
-        var jwtToken = jwtService.generateToken(user);
-        return AuthenticationResponse.builder()
-                .token(jwtToken)
-                .build();
-    }
-
-    @Transactional
-    public AuthenticationResponse register(Admin admin) {
-        if (usernameExists(admin.getUsername())) {
-            throw new RuntimeException("Username already exists");
+        String name = request.getUsername();
+        String password = request.getPassword();
+        if (name == null || name.isBlank() || password == null || password.isBlank()
+                || password.getBytes(java.nio.charset.StandardCharsets.UTF_8).length > 72
+                || ("admin".equalsIgnoreCase(name) && name.equalsIgnoreCase(password)))
+            throw new ResponseStatusException(UNAUTHORIZED);
+        try {
+            var result = provider.authenticate(new UsernamePasswordAuthenticationToken(name, password));
+            var account = (Admin) result.getPrincipal();
+            if (account.getRole() == Role.USER) throw new ResponseStatusException(UNAUTHORIZED);
+            admins.confirmAccess(account);
+            return new AuthenticationResponse(jwtService.generateToken(account));
+        } catch (AuthenticationException invalid) {
+            throw new ResponseStatusException(UNAUTHORIZED);
         }
-
-        // Ensure role is set
-        if (admin.getRole() == null) {
-            admin.setRole(Role.ADMIN);
-        }
-
-        admin.setPassword(passwordEncoder.encode(admin.getPassword()));
-        var savedUser = repository.save(admin);
-
-        // Verify the user was saved
-        var verifiedUser = repository.findByUsername(savedUser.getUsername())
-                .orElseThrow(() -> new RuntimeException("User not saved properly"));
-
-        var jwtToken = jwtService.generateToken(verifiedUser);
-
-        return AuthenticationResponse.builder()
-                .token(jwtToken)
-                .build();
-    }
-
-    public boolean usernameExists(String username) {
-        return repository.findByUsername(username).isPresent();
     }
 }

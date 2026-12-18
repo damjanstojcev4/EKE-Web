@@ -1,0 +1,8 @@
+/* Contact-wide focus policy includes the unchanged shared Header/Footer. */
+.page input:focus-visible,
+.page textarea:focus-visible,
+.page button:focus-visible,
+.page a:focus-visible {
+  outline: 2px solid var(--light-blue);
+  outline-offset: 4px;
+}

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>New contact enquiry | EKE Bitola</title>
+  <style>
+    @font-face {
+      font-family: 'EKE Google Sans';
+      src: url('https://preview.ekebitola.org/fonts/google-sans.ttf') format('truetype');
+      font-weight: 100 900;
+    }
+    @media screen and (max-width: 520px) {
+      .outer-gutter { padding: 0 !important; }
+      .page-gutter { padding-left: 22px !important; padding-right: 22px !important; }
+      .hero-copy { padding-left: 22px !important; padding-right: 8px !important; }
+      .hero-title { font-size: 35px !important; }
+      .hero-art { width: 36% !important; }
+      .hero-figure { background-size: 111px auto !important; }
+      .subject { font-size: 30px !important; }
+    }
+    @media screen and (max-width: 350px) {
+      .hero-title { font-size: 29px !important; }
+      .hero-figure { background-size: 90px auto !important; }
+    }
+  </style>
+</head>
+<body bgcolor="#edf0f7" style="margin:0;padding:0;background-color:#edf0f7;color:#212c5d;font-family:'EKE Google Sans',Arial,Helvetica,sans-serif">
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" bgcolor="#edf0f7">
+    <tr><td class="outer-gutter" align="center" style="padding:32px 12px">
+      <!--[if mso]><table role="presentation" width="660" cellspacing="0" cellpadding="0"><tr><td><![endif]-->
+      <table role="presentation" width="100%" cellspacing="0" cellpadding="0" bgcolor="#ffffff" style="max-width:660px;text-align:left;background-color:#ffffff">
+        <tr><td class="page-gutter" style="padding:17px 34px">
+          <table role="presentation" width="100%" cellspacing="0" cellpadding="0">
+            <tr>
+              <td valign="middle">
+                <table role="presentation" cellspacing="0" cellpadding="0">
+                  <tr>
+                    <td width="36" valign="middle"><img src="https://preview.ekebitola.org/assets/eke-favicon.png" alt="" width="32" height="32" style="display:block;border:0"></td>
+                    <td valign="middle" style="padding-left:6px;color:#212c5d;font-size:19px;font-weight:750;line-height:1;white-space:nowrap">EKE Bitola</td>
+                  </tr>
+                </table>
+              </td>
+              <td align="right" valign="middle" style="padding-left:10px;color:#3d4d75;font-size:11px;font-weight:700;letter-spacing:1.1px;line-height:1.45;text-transform:uppercase">Website contact form</td>
+            </tr>
+          </table>
+        </td></tr>
+
+        <tr><td bgcolor="#212c5d">
+          <table role="presentation" width="100%" cellspacing="0" cellpadding="0" bgcolor="#212c5d" style="table-layout:fixed;background-color:#212c5d">
+            <tr>
+              <td class="hero-copy" valign="middle" style="padding:28px 14px 31px 34px;color:#ffffff">
+                <h1 class="hero-title" style="margin:0;color:#ffffff;font-size:49px;line-height:.99;letter-spacing:-.045em;font-weight:650">New contact<br><span style="color:#8ec9ff">enquiry.</span></h1>
+              </td>
+              <td class="hero-art" width="42%" bgcolor="#263d67" background="https://preview.ekebitola.org/assets/hero-lightbulb.webp" valign="bottom" style="background-color:#263d67;background-image:url('https://preview.ekebitola.org/assets/hero-lightbulb.webp');background-repeat:no-repeat;background-position:25% 53%;background-size:cover">
+                <table role="presentation" width="100%" cellspacing="0" cellpadding="0">
+                  <tr><td class="hero-figure" aria-hidden="true" height="155" background="https://preview.ekebitola.org/assets/hero-figure-mask-transformed.svg" style="height:155px;background-image:url('https://preview.ekebitola.org/assets/hero-figure-mask-transformed.svg');background-repeat:no-repeat;background-position:right -13px bottom -22px;background-size:157px auto;font-size:0;line-height:0">&nbsp;</td></tr>
+                </table>
+              </td>
+            </tr>
+          </table>
+        </td></tr>
+        <tr><td>
+          <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="table-layout:fixed">
+            <tr><td width="18%" height="7" bgcolor="#00e2bc" style="height:7px;font-size:0;line-height:0">&nbsp;</td><td height="7" bgcolor="#4da6ff" style="height:7px;font-size:0;line-height:0">&nbsp;</td></tr>
+          </table>
+        </td></tr>
+
+        <tr><td class="page-gutter" style="padding:32px 34px 30px">
+          <p style="margin:0 0 7px;color:#465984;font-size:11px;font-weight:700;letter-spacing:1.3px;text-transform:uppercase">Subject</p>
+          <h2 class="subject" style="margin:0;color:#212c5d;font-size:39px;font-weight:650;line-height:1.07;letter-spacing:-.038em;overflow-wrap:anywhere;word-break:break-word">{{ String(($json.body ?? $json).subject ?? '').trim().replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;') || 'Website enquiry' }}</h2>
+
+          <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="margin:17px 0 0;table-layout:fixed">
+            <tr>
+              <td width="42" valign="top"><table role="presentation" width="32" cellspacing="0" cellpadding="0"><tr><td align="center" height="32" bgcolor="#b9f5eb" aria-hidden="true" style="color:#212c5d;font-size:13px;line-height:32px;font-weight:750">{{ [String(($json.body ?? $json).first_name ?? '').trim(), String(($json.body ?? $json).last_name ?? '').trim()].filter(Boolean).map(part => Array.from(part)[0]).join('').toUpperCase().replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;') || 'E' }}</td></tr></table></td>
+              <td valign="middle" style="font-size:14px;line-height:1.45;overflow-wrap:anywhere;word-break:break-word"><strong style="color:#212c5d">{{ [String(($json.body ?? $json).first_name ?? '').trim(), String(($json.body ?? $json).last_name ?? '').trim()].filter(Boolean).join(' ').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;') || 'Website visitor' }}</strong><br><span style="color:#405580">{{ String(($json.body ?? $json).email ?? '').trim().replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;') || '—' }}</span></td>
+            </tr>
+          </table>
+
+          <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="margin-top:24px;table-layout:fixed">
+            <tr><td style="border-top:1px solid #cdd7e9;padding-top:20px">
+              <h3 style="margin:0 0 9px;color:#212c5d;font-size:13px;font-weight:700">Message</h3>
+              <div style="color:#263554;font-size:16px;line-height:1.65;overflow-wrap:anywhere;word-break:break-word">{{ String(($json.body ?? $json).message ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\r\n|\r|\n/g, '<br>') || '—' }}</div>
+            </td></tr>
+          </table>
+        </td></tr>
+
+        <tr><td class="page-gutter" bgcolor="#f3f6fc" style="border-top:1px solid #d9e2f1;padding:22px 34px 21px">
+          <h3 style="margin:0 0 8px;color:#212c5d;font-size:15px;font-weight:750">Enquiry details</h3>
+          <table width="100%" cellspacing="0" cellpadding="0" aria-label="Enquiry details" style="table-layout:fixed;border-collapse:collapse">
+            <tr>
+              <th scope="row" align="left" valign="top" width="43%" style="padding:8px 9px 8px 0;color:#42547c;font-size:13px;font-weight:500;line-height:1.4">Enquiry type</th>
+              <td valign="top" style="padding:8px 0;color:#212c5d;font-size:13px;font-weight:650;line-height:1.4;overflow-wrap:anywhere;word-break:break-word">{{ String(($json.body ?? $json).partner_opportunity ?? '').trim().replace(/^(partner|opportunities)$/, type => type[0].toUpperCase() + type.slice(1)).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;') || '—' }}</td>
+            </tr>
+            <tr>
+              <th scope="row" align="left" valign="top" width="43%" style="padding:8px 9px 8px 0;border-top:1px solid #d9e2f1;color:#42547c;font-size:13px;font-weight:500;line-height:1.4">Country</th>
+              <td valign="top" style="padding:8px 0;border-top:1px solid #d9e2f1;color:#212c5d;font-size:13px;font-weight:650;line-height:1.4;overflow-wrap:anywhere;word-break:break-word">{{ String(($json.body ?? $json).country ?? '').trim().replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;') || '—' }}</td>
+            </tr>
+            <tr>
+              <th scope="row" align="left" valign="top" width="43%" style="padding:8px 9px 8px 0;border-top:1px solid #d9e2f1;color:#42547c;font-size:13px;font-weight:500;line-height:1.4">Phone</th>
+              <td valign="top" style="padding:8px 0;border-top:1px solid #d9e2f1;color:#212c5d;font-size:13px;font-weight:650;line-height:1.4;overflow-wrap:anywhere;word-break:break-word">{{ String(($json.body ?? $json).phone ?? '').trim().replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;') || '—' }}</td>
+            </tr>
+            <tr>
+              <th scope="row" align="left" valign="top" width="43%" style="padding:8px 9px 8px 0;border-top:1px solid #d9e2f1;color:#42547c;font-size:13px;font-weight:500;line-height:1.4">Documentation</th>
+              <td valign="top" style="padding:8px 0;border-top:1px solid #d9e2f1;color:#212c5d;font-size:13px;font-weight:650;line-height:1.4;overflow-wrap:anywhere;word-break:break-word">{{ Object.values($binary ?? {}).map(file => String(file.fileName || 'Uploaded file').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')).join(', ') || 'No document provided' }}</td>
+            </tr>
+          </table>
+        </td></tr>
+        <tr><td class="page-gutter" bgcolor="#212c5d" style="padding:16px 34px;color:#ffffff">
+          <table role="presentation" width="100%" cellspacing="0" cellpadding="0">
+            <tr>
+              <td style="color:#ffffff;font-size:12px;line-height:1.45">Reply to this email to respond.</td>
+              <td align="right" style="padding-left:10px;font-size:12px;line-height:1.45"><a href="https://ekebitola.org" style="color:#8ec9ff;text-decoration:underline">ekebitola.org</a></td>
+            </tr>
+          </table>
+        </td></tr>
+      </table>
+      <!--[if mso]></td></tr></table><![endif]-->
+    </td></tr>
+  </table>
+</body>
+</html>

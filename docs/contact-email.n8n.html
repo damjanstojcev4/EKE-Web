@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>New contact enquiry</title></head>
+<body style="margin:0;background:#edf3fa;color:#212c5d;font-family:Arial,Helvetica,sans-serif">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:24px 10px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:640px;background:#fff;text-align:left">
+<tr><td bgcolor="#212c5d" style="padding:16px 24px;color:#fff;font-size:18px;font-weight:bold">EKE Bitola</td></tr>
+<tr><td bgcolor="#4da6ff" style="border-bottom:6px solid #00e2bc">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
+<td style="padding:26px 0 26px 24px;color:#212c5d"><p style="margin:0 0 10px;font-size:14px">Website contact form</p><h1 style="margin:0;font-size:34px;line-height:1.08;letter-spacing:-1px">New contact enquiry</h1></td>
+<td width="30%" background="https://preview.ekebitola.org/assets/hero-figure-mask-transformed.svg" style="background-image:url('https://preview.ekebitola.org/assets/hero-figure-mask-transformed.svg');background-position:center right;background-repeat:no-repeat;background-size:contain">&nbsp;</td>
+</tr></table></td></tr>
+<tr><td style="padding:24px">
+<h2 style="margin:0 0 14px;font-size:24px;overflow-wrap:anywhere">{{ String(($json.body ?? $json).subject ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;') || 'Contact details' }}</h2>
+<table width="100%" cellpadding="0" cellspacing="0" aria-label="Contact details" style="table-layout:fixed;border-collapse:collapse;font-size:15px"><tr><th align="left" scope="row" style="width:42%;padding:10px 8px 10px 0;border-bottom:1px solid #dce4f0;font-size:14px">From</th><td style="padding:10px 0;border-bottom:1px solid #dce4f0;overflow-wrap:anywhere">{{ [String(($json.body ?? $json).first_name ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'),String(($json.body ?? $json).last_name ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')].filter(Boolean).join(' ') || '—' }}</td></tr>
+<tr><th align="left" scope="row" style="width:42%;padding:10px 8px 10px 0;border-bottom:1px solid #dce4f0;font-size:14px">Email</th><td style="padding:10px 0;border-bottom:1px solid #dce4f0;overflow-wrap:anywhere">{{ String(($json.body ?? $json).email ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;') || '—' }}</td></tr>
+<tr><th align="left" scope="row" style="width:42%;padding:10px 8px 10px 0;border-bottom:1px solid #dce4f0;font-size:14px">Phone</th><td style="padding:10px 0;border-bottom:1px solid #dce4f0;overflow-wrap:anywhere">{{ String(($json.body ?? $json).phone ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;') || '—' }}</td></tr>
+<tr><th align="left" scope="row" style="width:42%;padding:10px 8px 10px 0;border-bottom:1px solid #dce4f0;font-size:14px">Country</th><td style="padding:10px 0;border-bottom:1px solid #dce4f0;overflow-wrap:anywhere">{{ String(($json.body ?? $json).country ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;') || '—' }}</td></tr>
+<tr><th align="left" scope="row" style="width:42%;padding:10px 8px 10px 0;border-bottom:1px solid #dce4f0;font-size:14px">Partnership opportunity</th><td style="padding:10px 0;border-bottom:1px solid #dce4f0;overflow-wrap:anywhere">{{ String(($json.body ?? $json).partner_opportunity ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;') || '—' }}</td></tr></table>
+<h2 style="margin:24px 0 10px;font-size:18px">Message</h2>
+<div style="background:#f1f6fc;border-left:4px solid #4da6ff;padding:16px;font-size:16px;line-height:1.55;overflow-wrap:anywhere">{{ String(($json.body ?? $json).message ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\r\n|\r|\n/g,'<br>') }}</div>
+<p style="font-size:14px;line-height:1.5;margin:20px 0"><strong>Documentation</strong><br>{{ Object.values($binary ?? {}).map(file => String(file.fileName || 'Uploaded file').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')).join(', ') || 'No document provided' }}</p>
+<p style="margin:0;color:#505c77;font-size:13px">Reply directly to this email to respond to the sender.</p>
+</td></tr><tr><td bgcolor="#212c5d" style="padding:16px 24px;color:white;font-size:13px">Sent by the EKE website &nbsp;·&nbsp; <a href="https://ekebitola.org" style="color:#00e2bc">ekebitola.org</a></td></tr>
+</table></td></tr></table></body></html>

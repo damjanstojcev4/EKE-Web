@@ -1,0 +1,31 @@
+# Inert template. Install only in the approved window after stopping the legacy unit.
+[Unit]
+Description=EKE production backend (versioned releases)
+After=network.target
+
+[Service]
+Type=exec
+User=eke-production-backend
+Group=eke-production-backend
+WorkingDirectory=/srv/eke-production-backend
+EnvironmentFile=/etc/eke-production/backend.env
+UnsetEnvironment=JAVA_TOOL_OPTIONS _JAVA_OPTIONS JDK_JAVA_OPTIONS CLASSPATH SPRING_APPLICATION_JSON SPRING_CONFIG_IMPORT SPRING_CONFIG_ADDITIONAL_LOCATION SPRING_PROFILES_ACTIVE SPRING_PROFILES_INCLUDE
+ExecStart=/usr/bin/java -Duser.dir=/srv/eke-production-backend -jar /srv/eke-production-backend/current/app.jar \
+    --spring.config.location=classpath:/application.properties \
+    --server.address=127.0.0.1 --server.port=18082 \
+    "--spring.datasource.url=jdbc:h2:file:/srv/eke-production-backend/data/mydb;IFEXISTS=TRUE;FILE_LOCK=FS" \
+    --spring.jpa.hibernate.ddl-auto=validate --spring.sql.init.mode=never \
+    --spring.flyway.enabled=false --spring.liquibase.enabled=false \
+    --spring.h2.console.enabled=false --app.security.cookie-secure=true
+KillMode=control-group
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/srv/eke-production-backend/data /srv/eke-production-backend/uploads
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

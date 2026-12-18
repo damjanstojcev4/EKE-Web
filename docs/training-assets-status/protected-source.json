@@ -1,0 +1,52 @@
+[
+  {
+    "path": "Frontend/ece-website/src/app/page.tsx",
+    "unchanged": true,
+    "gitHash": "81244f7f17ef6eed0b58cf9a5ee4dc2a58a67dbf6ca292a17e066a7268edad9d"
+  },
+  {
+    "path": "Frontend/ece-website/src/app/globals.css",
+    "unchanged": true,
+    "gitHash": "0cb626826d5f9bd24efd1f44ddb8f78426f442d054014ecf1c74d7f827845583"
+  },
+  {
+    "path": "Frontend/ece-website/src/styles/theme.css",
+    "unchanged": true,
+    "gitHash": "fa70e170d553e89eb6f2967c3559998b1b15dbd75049ffcd28c7d8134a979e47"
+  },
+  {
+    "path": "Frontend/ece-website/src/lib/api/sessions.ts",
+    "unchanged": true,
+    "gitHash": "4a114c9edba7f873c2e6895604fe7c8c76acb53ef2144ff3a6367345c1b8fdca"
+  },
+  {
+    "path": "Frontend/ece-website/src/app/admin/SessionAdmin.tsx",
+    "unchanged": true,
+    "gitHash": "e0eb5b1e32ef21f5f453592e0fe4f13bf75bc1f5ca249dc1e1cdbaf4bb6e0ed4"
+  },
+  {
+    "path": "Frontend/ece-website/src/lib/news-publication.ts",
+    "unchanged": true,
+    "gitHash": "6d24920ab4ecffdb10aa956061221ee8189b9761e271976cd8c9f6c78b0284dc"
+  },
+  {
+    "path": "Frontend/ece-website/src/lib/seo.ts",
+    "unchanged": true,
+    "gitHash": "21822e4d3b41a2cbdcc5c8861cb8e0006e090fefd6cfb0da0677872b987616b2"
+  },
+  {
+    "path": "Frontend/ece-website/src/components/training/training.module.css",
+    "unchanged": true,
+    "gitHash": "8349ce40b4a911bb76de8d36be3e6fc5c53898dd56d71beb62428be95a407b2b"
+  },
+  {
+    "path": "Frontend/ece-website/package.json",
+    "unchanged": true,
+    "gitHash": "b486f894ff776151b432c364db3da8c12ecf392cf23ce4fb4753c636db428af8"
+  },
+  {
+    "path": "Frontend/ece-website/package-lock.json",
+    "unchanged": true,
+    "gitHash": "b280131a66d45e5178c259935a157f1339e81f90a3914e032bf014b95b447ab8"
+  }
+]

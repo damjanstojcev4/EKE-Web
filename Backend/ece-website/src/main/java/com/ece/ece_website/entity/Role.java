@@ -1,5 +1,5 @@
 package com.ece.ece_website.entity;
 
 public enum Role {
-    USER, ADMIN
+    USER, ADMIN, SUPER_ADMIN
 }

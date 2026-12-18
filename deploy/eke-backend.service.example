@@ -1,0 +1,20 @@
+# Staging template. Replace ENVIRONMENT with staging and RUNTIME_ACCOUNT with eke-staging-backend.
+# Production uses production/eke-production-backend.service.example and its controlled cutover.
+[Unit]
+Description=EKE ENVIRONMENT backend
+After=network.target
+[Service]
+User=RUNTIME_ACCOUNT
+Group=RUNTIME_ACCOUNT
+WorkingDirectory=/srv/eke-ENVIRONMENT-backend
+EnvironmentFile=/etc/eke-ENVIRONMENT/backend.env
+ExecStart=/usr/bin/java -jar /srv/eke-ENVIRONMENT-backend/current/app.jar
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/srv/eke-ENVIRONMENT-backend/data /srv/eke-ENVIRONMENT-backend/uploads
+[Install]
+WantedBy=multi-user.target

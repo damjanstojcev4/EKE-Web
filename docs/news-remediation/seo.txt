@@ -1,0 +1,32 @@
+    ^
+
+AssertionError [ERR_ASSERTION]: sitemap contains only complete public routes
+
+18 !== 17
+
+    at file:///D:/eke-web/.tmp/newsqa-export/scripts/verify-seo.mjs:210:8 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 18,
+  expected: 17,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.20.0
+    ^
+
+AssertionError [ERR_ASSERTION]: sitemap contains only complete public routes
+
+16 !== 15
+
+    at file:///D:/eke-web/.tmp/newsqa-export/scripts/verify-seo.mjs:210:8 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 16,
+  expected: 15,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.20.0

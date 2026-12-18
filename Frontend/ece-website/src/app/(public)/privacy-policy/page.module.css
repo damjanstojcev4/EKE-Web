@@ -1,0 +1,21 @@
+.page a:focus-visible,
+.page button:focus-visible {
+  outline: 2px solid var(--dark-blue);
+  outline-offset: 4px;
+}
+/* Hide only the SVG's outlined date; accessible HTML supplies the date. */
+.first {
+  clip-path: polygon(
+    evenodd,
+    0 0,
+    100% 0,
+    100% 100%,
+    0 100%,
+    0 0,
+    9% 33%,
+    25% 33%,
+    25% 34.2%,
+    9% 34.2%,
+    9% 33%
+  );
+}

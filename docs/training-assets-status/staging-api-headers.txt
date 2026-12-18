@@ -1,0 +1,15 @@
+HTTP/1.1 200
+Server: nginx/1.26.3
+Date: Mon, 30 Nov 2026 21:02:22 GMT
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Vary: Origin
+Vary: Access-Control-Request-Method
+Vary: Access-Control-Request-Headers
+X-Content-Type-Options: nosniff
+X-XSS-Protection: 0
+Strict-Transport-Security: max-age=31536000 ; includeSubDomains
+X-Frame-Options: SAMEORIGIN
+Cache-Control: no-store
+X-Robots-Tag: noindex, nofollow

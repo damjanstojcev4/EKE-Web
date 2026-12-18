@@ -1,0 +1,6 @@
+# Preserve supplied SVG bytes across Windows/Linux checkouts.
+environment.svg -text
+prison-education.svg -text
+specialized-learning.svg -text
+tailor-made.svg -text
+technology.svg -text
