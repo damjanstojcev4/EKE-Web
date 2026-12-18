@@ -31,7 +31,8 @@ def main():
         work.chmod(0o755)
         site = work / "site"
         for path in ["index.html", "404.html", "projects/details/index.html", "admin/index.html",
-                     "login/index.html", "_next/static/asset.js", "release-id.txt"]:
+                     "projects/exported-project/index.html", "login/index.html",
+                     "_next/static/asset.js", "release-id.txt"]:
             file = site / path
             file.parent.mkdir(parents=True, exist_ok=True)
             file.write_text(path)
@@ -102,6 +103,8 @@ http {{
                 body, headers = request("GET", "/", 200)
                 assert body == "index.html" and not headers.get("X-Robots-Tag")
                 assert request("GET", "/projects/persisted-project/", 200)[0] == "projects/details/index.html"
+                for path in ("/projects/exported-project", "/projects/exported-project/"):
+                    assert request("GET", path, 200)[0] == "projects/exported-project/index.html"
                 for path in ("/admin/", "/login/"):
                     assert request("GET", path, 200)[1]["X-Robots-Tag"] == "noindex, nofollow"
                 assert request("GET", "/release-id.txt", 200)[1]["Cache-Control"] == "no-store"

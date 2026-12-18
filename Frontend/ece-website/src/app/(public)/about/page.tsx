@@ -521,29 +521,47 @@ export default function About() {
                   {d.text}
                 </p>
                 <div className="group relative [@media(width<=700px)]:w-full">
-                  <button
-                    type="button"
-                    className={twMerge(
-                      buttonSizes.standard,
-                      "w-full [@media(max-width:700px)]:w-full justify-center cursor-not-allowed border-[length:calc(1*var(--u))]",
-                      "border-solid border-brand-navy bg-brand-navy text-surface rounded-[calc(8*var(--u))] uppercase font-bold",
-                    )}
-                    aria-disabled="true"
-                    aria-label={`${d.title} — download unavailable`}
-                    aria-describedby="document-status"
-                  >
-                    {d.title}
-                    <Arrow file="vector4.svg" down />
-                  </button>
-                  <span
-                    className="hidden absolute bottom-full right-0 bg-white text-brand-navy py-2 px-3 text-[16px] w-52.5
-                    rounded-[6px] group-hover:block group-focus-within:block [@media(width<=700px)]:static
-                    [@media(width<=700px)]:block [@media(width<=700px)]:w-auto [@media(width<=700px)]:mt-2
-                    [@media(width<=700px)]:p-0 [@media(width<=700px)]:bg-transparent [@media(width<=700px)]:text-[14px]"
-                    role="tooltip"
-                  >
-                    Document not yet available
-                  </span>
+                  {d.href ? (
+                    <a
+                      href={d.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={twMerge(
+                        buttonSizes.standard,
+                        "w-full justify-center border-[length:calc(1*var(--u))]",
+                        "border-solid border-brand-navy bg-brand-navy text-surface rounded-[calc(8*var(--u))] uppercase font-bold",
+                      )}
+                    >
+                      {d.title}
+                      <Arrow file="vector4.svg" down />
+                    </a>
+                  ) : (
+                    <>
+                      <button
+                        type="button"
+                        className={twMerge(
+                          buttonSizes.standard,
+                          "w-full [@media(max-width:700px)]:w-full justify-center cursor-not-allowed border-[length:calc(1*var(--u))]",
+                          "border-solid border-brand-navy bg-brand-navy text-surface rounded-[calc(8*var(--u))] uppercase font-bold",
+                        )}
+                        aria-disabled="true"
+                        aria-label={`${d.title} — download unavailable`}
+                        aria-describedby="document-status"
+                      >
+                        {d.title}
+                        <Arrow file="vector4.svg" down />
+                      </button>
+                      <span
+                        className="hidden absolute bottom-full right-0 bg-white text-brand-navy py-2 px-3 text-[16px] w-52.5
+                        rounded-[6px] group-hover:block group-focus-within:block [@media(width<=700px)]:static
+                        [@media(width<=700px)]:block [@media(width<=700px)]:w-auto [@media(width<=700px)]:mt-2
+                        [@media(width<=700px)]:p-0 [@media(width<=700px)]:bg-transparent [@media(width<=700px)]:text-[14px]"
+                        role="tooltip"
+                      >
+                        Document not yet available
+                      </span>
+                    </>
+                  )}
                 </div>
               </article>
             ))}
@@ -552,8 +570,7 @@ export default function About() {
             id="document-status"
             className="absolute w-[1px] h-[1px] overflow-hidden [clip-path:inset(50%)]"
           >
-            Statute, Financial Reports, Policies and Annual Reports: downloads
-            not yet available.
+            Policies: download not yet available.
           </p>
         </section>
         <div

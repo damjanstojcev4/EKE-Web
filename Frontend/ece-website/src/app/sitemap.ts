@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { exportedProjects } from "@/lib/project-seo";
 import { exportedArticles } from "@/lib/news-seo";
 import { canonicalUrl, getSiteConfig, seoPages } from "@/lib/seo";
 
@@ -10,10 +11,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...Object.values(seoPages).map((page) => ({
       url: canonicalUrl(page.path)!,
     })),
+    ...exportedProjects.map((project) => ({
+      url: canonicalUrl(`/projects/${project.slug}`)!,
+      lastModified: project.modifiedAt,
+    })),
     ...exportedArticles.map((article) => ({
       url: canonicalUrl(`/news/${article.slug}`)!,
-      // Publication date is reliable; no modification timestamp is supplied.
-      ...(article.publishedAt ? { lastModified: article.publishedAt } : {}),
+      lastModified: article.modifiedAt ?? article.publishedAt,
     })),
   ];
 }

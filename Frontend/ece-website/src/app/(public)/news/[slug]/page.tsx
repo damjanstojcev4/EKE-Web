@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { createMetadata, seoPages, summarize } from "@/lib/seo";
-import { exportedArticles, newsImage } from "@/lib/news-seo";
+import { exportedArticles } from "@/lib/news-seo";
+import { mediaUrl } from "@/lib/api/client";
 import { newsReader } from "@/lib/api/news";
 import { NewsStructuredData } from "@/components/SeoStructuredData";
 import manifest from "@/content/route-manifest.json";
@@ -13,18 +14,14 @@ export async function generateMetadata({ params }: Props) {
   const path = `/news/${slug}`;
   if (!article)
     return createMetadata({ ...seoPages.news, path, noindex: true });
-  const metadata = createMetadata({
+  return createMetadata({
     path,
     title: article.title,
-    description: summarize(article.summary),
-    article: { publishedTime: article.publishedAt },
+    description: summarize(article.summary) || article.title,
+    managedImage: mediaUrl(article.heroUrl) || mediaUrl(article.imageUrl),
+    fallbackImage: seoPages.news.image,
+    article: { publishedTime: article.publishedAt, modifiedTime: article.modifiedAt },
   });
-  const image = newsImage(article);
-  if (image && metadata.openGraph && metadata.twitter) {
-    metadata.openGraph.images = [{ url: image, alt: article.title }];
-    metadata.twitter.images = [image];
-  }
-  return metadata;
 }
 export const dynamicParams = false;
 export function generateStaticParams() {
