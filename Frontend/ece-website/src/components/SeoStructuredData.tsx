@@ -137,6 +137,8 @@ export function NewsStructuredData({ article }: { article: NewsSeo }) {
           headline: plainText(article.title),
           description: summarize(article.summary),
           datePublished: article.publishedAt,
+          dateModified: article.modifiedAt,
+
           image: newsImage(article),
           publisher: { "@id": `${canonicalUrl("/")}#organization` },
         }}

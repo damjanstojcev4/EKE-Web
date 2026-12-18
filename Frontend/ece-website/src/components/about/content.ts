@@ -81,10 +81,12 @@ export const members = [
 export const documents = [
   {
     title: "Statute",
+    href: "/documents/eke-bitola-statute-mk-en.pdf",
     text: "The foundational legal charter governing EKE's legal identity, non-profit parameters, membership rights, organizational structure, and civic mandate under Macedonian law.",
   },
   {
     title: "Financial Reports",
+    href: "/documents/eke-bitola-financial-report-2025-en.pdf",
     text: "Fully audited financial records verified by certified accounting practitioners, outlining our balanced management of project funding and public resource application.",
   },
   {
@@ -93,6 +95,7 @@ export const documents = [
   },
   {
     title: "Annual Reports",
+    href: "/documents/eke-bitola-annual-report-2025-en.pdf",
     text: "Comprehensive qualitative tracking files summarizing our localized footprints, ongoing project lifecycles, learner participation rates, and overall community impacts.",
   },
 ];
