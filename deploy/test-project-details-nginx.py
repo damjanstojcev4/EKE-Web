@@ -118,7 +118,7 @@ http {{
         # Query access works before the clean-URL location exists.
         probe.static("/projects/details/?slug=" + slug, "projects/details/index.html")
         try:
-            probe.static("/projects/" + slug + "/", "projects/details/index.html")
+            probe.static("/projects/readiness-not-exported/", "projects/details/index.html")
             raise AssertionError("Legacy routing unexpectedly accepts an unexported slug")
         except readiness.NotReady as error:
             assert "HTTP 404" in str(error), str(error)
@@ -144,6 +144,8 @@ http {{
         os.kill(process.pid, signal.SIGCONT)
         paused = False
         assert checking.wait(timeout=20) == 0, (work / "readiness.log").read_text()
+        probe.static("/projects/unavailable/", "projects/unavailable/index.html")
+        probe.static("/projects/unavailable", "projects/unavailable/index.html")
         result = json.loads((work / "readiness.json").read_text())
         assert result["attempts"] > 1, "Regression did not exercise readiness retry"
         print(json.dumps({"nativeNginx": subprocess.check_output(

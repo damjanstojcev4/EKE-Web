@@ -82,8 +82,12 @@ class Probe:
                 or details.get("uuid") != project.get("uuid")):
             raise NotReady("Slug API returned a different project")
         shell = "projects/details/index.html"
-        self.static(f"/projects/{slug}/", shell)
-        self.static(f"/projects/{slug}", shell)
+        exported = f"projects/{slug}/index.html"
+        expected = exported if (self.root / exported).is_file() else shell
+        self.static(f"/projects/{slug}/", expected)
+        self.static(f"/projects/{slug}", expected)
+        # A project added after the build still needs the client-rendered shell.
+        self.static(f"/projects/readiness-{uuid4().hex}/", shell)
         body = self.static("/projects/details/?slug=" + quote(slug, safe=""), shell)
         self.static("/projects/", "projects/index.html")
         self.static("/projects/index.txt", "projects/index.txt")
