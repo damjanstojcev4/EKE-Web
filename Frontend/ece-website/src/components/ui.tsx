@@ -62,6 +62,7 @@ export function Button({
   light = false,
   outline = false,
   download = false,
+  newTab = false,
   compact = false,
   className,
 }: {
@@ -70,6 +71,7 @@ export function Button({
   light?: boolean;
   outline?: boolean;
   download?: boolean;
+  newTab?: boolean;
   compact?: boolean;
   className?: string;
 }) {
@@ -92,6 +94,8 @@ export function Button({
   return (
     <Link
       href={href}
+      target={newTab ? "_blank" : undefined}
+      rel={newTab ? "noopener noreferrer" : undefined}
       className={twMerge(
         "button inline-flex items-center border-[length:calc(1*var(--u))] border-solid rounded-[calc(8*var(--u))] font-bold uppercase",
         appearance,

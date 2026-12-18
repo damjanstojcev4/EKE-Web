@@ -42,8 +42,9 @@ jobs:
     env:
       NEXT_TELEMETRY_DISABLED: '1'
       NEXT_PUBLIC_EXISTING_SITE_URL: ${{ inputs.existing_site_url }}
-      PRODUCTION_SITE_URL: ${{ inputs.seo_environment == 'production' && 'https://ekebitola.org' || vars.PRODUCTION_FRONTEND_URL }}
+      PRODUCTION_SITE_URL: ${{ inputs.seo_environment == 'production' && 'https://ekebitola.org' || vars.PRODUCTION_FRONTEND_URL || 'https://ekebitola.org' }}
       SEO_ENVIRONMENT: ${{ inputs.seo_environment || 'staging' }}
+      SEO_ASSET_ORIGIN: ${{ inputs.publish && inputs.seo_environment != 'production' && (vars.STAGING_FRONTEND_URL || 'https://preview.ekebitola.org') || '' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -54,6 +55,11 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm run test:seo
+      - name: Refresh published SEO routes for release builds
+        if: inputs.publish
+        env:
+          PUBLIC_CONTENT_ORIGIN: ${{ inputs.seo_environment == 'production' && 'https://ekebitola.org' || vars.STAGING_FRONTEND_URL || 'https://preview.ekebitola.org' }}
+        run: ROUTE_MANIFEST_API="${PUBLIC_CONTENT_ORIGIN%/}/api" node scripts/refresh-route-manifest.mjs
       - run: npm run build
       - run: npm run verify:seo
       - run: npm run typecheck

@@ -89,8 +89,9 @@ export default function ContactPage() {
                   "[@media(max-width:768px)]:rounded-[6px]",
                   "[@media(max-width:700px)]:justify-self-center",
                 )}
-                href="/assets/eke-partner-information-2025.pdf"
-                download
+                href="/documents/eke-bitola-partner-information-2027.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
               >
                 Download our PIF <Arrow file="vector10.svg" down />
               </a>

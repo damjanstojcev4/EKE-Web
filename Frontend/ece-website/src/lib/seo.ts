@@ -16,7 +16,7 @@ export const seoPages = {
     title: "Inspiring Locally, Impacting Globally",
     description:
       "Discover our story, mission, and dedicated team turning international inspiration into lifelong education in Bitola, N. Macedonia.",
-    image: "/images/seo/about-og.webp",
+    image: "/assets/about/images/card1.webp",
     label: "About",
   },
   opportunities: {
@@ -24,7 +24,7 @@ export const seoPages = {
     title: "Opportunities Worth Saying Yes To",
     description:
       "Expand your horizons. Explore fully funded international volunteering projects and open calls through the European Solidarity Corps.",
-    image: "/images/seo/opportunities-og.webp",
+    image: "/assets/opportunities-page/img.webp",
     label: "Opportunities",
   },
   projects: {
@@ -32,7 +32,7 @@ export const seoPages = {
     title: "Lifelong Learning in Action",
     description:
       "Explore our portfolio of community initiatives, grassroots campaigns, and regional frameworks designed for lasting social impact.",
-    image: "/images/seo/projects-og.webp",
+    image: "/assets/projects-page/projects.webp",
     label: "Projects",
   },
   training: {
@@ -40,7 +40,7 @@ export const seoPages = {
     title: "Building Skills for Lasting Social Impact",
     description:
       "Capacity-building workshops and intensive seminars tailored for educators, youth workers, and field specialists. Learn by doing.",
-    image: "/images/seo/training-og.webp",
+    image: "/assets/training-page/training.webp",
     label: "Training",
   },
   news: {
@@ -56,7 +56,7 @@ export const seoPages = {
     title: "Set Change In Motion",
     description:
       "Ready to co-develop an Erasmus+ proposal or launch a joint initiative? Get in touch with our central hub team in Bitola.",
-    image: "/images/seo/contact-og.webp",
+    image: "/assets/contact-page/Mask%20group.webp",
     label: "Contact",
   },
   privacy: {
@@ -79,8 +79,16 @@ export function serializeJsonLd(value: unknown): string {
     .replace(/\u2029/g, "\\u2029");
 }
 
-// Enable after the supplied page images have been reviewed with the user.
-export const pageImagesEnabled = false;
+const imageDimensions: Record<string, [number, number]> = {
+  [seoPages.home.image]: [1200, 630],
+  [seoPages.about.image]: [578, 378],
+  [seoPages.projects.image]: [1760, 378],
+  [seoPages.training.image]: [1760, 378],
+  [seoPages.contact.image]: [507, 231],
+  [seoPages.opportunities.image]: [1759, 476],
+  [seoPages.news.image]: [1200, 630],
+  [seoPages.privacy.image]: [1200, 630],
+};
 
 export function getSiteConfig(env: NodeJS.ProcessEnv = process.env) {
   const configured = env.PRODUCTION_SITE_URL?.trim();
@@ -176,13 +184,20 @@ export function titleWithSite(title: string): string {
   return `${clean} | EKE`;
 }
 
-/** Only reference local public assets verified at build time. Remote API images
- * must be validated by a future backend adapter before being passed here. */
+export function seoAssetOrigin() {
+  const { base, indexable } = getSiteConfig();
+  const preview = process.env.SEO_ASSET_ORIGIN;
+  if (indexable || !preview) return base;
+  const origin = new URL(preview);
+  return origin.protocol === "https:" ? origin : base;
+}
+
+/** Resolve a local social image that exists in the static export. */
 export function socialImage(
   candidate?: string,
   fallback?: string,
 ): string | undefined {
-  const { base } = getSiteConfig();
+  const base = seoAssetOrigin();
   if (!base) return undefined;
   for (const asset of [candidate, fallback]) {
     if (
@@ -192,7 +207,6 @@ export function socialImage(
       /[?#\\]/.test(asset)
     )
       continue;
-    if (asset.startsWith("/images/seo/") && !pageImagesEnabled) continue;
     const root = path.resolve(process.cwd(), "public");
     const file = path.resolve(root, `.${decodeURIComponent(asset)}`);
     if (!file.startsWith(root + path.sep) || !/\.(webp|png|jpe?g)$/i.test(file))
@@ -209,6 +223,8 @@ type MetadataInput = {
   path: string;
   image?: string;
   fallbackImage?: string;
+  managedImage?: string;
+  imageAlt?: string;
   noindex?: boolean;
   article?: { publishedTime?: string; modifiedTime?: string };
 };
@@ -217,7 +233,16 @@ export function createMetadata(input: MetadataInput): Metadata {
   const title = titleWithSite(input.title);
   const description = plainText(input.description);
   const url = canonicalUrl(input.path);
-  const image = socialImage(input.image, input.fallbackImage);
+  const base = seoAssetOrigin();
+  const image = base && input.managedImage
+    ? new URL(input.managedImage, base).href
+    : socialImage(input.image, input.fallbackImage ?? seoPages.home.image);
+  const pathname = image ? new URL(image).pathname : "";
+  const [width, height] = imageDimensions[pathname] ?? [];
+  const type = /\.webp$/i.test(pathname) ? "image/webp"
+    : /\.png$/i.test(pathname) ? "image/png"
+    : /\.jpe?g$/i.test(pathname) ? "image/jpeg" : undefined;
+  const alt = input.imageAlt || plainText(input.title);
   const index = getSiteConfig().indexable && !input.noindex;
   return {
     title: { absolute: title },
@@ -231,14 +256,14 @@ export function createMetadata(input: MetadataInput): Metadata {
       url,
       siteName: "EKE",
       locale: "en_US",
-      images: image ? [{ url: image, alt: plainText(input.title) }] : [],
+      images: image ? [{ url: image, alt, width, height, type }] : [],
       ...input.article,
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: image ? [image] : [],
+      images: image ? [{ url: image, alt }] : [],
     },
   };
 }

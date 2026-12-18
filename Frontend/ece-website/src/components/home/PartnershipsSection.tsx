@@ -34,7 +34,8 @@ export default function PartnershipsSection() {
         <Button
           outline
           download
-          href="/assets/eke-partner-information-2025.pdf"
+          newTab
+          href="/documents/eke-bitola-partner-information-2027.pdf"
         >
           Download our PIF
         </Button>

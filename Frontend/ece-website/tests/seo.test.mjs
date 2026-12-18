@@ -98,7 +98,7 @@ test("metadata has one suffix, per-page canonicals, matching social tags, and no
     assert.throws(() => canonicalUrl("//another.example"));
     assert.throws(() => canonicalUrl("/news?test=1"));
     assert.equal(socialImage("/missing.webp"), undefined);
-    assert.equal(socialImage("/images/seo/home-og.webp"), undefined);
+    assert.equal(socialImage("/images/seo/home-og.webp"), "https://ekebitola.org/images/seo/home-og.webp");
     assert.equal(socialImage("/../package.json"), undefined);
     assert.equal(
       socialImage("https://unverified.example/image.png"),
@@ -112,7 +112,10 @@ test("metadata has one suffix, per-page canonicals, matching social tags, and no
       assert.equal(meta.twitter.description, page.description);
       assert.equal(meta.robots.index, true);
       assert.equal(meta.alternates.canonical, canonicalUrl(page.path));
-      assert.deepEqual(meta.openGraph.images, []);
+      assert.equal(meta.openGraph.images[0].url, new URL(page.image, "https://ekebitola.org").href);
+      assert.ok(meta.openGraph.images[0].width > 0);
+      assert.equal(meta.openGraph.images[0].type, "image/webp");
+      assert.equal(meta.twitter.images[0].url, meta.openGraph.images[0].url);
     }
     assert.equal(
       createMetadata({ ...seoPages.projects, noindex: true }).robots.index,
