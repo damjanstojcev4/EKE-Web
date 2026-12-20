@@ -11,6 +11,7 @@ on:
         default: combined
 permissions:
   contents: read
+  actions: read
 concurrency:
   group: eke-production-deployment
   cancel-in-progress: false

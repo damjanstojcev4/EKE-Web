@@ -1,0 +1,137 @@
+name: Deploy EKE
+run-name: "Deploy EKE · ${{ inputs.target }} · ${{ inputs.mode }}"
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: Destination
+        type: choice
+        options: [staging, production]
+        default: staging
+      mode:
+        description: Build a revision or promote a verified staging run
+        type: choice
+        options: [deploy, promote]
+        default: deploy
+      source_sha:
+        description: Full commit SHA (optional for deploy)
+        type: string
+      staging_run_id:
+        description: Successful Deploy EKE staging run ID (promote only)
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: eke-${{ inputs.target }}-deployment
+  cancel-in-progress: false
+
+jobs:
+  resolve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      sha: ${{ steps.source.outputs.sha }}
+      staged_run: ${{ steps.source.outputs.staged_run }}
+      previous_release: ${{ steps.source.outputs.previous_release }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Resolve an eligible source revision
+        id: source
+        env:
+          TARGET: ${{ inputs.target }}
+          MODE: ${{ inputs.mode }}
+          SOURCE_SHA: ${{ inputs.source_sha }}
+          STAGING_RUN_ID: ${{ inputs.staging_run_id }}
+          REPOSITORY_OWNER: ${{ github.repository_owner }}
+          TRIGGERING_ACTOR: ${{ github.triggering_actor }}
+          GH_TOKEN: ${{ github.token }}
+        run: bash deploy/resolve-release.sh
+
+  checks:
+    needs: resolve
+    uses: ./.github/workflows/ci.yml
+    permissions:
+      contents: read
+      actions: read
+    with:
+      publish: true
+      source_sha: ${{ needs.resolve.outputs.sha }}
+      staged_run: ${{ needs.resolve.outputs.staged_run }}
+      existing_site_url: ${{ inputs.target == 'production' && 'https://ekebitola.org' || vars.STAGING_EXISTING_SITE_URL }}
+      seo_environment: ${{ inputs.target }}
+
+  deploy:
+    needs: [resolve, checks]
+    # The owner explicitly enables live production after the readiness handoff.
+    if: inputs.target == 'staging' || vars.EKE_PRODUCTION_LIVE_ENABLED == 'true'
+    environment: ${{ inputs.target }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: frontend
+          path: frontend-artifact
+      - uses: actions/download-artifact@v4
+        with:
+          name: backend
+          path: backend-artifact
+      - name: Activate the verified release
+        id: activate
+        env:
+          DEPLOY_ENV: ${{ inputs.target }}
+          DEPLOY_HOST: ${{ secrets[format('{0}_{1}', inputs.target == 'staging' && 'STAGING' || 'PRODUCTION', 'HOST')] }}
+          DEPLOY_USER: ${{ secrets[format('{0}_{1}', inputs.target == 'staging' && 'STAGING' || 'PRODUCTION', 'USER')] }}
+          DEPLOY_SSH_KEY: ${{ secrets[format('{0}_{1}', inputs.target == 'staging' && 'STAGING' || 'PRODUCTION', 'SSH_KEY')] }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets[format('{0}_{1}', inputs.target == 'staging' && 'STAGING' || 'PRODUCTION', 'KNOWN_HOSTS')] }}
+          RELEASE_SOURCE_SHA: ${{ needs.resolve.outputs.sha }}
+          EXPECTED_PRODUCTION_RELEASE: ${{ needs.resolve.outputs.previous_release }}
+        run: bash deploy/release.sh frontend-artifact backend-artifact
+      - name: Preserve the verified staging backend for promotion
+        if: inputs.target == 'staging'
+        uses: actions/upload-artifact@v4
+        with:
+          name: staging-release
+          path: |
+            backend-artifact/app.jar
+            backend-artifact/release-manifest
+          if-no-files-found: error
+
+  summary:
+    if: always()
+    needs: [resolve, checks, deploy]
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Summarize the release
+        env:
+          TARGET: ${{ inputs.target }}
+          MODE: ${{ inputs.mode }}
+          SOURCE_SHA: ${{ needs.resolve.outputs.sha }}
+          STAGED_RUN: ${{ needs.resolve.outputs.staged_run }}
+          SOURCE_RESULT: ${{ needs.resolve.result }}
+          CI_RESULT: ${{ needs.checks.result }}
+          RELEASE_RESULT: ${{ needs.deploy.result }}
+        run: |
+          {
+            echo '## EKE release'
+            printf '| Target | %s |\n|---|---|\n' "$TARGET"
+            printf '| Mode | %s |\n| Source | %s |\n| Staging run | %s |\n' "$MODE" "${SOURCE_SHA:-unresolved}" "${STAGED_RUN:--}"
+            printf '| Source validation | %s |\n| CI | %s |\n| Deployment | %s |\n' "$SOURCE_RESULT" "$CI_RESULT" "$RELEASE_RESULT"
+          } >> "$GITHUB_STEP_SUMMARY"
+          if [[ "$RELEASE_RESULT" != success ]]; then
+            echo 'No successful deployment was recorded. See the deployment job for activation and recovery details.' >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
