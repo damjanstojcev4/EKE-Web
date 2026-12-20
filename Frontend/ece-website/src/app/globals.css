@@ -1484,7 +1484,6 @@ button:not(:disabled):not([aria-disabled="true"]):is(:hover, :active, :focus-vis
     object-fit: cover !important;
   }
   .partnership-title > .content-block:first-child {
-    font-size: 11px !important;
     line-height: 1.4 !important;
     margin-bottom: 16px !important;
   }
@@ -1832,15 +1831,17 @@ button:not(:disabled):not([aria-disabled="true"]):is(:hover, :active, :focus-vis
     padding: 24px 30px 46px;
     background: #212c5d;
     container-type: inline-size;
+    text-align: center;
   }
   .hero-title-animated {
-    font-size: 14cqi !important;
+    font-size: 12.5cqi !important;
     line-height: 1.25 !important;
     letter-spacing: -.35px;
     font-variation-settings: "wght" 700;
   }
   .hero-title-animated .hero-heading-line:first-child {
     font-size: 1em;
+    white-space: nowrap;
   }
   .hero-word-window {
     margin-inline: auto;

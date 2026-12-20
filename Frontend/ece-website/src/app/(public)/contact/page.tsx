@@ -26,7 +26,7 @@ export default function ContactPage() {
           className="mt-[calc(77*var(--u))] bg-brand-navy h-[calc(560*var(--u))] [padding:calc(158*var(--u))_calc(80*var(--u))_0] [@media(max-width:768px)]:mt-[48px] [@media(max-width:768px)]:h-auto [@media(max-width:768px)]:[padding:112px_24px_55px]"
           aria-labelledby="contact-title"
         >
-          <p className="text-[length:calc(22*var(--u)_-_var(--mobile-paragraph-reduction,0px)_-_6px)] leading-[1.3] font-bold uppercase ml-[calc(4*var(--u))] [@media(max-width:1100px)]:text-[length:calc(16px_-_var(--mobile-paragraph-reduction,0px)_-_6px)]">
+          <p className="text-[16px] leading-[1.3] font-bold uppercase ml-[calc(4*var(--u))]">
             Contact
           </p>
           <h1
@@ -46,7 +46,7 @@ export default function ContactPage() {
           aria-labelledby="partner-title"
         >
           <div className="[border-top:1px_solid_#4da6ffb3] [border-left:1px_solid_#4da6ffb3] [border-bottom:1px_solid_#4da6ffb3] [border-right:0] rounded-[calc(25*var(--u))_0_0_calc(25*var(--u))] [padding:calc(46*var(--u))_calc(35*var(--u))] [@media(max-width:768px)]:[padding:24px] [@media(max-width:768px)]:[border-right:1px_solid_#4da6ffb3] [@media(max-width:768px)]:rounded-[20px]">
-            <p className="text-[length:calc(22*var(--u)_-_var(--mobile-paragraph-reduction,0px)_-_6px)] leading-[1.3] font-bold uppercase [@media(max-width:1100px)]:text-[length:calc(16px_-_var(--mobile-paragraph-reduction,0px)_-_6px)]">
+            <p className="text-[16px] leading-[1.3] font-bold uppercase">
               Institutional Partnership
             </p>
             <h2
