@@ -45,9 +45,9 @@ export default function OpportunitiesPage() {
           </div>
           <p
             className={[
-              "text-[length:calc(calc(24_*_var(--u))_-_var(--mobile-paragraph-reduction,_0px))] leading-[calc(30_*_var(--u))] font-bold",
+              "text-[length:calc(24_*_var(--u)_-_var(--mobile-paragraph-reduction,_0px)_-_6px)] leading-[calc(30_*_var(--u))] font-bold",
               "uppercase",
-              "[@media(max-width:1100px)]:text-[length:calc(18px_-_var(--mobile-paragraph-reduction,_0px))]",
+              "[@media(max-width:1100px)]:text-[length:calc(18px_-_var(--mobile-paragraph-reduction,_0px)_-_6px)]",
               "[@media(max-width:1100px)]:leading-[26px]",
             ].join(" ")}
           >
@@ -168,9 +168,9 @@ export default function OpportunitiesPage() {
             />
             <p
               className={[
-                "text-[length:calc(calc(28_*_var(--u))_-_var(--mobile-paragraph-reduction,_0px))] leading-[calc(36_*_var(--u))] font-bold",
+                "text-[length:calc(28_*_var(--u)_-_var(--mobile-paragraph-reduction,_0px)_-_6px)] leading-[calc(36_*_var(--u))] font-bold",
                 "uppercase",
-                "[@media(max-width:1100px)]:text-[length:calc(18px_-_var(--mobile-paragraph-reduction,_0px))]",
+                "[@media(max-width:1100px)]:text-[length:calc(18px_-_var(--mobile-paragraph-reduction,_0px)_-_6px)]",
                 "[@media(max-width:1100px)]:leading-[26px]",
               ].join(" ")}
             >

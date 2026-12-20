@@ -69,7 +69,7 @@ export default function SessionListings({
           state === "OPEN" && url ? (
             <a
               className={
-                "col-span-full place-self-end mt-4 ml-auto " +
+                "col-span-full place-self-end mt-4 ml-auto [@media(max-width:700px)]:w-full! " +
                 (module === "training"
                   ? "inline-flex items-center justify-center min-w-[clamp(84px,7.1vw,136px)] min-h-[clamp(44px,3.95vw,76px)] px-[1em] py-[.5em] rounded-[clamp(5px,.42vw,8px)] bg-brand-navy text-brand-turquoise text-[length:clamp(14px,1.15vw,22px)] font-bold leading-[1.25] uppercase"
                   : "flex items-center justify-center gap-[calc(16_*_var(--u))] h-[calc(76_*_var(--u))] p-[0_calc(24_*_var(--u))] rounded-[calc(8_*_var(--u))] text-[length:calc(22_*_var(--u))] font-bold uppercase whitespace-nowrap w-[calc(166_*_var(--u))] bg-brand-navy text-brand-turquoise border-none [@media(max-width:1100px)]:h-12.5 [@media(max-width:1100px)]:text-[length:16px] [@media(max-width:1100px)]:p-[0_15px] [@media(max-width:1100px)]:gap-2.5 [@media(max-width:1100px)]:rounded-[6px] [@media(max-width:1100px)]:w-30.5")
