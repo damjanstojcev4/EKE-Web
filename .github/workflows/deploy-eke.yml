@@ -19,6 +19,10 @@ on:
       staging_run_id:
         description: Successful Deploy EKE staging run ID (promote only)
         type: string
+      plan_only:
+        description: Verify inputs, CI and artifacts without activating a release
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -71,7 +75,7 @@ jobs:
   deploy:
     needs: [resolve, checks]
     # The owner explicitly enables live production after the readiness handoff.
-    if: inputs.target == 'staging' || vars.EKE_PRODUCTION_LIVE_ENABLED == 'true'
+    if: '!inputs.plan_only && (inputs.target == ''staging'' || vars.EKE_PRODUCTION_LIVE_ENABLED == ''true'')'
     environment: ${{ inputs.target }}
     runs-on: ubuntu-latest
     timeout-minutes: 25
@@ -124,6 +128,7 @@ jobs:
           SOURCE_RESULT: ${{ needs.resolve.result }}
           CI_RESULT: ${{ needs.checks.result }}
           RELEASE_RESULT: ${{ needs.deploy.result }}
+          PLAN_ONLY: ${{ inputs.plan_only }}
         run: |
           {
             echo '## EKE release'
@@ -131,7 +136,9 @@ jobs:
             printf '| Mode | %s |\n| Source | %s |\n| Staging run | %s |\n' "$MODE" "${SOURCE_SHA:-unresolved}" "${STAGED_RUN:--}"
             printf '| Source validation | %s |\n| CI | %s |\n| Deployment | %s |\n' "$SOURCE_RESULT" "$CI_RESULT" "$RELEASE_RESULT"
           } >> "$GITHUB_STEP_SUMMARY"
-          if [[ "$RELEASE_RESULT" != success ]]; then
+          if [[ "$PLAN_ONLY" == true && "$CI_RESULT" == success && "$RELEASE_RESULT" == skipped ]]; then
+            echo 'Plan verified. No activation was requested.' >> "$GITHUB_STEP_SUMMARY"
+          elif [[ "$RELEASE_RESULT" != success ]]; then
             echo 'No successful deployment was recorded. See the deployment job for activation and recovery details.' >> "$GITHUB_STEP_SUMMARY"
             exit 1
           fi

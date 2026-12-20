@@ -17,7 +17,7 @@ fail() { echo "$*" >&2; exit 1; }
 
 if [[ "${1:-}" == smoke ]]; then
   [[ $# == 1 && "$(id -un)" == "$runtime" && "$PWD" =~ ^/srv/eke-production-rehearsal/[a-f0-9]{40}-[0-9]+-[0-9]+/work$ ]]
-  /usr/bin/java -Duser.dir="$PWD" -jar ../app.jar \
+  /usr/bin/java -Xmx256m -Duser.dir="$PWD" -jar ../app.jar \
     --spring.config.location=classpath:/application.properties \
     --server.address=127.0.0.1 --server.port=18082 \
     "--spring.datasource.url=jdbc:h2:file:$PWD/data/mydb;IFEXISTS=TRUE;FILE_LOCK=FS" \
@@ -115,6 +115,7 @@ systemd-run --quiet --wait --pipe --collect --unit="eke-production-check-$releas
   --property=EnvironmentFile=/etc/eke-production/backend.env \
   --property=PrivateNetwork=yes --property=PrivateTmp=yes \
   --property=NoNewPrivileges=yes --property=ProtectSystem=strict --property=ProtectHome=yes \
+  --property=MemoryMax=512M --property=CPUQuota=75% \
   --property="InaccessiblePaths=$api /srv/eke-staging-backend" \
   --property="ReadWritePaths=$rehearsal/work" --property=RuntimeMaxSec=120 \
   /usr/local/sbin/eke-production-prepare-backend smoke > "$snapshot/rehearsal.log" 2>&1 ||

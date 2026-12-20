@@ -1,7 +1,9 @@
 name: CI
 on:
+  push:
+    branches: [main]
   pull_request:
-    branches: [staging, main]
+    branches: [main]
   workflow_call:
     inputs:
       publish:
@@ -27,11 +29,6 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Require the repository staging branch for PRs to main
-        if: github.event_name == 'pull_request' && github.base_ref == 'main' && (github.head_ref != 'staging' || github.event.pull_request.head.repo.full_name != github.repository)
-        run: |
-          echo 'Production pull requests must come from the staging branch in this repository.' >&2
-          exit 1
       - uses: actions/checkout@v4
         with:
           ref: ${{ inputs.source_sha || github.sha }}

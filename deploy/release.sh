@@ -104,7 +104,7 @@ if [[ "$DEPLOY_ENV" == production && "$manual_release" == false ]]; then
   ssh "${options[@]}" "$remote" "bash -s -- '$release' '$site_hash' '$jar_hash' '$source_id' '$GITHUB_EVENT_NAME'" < deploy/production/activate-release.sh
   exit
 fi
-if [[ "$DEPLOY_ENV" == staging && -s "$site/projects/details/index.html" ]]; then
+if [[ -s "$site/projects/details/index.html" ]]; then
   # Operator-only readiness helper; never put it in the public static export.
   scp "${options[@]}" "$(dirname "$0")/staging/check-project-details.py" "$remote:$base/incoming/$release/check-project-details.py"
 fi
