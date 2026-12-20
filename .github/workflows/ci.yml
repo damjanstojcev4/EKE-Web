@@ -106,7 +106,8 @@ jobs:
           cache: maven
       - name: Compile, test and package with isolated in-memory database
         working-directory: Backend/ece-website
-        run: bash ./mvnw -B -ntp verify
+        # Hosted runners include Maven, avoiding a separate Wrapper download.
+        run: mvn -B -ntp verify
       - name: Prepare backend artifact and source identity
         shell: bash
         run: |
