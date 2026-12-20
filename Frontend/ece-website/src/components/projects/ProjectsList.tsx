@@ -46,7 +46,7 @@ export default function ProjectsList() {
             className={[
               "[padding:0_0_0_calc(29*var(--u))] [border:0] bg-transparent text-brand-navy text-[length:calc(28*var(--u))] leading-[calc(37*var(--u))] font-bold uppercase relative [&::before]:[content:''] [&::before]:absolute [&::before]:left-0 [&::before]:top-[calc(8*var(--u))] [&::before]:w-[calc(13*var(--u))] [&::before]:h-[calc(13*var(--u))] [&::before]:[background:currentColor] [&[aria-pressed=true]]:text-brand-blue [&:hover]:text-brand-blue",
               "[@media(max-width:1100px)]:text-[16px] [@media(max-width:1100px)]:leading-[24px] [@media(max-width:1100px)]:pl-[18px] [@media(max-width:1100px)]:[&::before]:w-[8px] [@media(max-width:1100px)]:[&::before]:h-[8px] [@media(max-width:1100px)]:[&::before]:top-[7px]",
-              "[@media(max-width:700px)]:text-[14px]",
+              "[@media(max-width:700px)]:w-full [@media(max-width:700px)]:text-left [@media(max-width:700px)]:text-[14px]",
             ].join(" ")}
             key={item.id}
             type="button"

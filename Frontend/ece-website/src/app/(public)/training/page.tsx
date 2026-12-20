@@ -58,8 +58,8 @@ export default function TrainingPage() {
           </div>
           <p
             className={[
-              "text-[length:calc(calc(22*var(--u))_-_var(--mobile-paragraph-reduction,0px))] leading-[calc(28*var(--u))] font-bold uppercase",
-              "[@media(max-width:1100px)]:text-[length:calc(17px_-_var(--mobile-paragraph-reduction,0px))] [@media(max-width:1100px)]:leading-[24px]",
+              "text-[length:calc(22*var(--u)_-_var(--mobile-paragraph-reduction,0px)_-_6px)] leading-[calc(28*var(--u))] font-bold uppercase",
+              "[@media(max-width:1100px)]:text-[length:calc(17px_-_var(--mobile-paragraph-reduction,0px)_-_6px)] [@media(max-width:1100px)]:leading-[24px]",
             ].join(" ")}
           >Training</p>
           <h1
@@ -163,8 +163,8 @@ export default function TrainingPage() {
               />
               <p
                 className={[
-                  "relative [margin:calc(-36*var(--u))_0_0_calc(-24*var(--u))] w-[calc(460*var(--u))] [padding:calc(22*var(--u))_calc(50*var(--u))] backdrop-blur-[10px] [background:linear-gradient(#d0d6d699,_#f1f1f1dd)] text-[length:calc(calc(22*var(--u))_-_var(--mobile-paragraph-reduction,0px))] leading-[calc(28*var(--u))] font-bold uppercase",
-                  "[@media(max-width:1100px)]:[margin:-30px_0_0_-16px] [@media(max-width:1100px)]:w-[fit-content] [@media(max-width:1100px)]:max-w-[100%] [@media(max-width:1100px)]:text-[length:calc(15px_-_var(--mobile-paragraph-reduction,0px))] [@media(max-width:1100px)]:leading-[22px] [@media(max-width:1100px)]:[padding:16px_25px]",
+                  "relative [margin:calc(-36*var(--u))_0_0_calc(-24*var(--u))] w-[calc(460*var(--u))] [padding:calc(22*var(--u))_calc(50*var(--u))] backdrop-blur-[10px] [background:linear-gradient(#d0d6d699,_#f1f1f1dd)] text-[length:calc(22*var(--u)_-_var(--mobile-paragraph-reduction,0px)_-_6px)] leading-[calc(28*var(--u))] font-bold uppercase",
+                  "[@media(max-width:1100px)]:[margin:-30px_0_0_-16px] [@media(max-width:1100px)]:w-[fit-content] [@media(max-width:1100px)]:max-w-[100%] [@media(max-width:1100px)]:text-[length:calc(15px_-_var(--mobile-paragraph-reduction,0px)_-_6px)] [@media(max-width:1100px)]:leading-[22px] [@media(max-width:1100px)]:[padding:16px_25px]",
                 ].join(" ")}
               >Approach</p>
               <h2
@@ -234,8 +234,8 @@ export default function TrainingPage() {
               />
               <p
                 className={[
-                  "relative [margin:calc(-36*var(--u))_0_0_calc(-24*var(--u))] w-[calc(460*var(--u))] [padding:calc(22*var(--u))_calc(50*var(--u))] backdrop-blur-[10px] [background:linear-gradient(#d0d6d699,_#f1f1f1dd)] text-[length:calc(calc(22*var(--u))_-_var(--mobile-paragraph-reduction,0px))] leading-[calc(28*var(--u))] font-bold uppercase",
-                  "[@media(max-width:1100px)]:[margin:-30px_0_0_-16px] [@media(max-width:1100px)]:w-[fit-content] [@media(max-width:1100px)]:max-w-[100%] [@media(max-width:1100px)]:text-[length:calc(15px_-_var(--mobile-paragraph-reduction,0px))] [@media(max-width:1100px)]:leading-[22px] [@media(max-width:1100px)]:[padding:16px_25px]",
+                  "relative [margin:calc(-36*var(--u))_0_0_calc(-24*var(--u))] w-[calc(460*var(--u))] [padding:calc(22*var(--u))_calc(50*var(--u))] backdrop-blur-[10px] [background:linear-gradient(#d0d6d699,_#f1f1f1dd)] text-[length:calc(22*var(--u)_-_var(--mobile-paragraph-reduction,0px)_-_6px)] leading-[calc(28*var(--u))] font-bold uppercase",
+                  "[@media(max-width:1100px)]:[margin:-30px_0_0_-16px] [@media(max-width:1100px)]:w-[fit-content] [@media(max-width:1100px)]:max-w-[100%] [@media(max-width:1100px)]:text-[length:calc(15px_-_var(--mobile-paragraph-reduction,0px)_-_6px)] [@media(max-width:1100px)]:leading-[22px] [@media(max-width:1100px)]:[padding:16px_25px]",
                 ].join(" ")}
               >Non-Formal Education</p>
               <h2
@@ -320,8 +320,8 @@ export default function TrainingPage() {
                   >
                     <p
                       className={[
-                        "text-[length:calc(calc(22*var(--u))_-_var(--mobile-paragraph-reduction,0px))] leading-[calc(28*var(--u))] font-bold uppercase",
-                        "[@media(max-width:1100px)]:text-[length:calc(17px_-_var(--mobile-paragraph-reduction,0px))] [@media(max-width:1100px)]:leading-[24px]",
+                        "text-[length:calc(22*var(--u)_-_var(--mobile-paragraph-reduction,0px)_-_6px)] leading-[calc(28*var(--u))] font-bold uppercase",
+                        "[@media(max-width:1100px)]:text-[length:calc(17px_-_var(--mobile-paragraph-reduction,0px)_-_6px)] [@media(max-width:1100px)]:leading-[24px]",
                       ].join(" ")}
                     >{theme.label}</p>
                     <h2
@@ -362,8 +362,8 @@ export default function TrainingPage() {
             >
               <p
                 className={[
-                  "text-[length:calc(calc(22*var(--u))_-_var(--mobile-paragraph-reduction,0px))] leading-[calc(28*var(--u))] font-bold uppercase",
-                  "[@media(max-width:1100px)]:text-[length:calc(17px_-_var(--mobile-paragraph-reduction,0px))] [@media(max-width:1100px)]:leading-[24px]",
+                  "text-[length:calc(22*var(--u)_-_var(--mobile-paragraph-reduction,0px)_-_6px)] leading-[calc(28*var(--u))] font-bold uppercase",
+                  "[@media(max-width:1100px)]:text-[length:calc(17px_-_var(--mobile-paragraph-reduction,0px)_-_6px)] [@media(max-width:1100px)]:leading-[24px]",
                 ].join(" ")}
               >Tailor-Made Training</p>
               <h2
@@ -437,7 +437,7 @@ export default function TrainingPage() {
               "[@media(max-width:700px)]:text-left",
             ].join(" ")}
           >
-            <Button light compact href="/contact">
+            <Button light compact href="/contact" className="[@media(max-width:700px)]:w-fit">
               Contact us
             </Button>
           </div>

@@ -133,12 +133,12 @@ export const siteContent = {
   },
   expertiseLabel: {
     className:
-      "[word-break:break-word] font-bold leading-[calc(72*var(--u))] not-italic text-[calc(22*var(--u))] text-[color:var(--white,white)] uppercase whitespace-nowrap",
+      "[word-break:break-word] font-bold leading-[calc(72*var(--u))] not-italic text-[length:calc(22*var(--u)_-_6px)] text-[color:var(--white,white)] uppercase whitespace-nowrap",
     content: <>Areas of Expertise</>,
   },
   newsLabel: {
     className:
-      "[word-break:break-word] font-bold leading-[0] not-italic text-[calc(22*var(--u))] text-[color:var(--white,white)] uppercase whitespace-nowrap",
+      "[word-break:break-word] font-bold leading-[0] not-italic text-[length:calc(22*var(--u)_-_6px)] text-[color:var(--white,white)] uppercase whitespace-nowrap",
     content: (
       <>
         <p className="leading-[calc(72*var(--u))] mb-0 whitespace-pre">{`NEWS & OPPORTUNITIES `}</p>
@@ -148,12 +148,12 @@ export const siteContent = {
   },
   teamLabel: {
     className:
-      "[word-break:break-word] font-bold leading-[calc(72*var(--u))] not-italic text-[calc(22*var(--u))] text-[color:var(--dark-blue,#212c5d)] uppercase whitespace-nowrap",
+      "[word-break:break-word] font-bold leading-[calc(72*var(--u))] not-italic text-[length:calc(22*var(--u)_-_6px)] text-[color:var(--dark-blue,#212c5d)] uppercase whitespace-nowrap",
     content: <>Inside eke</>,
   },
   partnerLabel: {
     className:
-      "[word-break:break-word] font-bold leading-[calc(72*var(--u))] not-italic text-[calc(22*var(--u))] text-[color:var(--white,white)] uppercase",
+      "[word-break:break-word] font-bold leading-[calc(72*var(--u))] not-italic text-[length:calc(22*var(--u)_-_6px)] text-[color:var(--white,white)] uppercase",
     content: <>Change Starts Here</>,
   },
   expertiseHeading: {
@@ -330,7 +330,7 @@ export const siteContent = {
   },
   partnershipLabel: {
     className:
-      "[word-break:break-word] font-bold leading-[calc(72*var(--u))] not-italic text-[calc(22*var(--u))] text-[color:var(--white,white)] uppercase whitespace-nowrap",
+      "[word-break:break-word] font-bold leading-[calc(72*var(--u))] not-italic text-[length:calc(22*var(--u)_-_6px)] text-[color:var(--white,white)] uppercase whitespace-nowrap",
     content: <>International partnerships</>,
   },
   partnershipHeading: {

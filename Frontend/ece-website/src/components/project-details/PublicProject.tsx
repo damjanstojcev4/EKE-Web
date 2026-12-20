@@ -61,7 +61,7 @@ export default function PublicProject({ slug }: { slug: string | null }) {
           >
             <h1>{missing ? "Project not found" : "Project unavailable"}</h1>
             <p role="alert">{missing ? "This project may have been removed or its address changed." : "We could not load this project. Please try again shortly."}</p>
-            {!missing && <button className="underline mr-6" onClick={() => { setState({}); setAttempt(value => value + 1); }}>Try again</button>}
+            {!missing && <button className="underline mr-6 [@media(max-width:700px)]:w-full [@media(max-width:700px)]:mr-0 [@media(max-width:700px)]:text-left" onClick={() => { setState({}); setAttempt(value => value + 1); }}>Try again</button>}
             <Link href="/projects/">Back to Projects</Link>
           </div>
         ) : !p ? (
@@ -81,7 +81,7 @@ export default function PublicProject({ slug }: { slug: string | null }) {
               <div className="min-h-[calc(476*var(--u))] [@media(max-width:1100px)]:min-h-0">
                 <p
                   className={
-                    "text-[length:calc(calc(22*var(--u))_-_var(--mobile-paragraph-reduction,0px))] leading-[calc(72*var(--u))] font-bold uppercase [@media(max-width:1100px)]:text-[length:calc(18px_-_var(--mobile-paragraph-reduction,0px))] [@media(max-width:1100px)]:leading-[1.4]"
+                    "text-[length:calc(22*var(--u)_-_var(--mobile-paragraph-reduction,0px)_-_6px)] leading-[calc(72*var(--u))] font-bold uppercase [@media(max-width:1100px)]:text-[length:calc(18px_-_var(--mobile-paragraph-reduction,0px)_-_6px)] [@media(max-width:1100px)]:leading-[1.4]"
                   }
                 >
                   Project details

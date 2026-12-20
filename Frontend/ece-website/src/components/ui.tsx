@@ -49,11 +49,11 @@ export const buttonSizes = {
     "inline-flex items-center justify-between flex-none gap-[calc(12*var(--u))] w-[calc(360*var(--u))] max-w-full",
     "h-[max(44px,calc(76*var(--u)))] min-h-[max(44px,calc(76*var(--u)))] py-[calc(8*var(--u))] px-[calc(20*var(--u))]",
     "text-[length:calc(20*var(--u))] leading-[1.3] whitespace-normal text-left",
-    "[@media(max-width:700px)]:w-[min(260px,calc(100vw-86px))] [@media(max-width:700px)]:h-14 [@media(max-width:700px)]:min-h-14",
+    "[@media(max-width:700px)]:w-full [@media(max-width:700px)]:h-14 [@media(max-width:700px)]:min-h-14",
     "[@media(max-width:700px)]:py-2 [@media(max-width:700px)]:px-[14px] [@media(max-width:700px)]:gap-2.5 [@media(max-width:700px)]:text-[14px]",
   ].join(" "),
   compact:
-    "w-fit min-h-[clamp(44px,3.9vw,75px)] py-[.55em] px-[1.15em] gap-[.7em] text-[length:clamp(14px,1.15vw,22px)] leading-[1.25] whitespace-nowrap",
+    "w-fit min-h-[clamp(44px,3.9vw,75px)] py-[.55em] px-[1.15em] gap-[.7em] text-[length:clamp(14px,1.15vw,22px)] leading-[1.25] whitespace-nowrap [@media(max-width:700px)]:w-full [@media(max-width:700px)]:whitespace-normal",
 };
 
 export function Button({
@@ -100,6 +100,7 @@ export function Button({
         "button inline-flex items-center border-[length:calc(1*var(--u))] border-solid rounded-[calc(8*var(--u))] font-bold uppercase",
         appearance,
         compact ? buttonSizes.compact : buttonSizes.standard,
+        compact && "[@media(max-width:700px)]:justify-between",
         "[@media(max-width:700px)]:max-w-full [@media(max-width:700px)]:text-left",
         "hover:bg-brand-blue hover:border-brand-blue hover:text-brand-navy active:bg-brand-blue active:border-brand-blue active:text-brand-navy focus-visible:bg-brand-blue focus-visible:border-brand-blue focus-visible:text-brand-navy",
         "[&:is(:hover,:active,:focus-visible)_img]:[filter:brightness(0)_saturate(100%)_invert(16%)_sepia(23%)_saturate(1979%)_hue-rotate(191deg)_brightness(94%)_contrast(94%)]",

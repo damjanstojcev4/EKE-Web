@@ -3,7 +3,9 @@ import { buttonSizes } from "@/components/ui";
 import { twMerge } from "tailwind-merge";
 import { useRef, useState, type FormEvent } from "react";
 
-const successMessage = "Message Sent!";
+const successMessage = "Thank you! We’ll get back to you within 72 hours.";
+const requiredFieldsMessage =
+  "Please fill in all required fields before submitting the form.";
 
 const fields = [
   {
@@ -62,12 +64,15 @@ export default function ContactForm() {
     if (submitting.current) return;
     const form = event.currentTarget;
     const nextErrors: Record<string, string> = {};
+    let hasMissingRequiredFields = false;
     for (const field of fields) {
       const input = form.elements.namedItem(field.name) as HTMLInputElement;
-      if (field.required && !input.value.trim())
+      if (field.required && !input.value.trim()) {
         nextErrors[field.name] = `${field.label} is required.`;
-      else if (field.type === "email" && input.validity.typeMismatch)
+        hasMissingRequiredFields = true;
+      } else if (field.type === "email" && input.validity.typeMismatch) {
         nextErrors[field.name] = "Enter a valid email address.";
+      }
     }
     const upload = form.elements.namedItem("documentation") as HTMLInputElement;
     if (
@@ -80,7 +85,7 @@ export default function ContactForm() {
         "Choose PDF, DOC or DOCX files, up to 5 MB each.";
     }
     setErrors(nextErrors);
-    setNotice("");
+    setNotice(hasMissingRequiredFields ? requiredFieldsMessage : "");
     const first = Object.keys(nextErrors)[0];
     if (first) (form.elements.namedItem(first) as HTMLInputElement).focus();
     else {
@@ -114,7 +119,9 @@ export default function ContactForm() {
 
   return (
     <form
+      id="contact-enquiry"
       className="min-w-0"
+      tabIndex={-1}
       aria-busy={sending}
       noValidate
       onSubmit={submit}
@@ -251,7 +258,7 @@ export default function ContactForm() {
             buttonSizes.compact,
             "[&:is(:hover,:active,:focus-visible)]:bg-brand-blue [&:is(:hover,:active,:focus-visible)]:text-brand-navy!",
             "bg-surface text-brand-navy border-0 rounded-[calc(5*var(--u))] text-[length:calc(18*var(--u))] leading-[1.35]",
-            "font-bold uppercase [@media(max-width:1100px)]:text-[14px] [@media(max-width:768px)]:rounded-[5px]",
+            "font-bold uppercase [@media(max-width:1100px)]:text-[14px] [@media(max-width:768px)]:w-full [@media(max-width:768px)]:rounded-[5px]",
           )}
         >
           {sending && <span aria-hidden="true" className="mr-2 inline-block size-3 rounded-full border-2 border-current border-r-transparent motion-safe:animate-spin" />}
@@ -262,7 +269,11 @@ export default function ContactForm() {
         ref={status}
         role="status"
         tabIndex={-1}
-        className={twMerge(notice === successMessage ? "text-green-400" : "text-brand-turquoise", "focus-visible:[outline:2px_solid_var(--color-brand-blue)] focus-visible:[outline-offset:4px] text-[length:calc(max(12px,_calc(18*var(--u)))_-_var(--mobile-paragraph-reduction,0px))] leading-[1.4] [&:not(:empty)]:mt-[16px] [@media(max-width:768px)]:text-[length:calc(13px_-_var(--mobile-paragraph-reduction,0px))]")}
+        className={twMerge(
+          "text-brand-turquoise focus-visible:[outline:2px_solid_var(--color-brand-blue)] focus-visible:[outline-offset:4px] text-[length:calc(max(12px,_calc(18*var(--u)))_-_var(--mobile-paragraph-reduction,0px))] leading-[1.4] [&:not(:empty)]:mt-[16px] [@media(max-width:768px)]:text-[length:calc(13px_-_var(--mobile-paragraph-reduction,0px))]",
+          (notice === successMessage || notice === requiredFieldsMessage) &&
+            "text-green-400",
+        )}
       >
         {notice}
       </p>
