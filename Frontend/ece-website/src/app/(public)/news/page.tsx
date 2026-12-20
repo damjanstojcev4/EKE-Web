@@ -14,7 +14,7 @@ export default function NewsPage() {
           className="relative h-[calc(760*var(--u))] px-[calc(80*var(--u))] pt-[calc(235*var(--u))] before:absolute before:z-0 before:inset-x-0 before:top-[calc(77*var(--u))] before:h-[calc(792*var(--u))] before:bg-brand-blue before:content-[''] [@media(max-width:768px)]:h-auto [@media(max-width:768px)]:bg-brand-blue [@media(max-width:768px)]:px-[24px] [@media(max-width:768px)]:pt-[145px] [@media(max-width:768px)]:pb-[48px] [@media(max-width:768px)]:before:hidden"
           aria-labelledby="news-title"
         >
-          <p className="relative ml-[calc(4*var(--u))] text-[length:calc(22*var(--u)_-_var(--mobile-paragraph-reduction,0px)_-_6px)] leading-[calc(28*var(--u))] font-bold uppercase text-white [@media(max-width:768px)]:ml-0 [@media(max-width:768px)]:text-[length:calc(16px_-_var(--mobile-paragraph-reduction,0px)_-_6px)] [@media(max-width:768px)]:leading-[24px]">
+          <p className="relative ml-[calc(4*var(--u))] text-[16px] leading-[calc(28*var(--u))] font-bold uppercase text-white [@media(max-width:768px)]:ml-0 [@media(max-width:768px)]:leading-[24px]">
             Latest from EKE
           </p>
           <h1

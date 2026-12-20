@@ -81,7 +81,7 @@ export default function PublicProject({ slug }: { slug: string | null }) {
               <div className="min-h-[calc(476*var(--u))] [@media(max-width:1100px)]:min-h-0">
                 <p
                   className={
-                    "text-[length:calc(22*var(--u)_-_var(--mobile-paragraph-reduction,0px)_-_6px)] leading-[calc(72*var(--u))] font-bold uppercase [@media(max-width:1100px)]:text-[length:calc(18px_-_var(--mobile-paragraph-reduction,0px)_-_6px)] [@media(max-width:1100px)]:leading-[1.4]"
+                    "text-[16px] leading-[calc(72*var(--u))] font-bold uppercase [@media(max-width:1100px)]:leading-[1.4]"
                   }
                 >
                   Project details

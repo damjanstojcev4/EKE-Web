@@ -42,9 +42,8 @@ export default function About() {
             />
           </div>
           <p
-            className="text-[length:calc(22*var(--u)_-_var(--mobile-paragraph-reduction,0px)_-_6px)] leading-[calc(32*var(--u))]
+            className="text-[16px] leading-[calc(32*var(--u))]
             font-bold uppercase text-white relative
-            [@media(width<=700px)]:text-[length:calc(18px_-_var(--mobile-paragraph-reduction,0px)_-_6px)]
             [@media(width<=700px)]:leading-[1.4]"
           >
             About Us
@@ -115,8 +114,8 @@ export default function About() {
           aria-labelledby="mission-heading"
         >
           <p
-            className="text-[length:calc(28*var(--u)_-_var(--mobile-paragraph-reduction,0px)_-_6px)] leading-[calc(40*var(--u))]
-            font-bold uppercase [@media(width<=700px)]:text-[length:calc(18px_-_var(--mobile-paragraph-reduction,0px)_-_6px)]
+            className="text-[16px] leading-[calc(40*var(--u))]
+            font-bold uppercase
             [@media(width<=700px)]:leading-[1.4]"
           >
             Mission &amp; Vision
@@ -255,8 +254,8 @@ export default function About() {
           aria-labelledby="team-heading"
         >
           <p
-            className="text-[length:calc(22*var(--u)_-_var(--mobile-paragraph-reduction,0px)_-_6px)] leading-[calc(32*var(--u))]
-            font-bold uppercase [@media(width<=700px)]:text-[length:calc(18px_-_var(--mobile-paragraph-reduction,0px)_-_6px)]
+            className="text-[16px] leading-[calc(32*var(--u))]
+            font-bold uppercase
             [@media(width<=700px)]:leading-[1.4]"
           >
             Inside EKE
@@ -377,9 +376,8 @@ export default function About() {
               [@media(width<=700px)]:w-auto [@media(width<=700px)]:[margin:-65px_24px_0] [@media(width<=700px)]:p-6"
             >
               <p
-                className="text-[length:calc(22*var(--u)_-_var(--mobile-paragraph-reduction,0px)_-_6px)] leading-[calc(32*var(--u))]
+                className="text-[16px] leading-[calc(32*var(--u))]
                 font-bold uppercase text-brand-blue mb-[calc(15*var(--u))]
-                [@media(width<=700px)]:text-[length:calc(18px_-_var(--mobile-paragraph-reduction,0px)_-_6px)]
                 [@media(width<=700px)]:leading-[1.4] [@media(width<=700px)]:mb-4"
               >
                 Our extended network
@@ -460,9 +458,8 @@ export default function About() {
             aria-hidden="true"
           />
           <p
-            className="text-[length:calc(22*var(--u)_-_var(--mobile-paragraph-reduction,0px)_-_6px)] leading-[calc(32*var(--u))]
+            className="text-[16px] leading-[calc(32*var(--u))]
             font-bold uppercase text-white ml-[calc(8*var(--u))]
-            [@media(width<=700px)]:text-[length:calc(18px_-_var(--mobile-paragraph-reduction,0px)_-_6px)]
             [@media(width<=700px)]:leading-[1.4] [@media(width<=700px)]:m-0"
           >
             How we work and stay accountable
