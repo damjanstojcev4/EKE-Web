@@ -30,7 +30,8 @@ printf '%s  %s\n' "${seal[0]}" "$fragment" "${seal[1]}" "$config/backend.env" | 
 for key in SPRING_DATASOURCE_USERNAME SPRING_DATASOURCE_PASSWORD APP_JWT_SECRET; do
   [[ $(grep -c "^$key=..*" "$config/backend.env") == 1 ]] || fail
 done
-if grep -qEv '^(#.*|[[:space:]]*|(SPRING_DATASOURCE_USERNAME|SPRING_DATASOURCE_PASSWORD|APP_JWT_SECRET)=[^[:cntrl:]]+)$' "$config/backend.env"; then fail; fi
+secure_cookie="(true|'true'|\"true\")"
+if grep -qEv "^(#.*|[[:space:]]*|APP_AUTH_COOKIE_SECURE=$secure_cookie|(SPRING_DATASOURCE_USERNAME|SPRING_DATASOURCE_PASSWORD|APP_JWT_SECRET)=[^[:cntrl:]]+)$" "$config/backend.env"; then fail; fi
 
 show() { "$systemctl" show --value -p "$1" "$unit"; }
 expect() { local actual; actual=$(show "$1") && [[ "$actual" == "$2" ]] || fail; }
@@ -49,15 +50,18 @@ expect StopWhenUnneeded no
 expect NoNewPrivileges yes
 expect ProtectSystem strict
 expect ProtectHome yes
+expect ReadWritePaths "$api/data $api/uploads"
 expect EnvironmentFiles "$config/backend.env (ignore_errors=no)"
 start=$(show ExecStart)
 [[ "$start" == '{ path=/usr/bin/java ; argv[]=/usr/bin/java -Duser.dir='"$api"' -jar '"$api"'/current/app.jar --spring.config.location=classpath:/application.properties '* ]] || fail
 for property in ExecCondition ExecStartPre ExecStartPost ExecStop ExecStopPost OnFailure OnSuccess \
   PartOf ConsistsOf BindsTo BoundBy PropagatesStopTo StopPropagatedFrom ConflictedBy RequiredBy \
-  Requisite RequisiteOf Wants Upholds UpheldBy Triggers TriggeredBy; do
+  Requisite RequisiteOf Upholds UpheldBy Triggers TriggeredBy; do
   expect "$property" ''
 done
 expect Conflicts shutdown.target
+wants=$(show Wants)
+[[ -z "$wants" || "$wants" == -.mount ]] || fail
 requires=$(show Requires)
 for dependency in $requires; do
   case "$dependency" in sysinit.target|system.slice|-.mount) ;; *) fail;; esac

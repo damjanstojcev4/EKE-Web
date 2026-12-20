@@ -19,7 +19,7 @@ printf fixture > "$JAVA"
 printf fixture > "$target/app.jar"
 printf persistent > "$API/data/mydb.mv.db"
 cp "$root/deploy/production/eke-production-backend.service.example" "$FRAGMENT"
-printf 'SPRING_DATASOURCE_USERNAME=test\nSPRING_DATASOURCE_PASSWORD=test\nAPP_JWT_SECRET=fixture\n' > "$CONFIG/backend.env"
+printf 'SPRING_DATASOURCE_USERNAME=test\nSPRING_DATASOURCE_PASSWORD=test\nAPP_JWT_SECRET=fixture\nAPP_AUTH_COOKIE_SECURE="true"\n' > "$CONFIG/backend.env"
 printf 'Uid:\t1500\t1500\t1500\t1500\nGid:\t1500\t1500\t1500\t1500\n' > "$PROC/42/status"
 printf '%s\0' "$JAVA" "-Duser.dir=$API" -jar "$API/current/app.jar" > "$PROC/42/cmdline"
 seal() { sha256sum "$FRAGMENT" "$CONFIG/backend.env" | cut -d ' ' -f 1 > "$CONFIG/cutover-approved"; }
@@ -82,12 +82,15 @@ case "$4" in
   KillMode) echo control-group;;
   NoNewPrivileges|ProtectHome) echo yes;;
   ProtectSystem) echo strict;;
+  ReadWritePaths)
+    if [[ "$CASE" == unsafe-write-path ]]; then echo /srv/eke-staging-backend/data; else echo "$API/data $API/uploads"; fi;;
   EnvironmentFiles) printf '%s (ignore_errors=no)\n' "$CONFIG/backend.env";;
   ExecStart) printf '{ path=%s ; argv[]=%s -Duser.dir=%s -jar %s/current/app.jar --spring.config.location=classpath:/application.properties --more ; }\n' "$JAVA" "$JAVA" "$API" "$API";;
   ExecStop) if [[ "$CASE" == hook ]]; then echo unexpected-hook; fi;;
   RequiredBy) if [[ "$CASE" == dependency ]]; then echo eke-staging-backend.service; fi;;
   Conflicts) echo shutdown.target;;
   Requires) echo 'system.slice sysinit.target -.mount';;
+  Wants) if [[ "$CASE" == extra-wants ]]; then echo eke-staging-backend.service; else printf '%s\n' '-.mount'; fi;;
   ActiveState) echo inactive;;
   MainPID) case "$CASE" in idle|listener) echo 0;; *) echo 42;; esac;;
   *) ;;
@@ -97,7 +100,7 @@ chmod +x "$scratch/bin/"*
 : > "$LOG"
 guard() { bash "$scratch/guard.sh" "$@"; }
 reject() { if guard "$@"; then exit 1; fi; }
-for failure in legacy root group hook dependency override pending-reload nonsticky; do CASE="$failure" reject restart; done
+for failure in legacy root group hook dependency override pending-reload nonsticky unsafe-write-path extra-wants; do CASE="$failure" reject restart; done
 CASE=listener reject idle
 CASE=idle guard idle
 guard running
@@ -112,6 +115,10 @@ printf 'SPRING_JPA_HIBERNATE_DDL_AUTO=update\n' >> "$CONFIG/backend.env"
 seal
 reject restart
 sed -i '/SPRING_JPA_HIBERNATE_DDL_AUTO/d' "$CONFIG/backend.env"
+sed -i 's/APP_AUTH_COOKIE_SECURE="true"/APP_AUTH_COOKIE_SECURE=false/' "$CONFIG/backend.env"
+seal
+reject restart
+sed -i 's/APP_AUTH_COOKIE_SECURE=false/APP_AUTH_COOKIE_SECURE="true"/' "$CONFIG/backend.env"
 seal
 unlink "$CONFIG/cutover-approved"
 reject restart
