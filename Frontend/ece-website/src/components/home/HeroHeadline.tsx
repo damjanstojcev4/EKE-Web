@@ -1,10 +1,10 @@
-const words = ["Engage.", "Empower.", "Transform."];
+const words = ["Engages.", "Empowers.", "Transforms."];
 
 export default function HeroHeadline() {
   return (
     <h1 className="hero-title hero-title-animated">
       <span className="sr-only">
-        Education That Engage. Empower. Transform.
+        Education That {words.join(" ")}
       </span>
       <span aria-hidden="true" className="hero-heading-visual">
         <span className="hero-heading-line">Education That</span>

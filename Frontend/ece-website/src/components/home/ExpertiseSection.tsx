@@ -6,26 +6,26 @@ const areas = [
   [
     "youthHeading",
     "youthBody",
-    "sport-PE.webp",
-    "Sport and physical activity in community settings",
+    "vocation-training.webp",
+    "Two participants doing push-ups outdoors",
   ],
   [
     "digitalHeading",
     "digitalBody",
-    "youth-education.webp",
-    "Youth education and workshops",
+    "sport-PE.webp",
+    "A participant in a red sports jersey flashing peace signs outdoors",
   ],
   [
     "womenHeading",
     "womenBody",
-    "vocation-training.webp",
-    "Vocational education and training",
+    "adult-education.webp",
+    "A person wearing safety gear and using a power tool at a woodworking bench",
   ],
   [
     "prisonHeading",
     "prisonBody",
-    "adult-education.webp",
-    "Adult education and lifelong learning",
+    "youth-education.webp",
+    "Seated audience members smiling and laughing at an event",
   ],
 ] as const;
 export default function ExpertiseSection() {

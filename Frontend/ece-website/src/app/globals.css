@@ -1114,9 +1114,6 @@ button:not(:disabled):not([aria-disabled="true"]):is(:hover, :active, :focus-vis
   .expertise-actions {
     margin: 35px 0 0;
   }
-  .expertise-actions a.button {
-    width: min(260px, 100%);
-  }
   .partnerships {
     padding-bottom: 50px;
   }
@@ -1487,7 +1484,7 @@ button:not(:disabled):not([aria-disabled="true"]):is(:hover, :active, :focus-vis
     object-fit: cover !important;
   }
   .partnership-title > .content-block:first-child {
-    font-size: 17px !important;
+    font-size: 11px !important;
     line-height: 1.4 !important;
     margin-bottom: 16px !important;
   }
@@ -1875,8 +1872,6 @@ button:not(:disabled):not([aria-disabled="true"]):is(:hover, :active, :focus-vis
     gap: 14px !important;
   }
   .hero-intro .button {
-    width: 243px;
-    max-width: 100%;
     padding: 8px 17px;
     border-radius: 5px;
     font-size: 14px !important;

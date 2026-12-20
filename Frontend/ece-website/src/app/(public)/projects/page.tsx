@@ -23,7 +23,7 @@ export default function ProjectsPage() {
           <div className={styles.heroArtwork} aria-hidden="true">
             <img src={projectAsset("Group.svg")} alt="" />
           </div>
-          <p className="text-[length:calc(calc(22*var(--u))_-_var(--mobile-paragraph-reduction,0px))] leading-[calc(28*var(--u))] font-bold uppercase text-white [@media(max-width:1100px)]:text-[length:calc(16px_-_var(--mobile-paragraph-reduction,0px))] [@media(max-width:1100px)]:leading-[24px] [@media(max-width:700px)]:text-[length:calc(16px_-_var(--mobile-paragraph-reduction,0px))] [@media(max-width:700px)]:leading-[24px]">
+          <p className="text-[length:calc(22*var(--u)_-_var(--mobile-paragraph-reduction,0px)_-_6px)] leading-[calc(28*var(--u))] font-bold uppercase text-white [@media(max-width:1100px)]:text-[length:calc(16px_-_var(--mobile-paragraph-reduction,0px)_-_6px)] [@media(max-width:1100px)]:leading-[24px] [@media(max-width:700px)]:text-[length:calc(16px_-_var(--mobile-paragraph-reduction,0px)_-_6px)] [@media(max-width:700px)]:leading-[24px]">
             Projects
           </p>
           <h1
@@ -73,7 +73,7 @@ export default function ProjectsPage() {
         <ProjectsList />
         <section aria-labelledby="programs-heading">
           <div className="h-[calc(737*var(--u))] bg-brand-blue [padding:calc(134*var(--u))_calc(80*var(--u))_0] [@media(max-width:1100px)]:h-auto [@media(max-width:1100px)]:pb-[60px] [@media(max-width:700px)]:[padding:50px_24px]">
-            <p className="text-[length:calc(calc(22*var(--u))_-_var(--mobile-paragraph-reduction,0px))] leading-[calc(28*var(--u))] font-bold uppercase text-white [@media(max-width:1100px)]:text-[length:calc(16px_-_var(--mobile-paragraph-reduction,0px))] [@media(max-width:1100px)]:leading-[24px] [@media(max-width:700px)]:text-[length:calc(16px_-_var(--mobile-paragraph-reduction,0px))] [@media(max-width:700px)]:leading-[24px]">
+            <p className="text-[length:calc(22*var(--u)_-_var(--mobile-paragraph-reduction,0px)_-_6px)] leading-[calc(28*var(--u))] font-bold uppercase text-white [@media(max-width:1100px)]:text-[length:calc(16px_-_var(--mobile-paragraph-reduction,0px)_-_6px)] [@media(max-width:1100px)]:leading-[24px] [@media(max-width:700px)]:text-[length:calc(16px_-_var(--mobile-paragraph-reduction,0px)_-_6px)] [@media(max-width:700px)]:leading-[24px]">
               Programs
             </p>
             <div className="grid [grid-template-columns:calc(1000*var(--u))_minmax(0,_1fr)] gap-[calc(77*var(--u))] mt-[calc(36*var(--u))] [@media(max-width:1100px)]:[grid-template-columns:1.2fr_1fr] [@media(max-width:1100px)]:gap-[30px] [@media(max-width:700px)]:block [@media(max-width:700px)]:mt-[25px]">
@@ -158,7 +158,7 @@ export default function ProjectsPage() {
         </section>
         <section aria-labelledby="outputs-heading">
           <div className="h-[calc(718*var(--u))] bg-brand-blue relative [padding:calc(127*var(--u))_calc(81*var(--u))_0] overflow-hidden [@media(max-width:700px)]:h-auto [@media(max-width:700px)]:[padding:50px_24px_30px]">
-            <p className="text-[length:calc(calc(22*var(--u))_-_var(--mobile-paragraph-reduction,0px))] leading-[calc(28*var(--u))] font-bold uppercase text-white [@media(max-width:1100px)]:text-[length:calc(16px_-_var(--mobile-paragraph-reduction,0px))] [@media(max-width:1100px)]:leading-[24px] [@media(max-width:700px)]:text-[length:calc(16px_-_var(--mobile-paragraph-reduction,0px))] [@media(max-width:700px)]:leading-[24px]">
+            <p className="text-[length:calc(22*var(--u)_-_var(--mobile-paragraph-reduction,0px)_-_6px)] leading-[calc(28*var(--u))] font-bold uppercase text-white [@media(max-width:1100px)]:text-[length:calc(16px_-_var(--mobile-paragraph-reduction,0px)_-_6px)] [@media(max-width:1100px)]:leading-[24px] [@media(max-width:700px)]:text-[length:calc(16px_-_var(--mobile-paragraph-reduction,0px)_-_6px)] [@media(max-width:700px)]:leading-[24px]">
               Project Outputs
             </p>
             <h2

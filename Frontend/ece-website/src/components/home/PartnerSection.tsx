@@ -13,7 +13,7 @@ export default function PartnerSection({ stripeClassName }: { stripeClassName?: 
         </div>
         <ContentBlock block={siteContent.partnerIntro} />
         <div className="partner-button" style={{ position: "relative", zIndex: 1 }}>
-          <Button light compact href="/contact">
+          <Button light compact href="/contact" className="[@media(max-width:700px)]:w-fit">
             Contact us
           </Button>
         </div>
