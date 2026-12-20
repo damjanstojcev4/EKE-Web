@@ -10,6 +10,12 @@ on:
       existing_site_url:
         type: string
         default: ''
+      source_sha:
+        type: string
+        default: ''
+      staged_run:
+        type: string
+        default: ''
       seo_environment:
         type: string
         default: 'staging'
@@ -27,7 +33,11 @@ jobs:
           echo 'Production pull requests must come from the staging branch in this repository.' >&2
           exit 1
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.source_sha || github.sha }}
+          persist-credentials: false
       - run: bash -n deploy/release.sh && bash -n deploy/activate-release.sh
+      - run: bash -n deploy/production/prepare-backend.sh && bash deploy/test-resolve-release.sh
       - run: bash deploy/test-release.sh
       - run: bash deploy/test-legacy-production-backend.sh
       - run: bash deploy/production/test-deployment.sh
@@ -47,6 +57,9 @@ jobs:
       SEO_ASSET_ORIGIN: ${{ inputs.publish && inputs.seo_environment != 'production' && (vars.STAGING_FRONTEND_URL || 'https://preview.ekebitola.org') || '' }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.source_sha || github.sha }}
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -89,6 +102,9 @@ jobs:
           if-no-files-found: error
   backend:
     name: Backend checks
+    permissions:
+      contents: read
+      actions: read
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
@@ -99,21 +115,50 @@ jobs:
       SPRING_H2_CONSOLE_ENABLED: 'false'
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.source_sha || github.sha }}
+          persist-credentials: false
       - uses: actions/setup-java@v4
+        if: inputs.staged_run == ''
         with:
           distribution: temurin
           java-version: '17'
           cache: maven
       - name: Compile, test and package with isolated in-memory database
+        if: inputs.staged_run == ''
         working-directory: Backend/ece-website
         # Hosted runners include Maven, avoiding a separate Wrapper download.
-        run: mvn -B -ntp verify
+        run: mvn -B -ntp -Dproject.build.outputTimestamp=2026-01-01T00:00:00Z verify
       - name: Prepare backend artifact and source identity
+        if: inputs.staged_run == ''
         shell: bash
         run: |
           mkdir backend-artifact
           cp Backend/ece-website/target/*.jar backend-artifact/app.jar
           git rev-parse HEAD:Backend/ece-website > backend-artifact/source-id
+      - name: Retrieve backend tested and activated on staging
+        if: inputs.staged_run != ''
+        uses: actions/download-artifact@v4
+        with:
+          name: staging-release
+          path: backend-artifact
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.staged_run }}
+      - name: Verify staging backend provenance
+        if: inputs.staged_run != ''
+        env:
+          STAGING_RUN_ID: ${{ inputs.staged_run }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mapfile -t manifest < backend-artifact/release-manifest
+          source_sha=$(git rev-parse HEAD)
+          source_id=$(git rev-parse HEAD:Backend/ece-website)
+          [[ ${#manifest[@]} == 5 && ${manifest[0]} == staging &&
+             ${manifest[1]} == "$source_sha" && ${manifest[2]} == "$source_sha-$STAGING_RUN_ID-1" &&
+             ${manifest[3]} == "$source_id" && ${manifest[4]} =~ ^[a-f0-9]{64}$ ]]
+          printf '%s  backend-artifact/app.jar\n' "${manifest[4]}" | sha256sum --check
+          printf '%s\n' "$source_id" > backend-artifact/source-id
       - uses: actions/upload-artifact@v4
         with:
           name: backend
@@ -126,6 +171,9 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.source_sha || github.sha }}
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
