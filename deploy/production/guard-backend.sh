@@ -103,8 +103,17 @@ case "$action" in
       END { exit !(NR == 1 && owned == 1) }'
     ;;
   idle)
-    expect ActiveState inactive
     expect MainPID 0
+    case "$(show ActiveState)" in
+      inactive) ;;
+      failed)
+        # A controlled systemctl stop can make the JVM exit with 128 + SIGTERM.
+        expect Result exit-code
+        expect ExecMainCode 1
+        expect ExecMainStatus 143
+        ;;
+      *) fail ;;
+    esac
     listeners=$(ss -H -ltn '( sport = :8080 or sport = :18082 )')
     [[ -z "$listeners" ]] || fail
     ;;

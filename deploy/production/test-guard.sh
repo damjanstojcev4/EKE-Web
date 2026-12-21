@@ -91,8 +91,15 @@ case "$4" in
   Conflicts) echo shutdown.target;;
   Requires) echo 'system.slice sysinit.target -.mount';;
   Wants) if [[ "$CASE" == extra-wants ]]; then echo eke-staging-backend.service; else printf '%s\n' '-.mount'; fi;;
-  ActiveState) echo inactive;;
-  MainPID) case "$CASE" in idle|listener) echo 0;; *) echo 42;; esac;;
+  ActiveState)
+    case "$CASE" in
+      idle-exit-143|idle-exit-crash|idle-signal-143) echo failed;;
+      *) echo inactive;;
+    esac;;
+  MainPID) case "$CASE" in idle|idle-*|listener) echo 0;; *) echo 42;; esac;;
+  Result) echo exit-code;;
+  ExecMainCode) if [[ "$CASE" == idle-signal-143 ]]; then echo 2; else echo 1; fi;;
+  ExecMainStatus) if [[ "$CASE" == idle-exit-crash ]]; then echo 1; else echo 143; fi;;
   *) ;;
 esac
 MOCK
@@ -103,6 +110,9 @@ reject() { if guard "$@"; then exit 1; fi; }
 for failure in legacy root group hook dependency override pending-reload nonsticky unsafe-write-path extra-wants; do CASE="$failure" reject restart; done
 CASE=listener reject idle
 CASE=idle guard idle
+CASE=idle-exit-143 guard idle
+CASE=idle-exit-crash reject idle
+CASE=idle-signal-143 reject idle
 guard running
 CASE=wrong-listener reject running
 printf 'Uid:\t0\t0\t0\t0\n' > "$PROC/42/status"
