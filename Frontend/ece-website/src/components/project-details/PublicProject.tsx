@@ -2,7 +2,7 @@
 import { formatGrant, projectSummary } from "@/lib/project-format";
 import Link from "next/link";
 import Header from "@/components/layout/Header";
-import { Stripe, buttonSizes } from "@/components/ui";
+import { Stripe } from "@/components/ui";
 import ArticleContent from "@/components/news/ArticleContent";
 import { articleBlocks } from "@/lib/api/news";
 import { useEffect, useState } from "react";
@@ -238,7 +238,7 @@ export default function PublicProject({ slug }: { slug: string | null }) {
             </div>
             {(!!p.partners?.length || !!references(p.partnerMediaJson).length || !!mediaUrl(p.pdfUrl) || !!references(p.resourcesJson).length) && <div
               className={[
-                "min-h-[calc(382*var(--u))] bg-brand-navy text-white [padding:calc(23*var(--u))_calc(40*var(--u))_calc(26*var(--u))_calc(38*var(--u))] grid [grid-template-columns:900fr_921fr] gap-[calc(21*var(--u))]",
+                "min-h-[calc(382*var(--u))] bg-brand-navy text-white [padding:calc(23*var(--u))_calc(40*var(--u))_calc(26*var(--u))_calc(38*var(--u))] grid grid-cols-2 gap-[calc(21*var(--u))]",
                 "[&_h2]:text-brand-blue [&_h2]:text-[length:calc(34*var(--u)_-_2px)] [&_h2]:leading-[calc(42*var(--u))] [&_h2]:font-bold [&_p]:text-[length:calc(20*var(--u)_-_var(--mobile-paragraph-reduction,0px))] [&_p]:leading-[calc(32*var(--u))]",
                 "[@media(max-width:1100px)]:h-auto [@media(max-width:1100px)]:p-[24px] [@media(max-width:1100px)]:[grid-template-columns:1fr] [@media(max-width:1100px)]:gap-[24px] [@media(max-width:1100px)]:[&_h2]:text-[26px] [@media(max-width:1100px)]:[&_h2]:leading-[1.3] [@media(max-width:1100px)]:[&_p]:text-[length:calc(17px_-_var(--mobile-paragraph-reduction,0px))] [@media(max-width:1100px)]:[&_p]:leading-[1.6]",
                 "[@media(max-width:700px)]:p-[16px]",
@@ -288,27 +288,26 @@ export default function PublicProject({ slug }: { slug: string | null }) {
               )}
               {(mediaUrl(p.pdfUrl) || references(p.resourcesJson).length > 0) && <section
                 className={[
-                  "[border:1px_solid_var(--light-blue)] rounded-[calc(28*var(--u))] grid [grid-template-columns:calc(331*var(--u))_1fr] gap-[calc(41*var(--u))] [padding:calc(48*var(--u))_calc(40*var(--u))_calc(30*var(--u))_calc(45*var(--u))]",
+                  "[border:1px_solid_var(--light-blue)] rounded-[calc(28*var(--u))] grid grid-cols-[minmax(0,1fr)_auto] content-center items-center gap-6 w-full justify-self-center only:col-span-full only:self-center",
+                  "[@media(min-width:1101px)]:only:max-w-[calc(750*var(--u))] [@media(min-width:1101px)]:min-h-[calc(192*var(--u))] [@media(min-width:1101px)]:[padding:calc(32*var(--u))_calc(47*var(--u))]",
                   "[@media(min-width:1101px)]:[&>div:first-child>p]:mt-[calc(7*var(--u))]",
-                  "[@media(max-width:1100px)]:p-[24px] [@media(max-width:1100px)]:rounded-[20px] [@media(max-width:1100px)]:[grid-template-columns:1fr_1.5fr] [@media(max-width:1100px)]:gap-[24px]",
-                  "[@media(max-width:700px)]:[grid-template-columns:1fr]",
+                  "[@media(max-width:1100px)]:p-6 [@media(max-width:1100px)]:rounded-[20px]",
+                  "[@media(max-width:700px)]:grid-cols-1",
                 ].join(" ")}
               >
                 <div>
                   <h2>Download</h2>
                   <p>Project card · <strong>English (PDF)</strong></p>
-                </div>
-                <div>
                   {p.downloadDescription && <p className="whitespace-pre-line">{p.downloadDescription}</p>}
+                </div>
                 {mediaUrl(p.pdfUrl) ? (
                   <a
                     className={[
-                      "justify-self-start self-start focus-visible:outline-2 focus-visible:outline-offset-4",
-                      buttonSizes.standard,
-                      "mt-[calc(40*var(--u))] border border-solid border-white rounded-[calc(6*var(--u))] bg-transparent text-white font-bold uppercase",
+                      "inline-flex items-center justify-between gap-2 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-4",
+                      "w-[max(172px,calc(240*var(--u)))] min-h-[max(44px,calc(88*var(--u)))] px-[max(14px,calc(22*var(--u)))] py-2",
+                      "border border-solid border-white rounded-[max(12px,calc(16*var(--u)))] bg-transparent text-white text-[length:max(14px,calc(19*var(--u)))] leading-[1.3] font-bold uppercase",
                       "[&:not([aria-disabled=true]):is(:hover,:active,:focus-visible)]:bg-brand-blue [&:not([aria-disabled=true]):is(:hover,:active,:focus-visible)]:text-brand-navy [&:not([aria-disabled=true]):is(:hover,:active,:focus-visible)]:border-brand-blue",
-                      "[@media(max-width:1100px)]:mt-[24px]",
-                      "[@media(max-width:700px)]:flex [@media(max-width:700px)]:mx-auto",
+                      "[@media(max-width:700px)]:w-full [@media(max-width:700px)]:min-h-14",
                     ].join(" ")}
                     href={mediaUrl(p.pdfUrl)}
                     download
@@ -318,8 +317,7 @@ export default function PublicProject({ slug }: { slug: string | null }) {
                       className="shrink-0 w-[calc(27*var(--u))] h-[calc(35*var(--u))] [@media(max-width:1100px)]:w-[22px] [@media(max-width:1100px)]:h-[29px]" />
                   </a>
                 ) : null}
-                </div>
-                <div>
+                {references(p.resourcesJson).length > 0 && <div className="col-span-full">
                   {references(p.resourcesJson).map((resource, index) => (
                     <article key={index}>
                       <h3>{resource.title}</h3>
@@ -331,7 +329,7 @@ export default function PublicProject({ slug }: { slug: string | null }) {
                       )}
                     </article>
                   ))}
-                </div>
+                </div>}
               </section>}
             </div>}
           </>

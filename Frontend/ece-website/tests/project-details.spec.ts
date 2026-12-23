@@ -58,12 +58,27 @@ for (const width of [1920, 1440, 768, 390]) {
     const downloadButton = page.getByRole("link", { name: "Download PDF", exact: true });
     const buttonBox = await downloadButton.boundingBox();
     const iconBox = await downloadButton.locator("img").boundingBox();
+    const downloadHeading = page.getByRole("heading", { name: "Download", exact: true });
+    const copyBox = await downloadHeading.locator("..").boundingBox();
     expect(buttonBox!.height).toBeGreaterThanOrEqual(44);
     if (width <= 700) {
-      const availableWidth = await downloadButton.evaluate(button => button.parentElement!.getBoundingClientRect().width);
+      const availableWidth = await downloadButton.evaluate(button => {
+        const panel = button.parentElement!;
+        const style = getComputedStyle(panel);
+        return panel.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+      });
       expect(buttonBox!.width).toBeCloseTo(availableWidth);
+      expect(buttonBox!.y).toBeGreaterThanOrEqual(copyBox!.y + copyBox!.height);
     } else {
-      expect(buttonBox!.width).toBeLessThanOrEqual(360);
+      expect(buttonBox!.width).toBeLessThanOrEqual(240);
+      expect(Math.abs((copyBox!.y + copyBox!.height / 2) - (buttonBox!.y + buttonBox!.height / 2))).toBeLessThan(1);
+    }
+    if (width > 1100) {
+      const downloadPanel = await downloadHeading.locator("../..").boundingBox();
+      const partnersPanel = await page.getByRole("heading", { name: "Partners", exact: true }).locator("..").boundingBox();
+      expect(downloadPanel!.width).toBeCloseTo(partnersPanel!.width);
+      expect(downloadPanel!.height).toBeCloseTo(partnersPanel!.height);
+      expect(Math.abs((downloadPanel!.y + downloadPanel!.height / 2) - (buttonBox!.y + buttonBox!.height / 2))).toBeLessThan(1);
     }
     expect(Math.abs((iconBox!.y + iconBox!.height / 2) - (buttonBox!.y + buttonBox!.height / 2))).toBeLessThan(1);
     await downloadButton.focus();
